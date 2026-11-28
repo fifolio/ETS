@@ -1,9 +1,11 @@
 import pytest
 from fastapi.testclient import TestClient
 
+from app.dependencies.get_current_user import get_current_user
 from app.main import app
 from app.schemas.match_result import MatchResult
 from app.schemas.verdict import Verdict
+from app.types.authenticated_user import AuthenticatedUser
 from app.types.stored_cv import StoredCV
 
 pytestmark = pytest.mark.usefixtures("logged_in")
@@ -76,6 +78,42 @@ def install_registered(monkeypatch):
 @pytest.fixture(autouse=True)
 def job_board_allowed(monkeypatch):
     monkeypatch.setattr("app.routers.analyze.is_job_url_allowed", lambda user, url: True)
+
+
+def test_the_candidates_preferences_are_sent_to_the_model_with_the_cv(
+    monkeypatch, stored_cv, logged_in
+):
+    seen = []
+    user = AuthenticatedUser(
+        "user-1",
+        "Jane Doe",
+        "jane.doe@example.com",
+        True,
+        {"role": "Data Scientist", "currentLocation": "Tunis"},
+        [],
+        "explore",
+    )
+    app.dependency_overrides[get_current_user] = lambda: user
+    monkeypatch.setattr(
+        "app.routers.analyze.analyze", lambda cv, job: seen.append(cv) or FAKE_RESULT
+    )
+    monkeypatch.setattr("app.routers.analyze.record_scan", lambda *args: None)
+
+    client.post("/analyze", json=VALID_PAYLOAD)
+
+    assert "Data Scientist" in seen[0] and "Tunis" in seen[0] and "CANDIDATE CV" in seen[0]
+
+
+def test_without_preferences_the_cv_is_sent_alone(monkeypatch, stored_cv, logged_in):
+    seen = []
+    monkeypatch.setattr(
+        "app.routers.analyze.analyze", lambda cv, job: seen.append(cv) or FAKE_RESULT
+    )
+    monkeypatch.setattr("app.routers.analyze.record_scan", lambda *args: None)
+
+    client.post("/analyze", json=VALID_PAYLOAD)
+
+    assert "CANDIDATE PREFERENCES" not in seen[0]
 
 
 def test_analyze_returns_the_verdict_and_records_the_scan(monkeypatch, stored_cv):

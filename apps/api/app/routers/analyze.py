@@ -15,6 +15,7 @@ from app.services.cv.get_cv import get_cv
 from app.services.extensions.find_extension_id import find_extension_id
 from app.services.extensions.record_extension_use import record_extension_use
 from app.services.job_boards.is_job_url_allowed import is_job_url_allowed
+from app.services.profile.with_candidate_profile import with_candidate_profile
 from app.services.scans.find_previous_scan import find_previous_scan
 from app.services.usage.record_scan import record_scan
 from app.types.verified_user import VerifiedUser
@@ -85,7 +86,7 @@ def analyze_job(
         )
 
     try:
-        result = analyze(cv.text, payload.job_text)
+        result = analyze(with_candidate_profile(cv.text, user.prefs), payload.job_text)
     except RuntimeError as exc:
         refund_credits(user.id, reserved)
         logger.error("AI service is not configured: %s", exc)

@@ -25,3 +25,13 @@ Unknown values are replaced by the defaults (light, English).
 
 The theme is applied by setting the page's `color-scheme`. The web app's text is still English
 only; the chosen language is used by the extension. 
+
+## What the AI receives
+
+Each scan sends the CV and, when set, these preferences: target role, industry, seniority,
+years of experience, current location, desired locations, work arrangements, employment types,
+and willingness to relocate. They are cleaned (80 characters per value, no line breaks, 8 items
+per list) and put under their own header with rules telling the model to judge fit, not skill.
+Hourly rate, internal IDs, and account settings are never sent. The text lives in
+`apps/api/app/prompts/candidate_profile_prompt.py`. Locations are personal data sent to the
+AI provider together with the CV: mention it in the privacy policy.
