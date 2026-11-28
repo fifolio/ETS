@@ -44,3 +44,13 @@ def test_other_errors_are_raised(monkeypatch):
 
     with pytest.raises(AppwriteException):
         module.create_subscription_row("user-1", "explore", NOW)
+
+
+def test_the_credits_renewal_date_can_be_set_for_a_returning_email(monkeypatch):
+    tables = FakeTables()
+    monkeypatch.setattr(module, "get_tables_db", lambda: tables)
+    earlier = datetime(2026, 12, 21, tzinfo=UTC)
+
+    module.create_subscription_row("user-1", "explore", NOW, earlier)
+
+    assert tables.calls[0]["data"]["creditsRenewedAt"] == earlier.isoformat()

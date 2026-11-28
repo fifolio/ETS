@@ -15,6 +15,7 @@ from app.services.credits.grant_topup_credits import grant_topup_credits
 from app.services.credits.reserve_credits import reserve_credits
 from app.services.credits.revoke_credits import revoke_credits
 from app.types.credit_balance import CreditBalance
+from app.types.deleted_email_record import DeletedEmailRecord
 
 NOW = datetime(2026, 12, 1, tzinfo=UTC)
 USER = "user-1"
@@ -28,6 +29,7 @@ class Store:
         self.keys = set()
         self.ledger = []
         self.has_row = False
+        self.returning = None
 
     def get_credit_balance(self, user_id):
         return None if self.balances is None else CreditBalance(**self.balances)
@@ -65,6 +67,7 @@ def store(monkeypatch):
     monkeypatch.setattr(expire_module, "write_ledger", s.write_ledger)
     monkeypatch.setattr(expire_module, "decrement_balance", s.decrement_balance)
     monkeypatch.setattr(ensure_module, "has_subscription", lambda user_id: s.has_row)
+    monkeypatch.setattr(ensure_module, "find_returning_user", lambda user_id: s.returning)
     monkeypatch.setattr(
         ensure_module, "create_subscription_row", lambda *a: setattr(s, "has_row", True)
     )
@@ -203,3 +206,21 @@ def test_explores_monthly_reset_replaces_the_credits_instead_of_stacking(store):
     apply_plan_credits(USER, "explore", "explore:2027-01-15")
 
     assert store.as_tuple() == (15, 25, 0)
+
+
+def test_a_returning_email_gets_no_welcome_bonus_and_no_credits_until_its_next_period(store):
+    store.returning = DeletedEmailRecord("h", datetime(2027, 1, 20, tzinfo=UTC), 1)
+
+    ensure_credit_account(USER, NOW)
+
+    assert store.balances is None and store.ledger == []
+    apply_plan_credits(USER, "explore", "explore:2027-01-20")
+    assert store.as_tuple() == (15, 0, 0)
+
+
+def test_a_returning_email_after_next_period_gets_credits_but_no_welcome_bonus(store):
+    store.returning = DeletedEmailRecord("h", datetime(2026, 11, 1, tzinfo=UTC), 1)
+
+    ensure_credit_account(USER, NOW)
+
+    assert store.as_tuple() == (15, 0, 0)

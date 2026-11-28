@@ -224,6 +224,20 @@ Indexes:
 | `polarCheckoutId_unique` | Unique | `polarCheckoutId` |
 | `polarOrderId_unique` | Unique | `polarOrderId` |
 
+### Table `deleted_emails`
+
+Remembers deleted accounts by a hash of the normalized email address so returning users do
+not receive another welcome bonus. Use the email hash as the row ID; the email address itself
+is never stored.
+
+| Column | Type | Required | Notes |
+|---|---|---|---|
+| `nextCreditsAt` | Datetime | Yes | When the account would next receive monthly credits |
+| `deletedAt` | Datetime | Yes | Most recent account deletion |
+| `deletionCount` | Integer, min 1 | No | Number of times an account with this email was deleted |
+
+No additional indexes are needed; the API looks up records by row ID.
+
 ### Account preferences
 
 The app writes these preference keys: `industryId`, `industry`, `jobId`, `role`, `hourlyRateUsd`, `seniority`, `yearsOfExperience`, `currentLocation`, `desiredLocations`, `workArrangements`, `employmentTypes`, `willingToRelocate`, `jobBoardIds`, `theme`, and `language`.

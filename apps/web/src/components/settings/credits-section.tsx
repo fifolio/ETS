@@ -2,6 +2,7 @@
 
 import { useCredits } from "@/hooks/use-credits";
 import { countScansLeft } from "@/lib/credits/count-scans-left";
+import { describeRenewsAt } from "@/lib/credits/describe-renews-at";
 import { TimeSavedLine } from "../billing/time-saved-line";
 import { TopUpButton } from "./top-up-button";
 
@@ -26,6 +27,7 @@ export function CreditsSection() {
             <li>Welcome bonus: {credits.promotional}</li>
             <li>Purchased: {credits.purchased}</li>
           </ul>
+          {describeRenewsAt(credits.renews_at) && <p>{describeRenewsAt(credits.renews_at)}</p>}
           <p>
             Credits are used in this order: monthly allowance, welcome bonus,
             purchased. The monthly allowance resets each billing period and

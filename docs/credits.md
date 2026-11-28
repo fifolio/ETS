@@ -26,3 +26,15 @@ Account deletion removes balances, the credit history, and the subscription row.
 records and testimonials are kept.
 
 To give credits by hand: `uv run --project apps/api python scripts/grant_credits.py <user-id> <promotional|subscription|purchased> <amount>`
+
+## Returning emails
+
+When an account is deleted, a keyed hash of its normalized email (HMAC-SHA256 with
+`EMAIL_HASH_SECRET`, +tags removed, Gmail dots ignored) is stored in `deleted_emails` with the
+date its credits would next have come. The email is never stored and the hash can't be
+reversed. A new account with a matching email gets no welcome bonus, ever, and its Explore
+credits start on that date (the maintenance run gives them). Buying a plan is never blocked.
+Keep `EMAIL_HASH_SECRET` stable: changing it forgets everyone. To forget one email:
+`uv run --project apps/api python scripts/forget_deleted_email.py <email>`. This only stops
+re-signups with the same address; mention it in the privacy policy ("we keep a one-way hash of
+deleted accounts' emails to prevent abuse of free credits").

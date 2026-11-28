@@ -11,7 +11,7 @@ from app.services.topups.credits_for_cents import credits_for_cents
 from app.types.checkout_order import CheckoutOrder  
 
 PROBLEMS: list[str] = []
-TABLES = ("payments", "subscriptions", "credit_balances", "credit_ledger")
+TABLES = ("payments", "subscriptions", "credit_balances", "credit_ledger", "deleted_emails")
 
 
 def report(ok: bool, label: str, hint: str = "") -> None:
@@ -42,6 +42,7 @@ def main() -> None:
     if env == "production":
         report(url.startswith("https://") and "localhost" not in url, "PAYMENT_SUCCESS_URL is the real https address", url)
     report(bool(settings.cleanup_token), "CLEANUP_TOKEN is set (scheduled maintenance)", "set CLEANUP_TOKEN")
+    report(bool(settings.email_hash_secret), "EMAIL_HASH_SECRET is set (returning-email protection)", "set EMAIL_HASH_SECRET")
 
     for table in TABLES:
         try:

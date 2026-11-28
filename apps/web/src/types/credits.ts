@@ -4,4 +4,5 @@ export interface CreditsInfo {
     purchased: number;
     total: number;
     credits_per_scan: number;
+    renews_at: string | null;
 } 
