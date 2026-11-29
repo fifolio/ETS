@@ -1,0 +1,78 @@
+from fastapi.testclient import TestClient
+
+from app.dependencies.get_current_user import get_current_user
+from app.main import app
+from app.schemas.notification_out import NotificationOut
+from app.schemas.notification_page import NotificationPage
+from app.types.authenticated_user import AuthenticatedUser
+
+client = TestClient(app)
+ITEM = NotificationOut(
+    id="n1",
+    kind="cv_uploaded",
+    message="Your CV was uploaded.",
+    importance="success",
+    is_read=False,
+    created_at=None,
+)
+PAGE = NotificationPage(items=[ITEM], next_cursor="n1")
+MODULE = "app.routers.notifications"
+
+
+def test_returns_the_notifications_of_the_logged_in_user(monkeypatch, logged_in):
+    asked = []
+    monkeypatch.setattr(
+        f"{MODULE}.list_notifications",
+        lambda user_id, cursor: asked.append((user_id, cursor)) or PAGE,
+    )
+
+    response = client.get("/notifications")
+
+    assert response.status_code == 200 and response.json() == PAGE.model_dump()
+    assert asked == [("user-1", None)]
+
+
+def test_passes_the_cursor_on(monkeypatch, logged_in):
+    asked = []
+    monkeypatch.setattr(
+        f"{MODULE}.list_notifications", lambda user_id, cursor: asked.append(cursor) or PAGE
+    )
+
+    client.get("/notifications?cursor=n9")
+
+    assert asked == ["n9"]
+
+
+def test_a_cursor_with_strange_characters_is_rejected(monkeypatch, logged_in):
+    monkeypatch.setattr(f"{MODULE}.list_notifications", lambda user_id, cursor: PAGE)
+
+    assert client.get("/notifications?cursor=a%20b%7Cc").status_code == 422
+
+
+def test_returns_the_unread_count(monkeypatch, logged_in):
+    monkeypatch.setattr(f"{MODULE}.count_unread_notifications", lambda user_id: 4)
+
+    assert client.get("/notifications/unread-count").json() == {"unread_count": 4}
+
+
+def test_marks_everything_read(monkeypatch, logged_in):
+    asked = []
+    monkeypatch.setattr(
+        f"{MODULE}.mark_all_notifications_read", lambda user_id: asked.append(user_id) or 3
+    )
+
+    response = client.post("/notifications/read-all")
+
+    assert response.json() == {"marked": 3} and asked == ["user-1"]
+
+
+def test_a_user_who_hasnt_verified_their_email_can_read_notifications_too(monkeypatch, logged_in):
+    monkeypatch.setattr(f"{MODULE}.list_notifications", lambda user_id, cursor: PAGE)
+    unverified = AuthenticatedUser("user-2", "Jane Doe", "jane.doe@example.com", False)
+    app.dependency_overrides[get_current_user] = lambda: unverified
+
+    assert client.get("/notifications").status_code == 200
+
+
+def test_notifications_need_a_login():
+    assert client.get("/notifications").status_code == 401

@@ -2,7 +2,9 @@ from datetime import datetime, timedelta
 
 from app.services.account.set_user_plan import set_user_plan
 from app.services.credits.apply_plan_credits import apply_plan_credits
+from app.services.notifications.notify_user import notify_user
 from app.services.payments.cancel_replaced_membership import cancel_replaced_membership
+from app.services.plans.find_plan import find_plan
 from app.services.subscriptions.find_subscription_row import find_subscription_row
 from app.services.subscriptions.update_subscription_row import update_subscription_row
 from app.types.payment_notice import PaymentNotice
@@ -43,3 +45,12 @@ def activate_plan(notice: PaymentNotice, plan_id: str, now: datetime) -> None:
         and current.membership_id != notice.membership_id
     ):
         cancel_replaced_membership(current.membership_id)  # an upgrade: don't bill both
+    plan = find_plan(plan_id)
+    if plan is not None:
+        renewed = current is not None and current.plan == plan_id
+        notify_user(
+            notice.user_id,
+            "plan_renewed" if renewed else "plan_activated",
+            {"plan": plan.name, "credits": plan.subscription_credits},
+            f"payment:{notice.payment_id}",
+        )

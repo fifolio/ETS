@@ -34,3 +34,20 @@ def test_a_plan_that_is_cancelled_at_period_end_gets_an_ending_reminder(monkeypa
     module.send_renewal_reminder(make_subscription(cancel_at_period_end=True), NOW)
 
     assert calls[0][1] == "subscription_ending"
+
+
+def test_the_user_gets_an_in_app_reminder_with_the_plan_and_date(monkeypatch):
+    install(monkeypatch)
+    sent = []
+    monkeypatch.setattr(module, "notify_user", lambda *args: sent.append(args))
+
+    module.send_renewal_reminder(make_subscription(), NOW)
+
+    assert sent == [
+        (
+            "user-1",
+            "subscription_renewing",
+            {"plan": "Next Move", "date": "Dec 31, 2026"},
+            "reminder:user-1:2026-12-31",
+        )
+    ]

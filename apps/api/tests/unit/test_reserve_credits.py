@@ -68,3 +68,13 @@ def test_a_failing_history_write_does_not_undo_the_spend(monkeypatch):
     install(monkeypatch, [BALANCE], [True], ledger_error=RuntimeError("ledger down"))
 
     assert module.reserve_credits("user-1") is not None
+
+
+def test_the_credit_level_is_checked_after_a_successful_spend(monkeypatch):
+    install(monkeypatch, [CreditBalance(subscription=5, promotional=1, purchased=0)], [True])
+    levels = []
+    monkeypatch.setattr(module, "notify_credit_level", lambda *args: levels.append(args[:2]))
+
+    module.reserve_credits("user-1")
+
+    assert levels == [("user-1", 5)]

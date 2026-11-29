@@ -346,3 +346,14 @@ def test_a_page_scanned_before_costs_no_credit(monkeypatch, stored_cv, credits):
     client.post("/analyze", json=VALID_PAYLOAD)
 
     assert credits == []
+
+
+def test_a_scan_is_announced_in_the_notifications(monkeypatch, stored_cv):
+    sent = []
+    monkeypatch.setattr("app.routers.analyze.analyze", lambda cv, job: FAKE_RESULT)
+    monkeypatch.setattr("app.routers.analyze.record_scan", lambda *args: None)
+    monkeypatch.setattr("app.routers.analyze.notify_user", lambda *args: sent.append(args))
+
+    client.post("/analyze", json=VALID_PAYLOAD)
+
+    assert sent and sent[0][:2] == ("user-1", "scan_completed")

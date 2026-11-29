@@ -18,3 +18,4 @@ def delete_user_data(user_id: str) -> None:
     delete_rows_by_user(settings.appwrite_scans_table_id, user_id)
     delete_rows_by_user(settings.appwrite_extensions_table_id, user_id)
     delete_rows_by_user(settings.appwrite_suggestions_table_id, user_id)
+    delete_rows_by_user(settings.appwrite_notifications_table_id, user_id)

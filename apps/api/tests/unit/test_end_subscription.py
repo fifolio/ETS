@@ -51,3 +51,13 @@ def test_an_explore_account_has_nothing_to_end(monkeypatch):
         == "ignored"
     )
     assert calls == []
+
+
+def test_the_user_is_told_the_plan_ended(monkeypatch):
+    install(monkeypatch)
+    sent = []
+    monkeypatch.setattr(module, "notify_user", lambda *args: sent.append(args))
+
+    module.end_subscription(make_subscription(), NOW)
+
+    assert sent == [("user-1", "subscription_ended", {"plan": "Next Move"}, "end-notice:mem_1")]

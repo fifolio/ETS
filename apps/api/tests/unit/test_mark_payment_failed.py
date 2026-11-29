@@ -55,3 +55,13 @@ def test_a_failed_attempt_on_the_payments_own_row_updates_that_row(monkeypatch):
     module.mark_payment_failed(make_notice(), NOW)
 
     assert saved[0][0] == own
+
+
+def test_the_user_is_told_about_a_failed_payment_once_per_payment(monkeypatch):
+    install(monkeypatch, PaymentRows(None, None, None))
+    sent = []
+    monkeypatch.setattr(module, "notify_user", lambda *args: sent.append(args))
+
+    module.mark_payment_failed(make_notice(), NOW)
+
+    assert sent == [("user-1", "payment_failed", None, "payment-failed:pay_1")]

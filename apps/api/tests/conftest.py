@@ -38,6 +38,14 @@ def complete_prefs():
     }
 
 
+@pytest.fixture(autouse=True)
+def no_real_notifications(monkeypatch):
+    monkeypatch.setattr(
+        "app.services.notifications.notify_user.create_notification_row",
+        lambda *args, **kwargs: True,
+    )
+
+
 def make_notice(**overrides):
     values = {
         "provider": "whop",

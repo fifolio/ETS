@@ -11,4 +11,6 @@ class MaintenanceResult(BaseModel):
     ended: int = Field(description="Actually ended (0 in a dry run)")
     reminded: int = Field(description="Actually reminded (0 in a dry run)")
     failed: int = Field(description="Number of failed operations")
+    old_notifications_due: int = 0
+    old_notifications_deleted: int = 0
     dry_run: bool = Field(description="Whether this is a dry run")

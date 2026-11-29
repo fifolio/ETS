@@ -14,6 +14,7 @@ from app.routers import (
     internal,
     job_board_suggestions,
     languages,
+    notifications,
     onboarding,
     payments,
     plans,
@@ -81,3 +82,4 @@ app.include_router(webhooks.router)
 app.include_router(credit_history.router)
 app.include_router(payments.router)
 app.include_router(subscription_status.router)
+app.include_router(notifications.router)

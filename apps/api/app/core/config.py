@@ -30,6 +30,7 @@ class Settings(BaseSettings):
     appwrite_credit_ledger_table_id: str = ""
     appwrite_payments_table_id: str = ""
     appwrite_deleted_emails_table_id: str = ""
+    appwrite_notifications_table_id: str = ""
 
     email_hash_secret: str = ""
 

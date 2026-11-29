@@ -1,10 +1,12 @@
 import logging
+from datetime import UTC, datetime
 
 from app.constants.credits import CREDITS_PER_SCAN, MAX_SPEND_ATTEMPTS
 from app.services.credits.apply_spend_steps import apply_spend_steps
 from app.services.credits.plan_spend import plan_spend
 from app.services.credits.read_credit_balance import get_credit_balance
 from app.services.credits.write_ledger import write_ledger
+from app.services.notifications.notify_credit_level import notify_credit_level
 
 logger = logging.getLogger(__name__)
 
@@ -30,5 +32,6 @@ def reserve_credits(
                     write_ledger(user_id, -taken, kind, reason)
                 except Exception:
                     logger.exception("Could not write the credit history")
+            notify_credit_level(user_id, balance.total - amount, datetime.now(UTC))
             return steps
     return None

@@ -3,7 +3,15 @@ import pytest
 import app.services.account.delete_user_data as module
 from app.core.config import settings
 
-TABLES = ("credit_balances", "subscriptions", "credit_ledger", "scans", "extensions", "suggestions")
+TABLES = (
+    "credit_balances",
+    "subscriptions",
+    "credit_ledger",
+    "scans",
+    "extensions",
+    "suggestions",
+    "notifications",
+)
 
 
 def install(monkeypatch, fail_on=None):
@@ -44,6 +52,7 @@ def test_deletes_everything_the_user_left_behind_but_not_payments_or_testimonial
         ("scans-table", "user-1"),
         ("extensions-table", "user-1"),
         ("suggestions-table", "user-1"),
+        ("notifications-table", "user-1"),
     ]
 
 

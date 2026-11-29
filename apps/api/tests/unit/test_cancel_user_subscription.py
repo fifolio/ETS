@@ -78,3 +78,15 @@ def test_an_explore_user_with_a_leftover_membership_id_is_refused(monkeypatch):
     with pytest.raises(SubscriptionActionError):
         module.cancel_user_subscription(make_user("explore"))
     assert provider.cancelled == []
+
+
+def test_the_user_is_told_when_the_cancellation_takes_effect(monkeypatch):
+    install(monkeypatch, make_subscription(), FakeProvider())
+    sent = []
+    monkeypatch.setattr(module, "notify_user", lambda *args: sent.append(args))
+
+    module.cancel_user_subscription(make_user())
+
+    assert sent == [
+        ("user-1", "subscription_cancelled", {"plan": "Next Move", "date": "Dec 31, 2026"})
+    ]

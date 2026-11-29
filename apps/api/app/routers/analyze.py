@@ -15,6 +15,7 @@ from app.services.cv.get_cv import get_cv
 from app.services.extensions.find_extension_id import find_extension_id
 from app.services.extensions.record_extension_use import record_extension_use
 from app.services.job_boards.is_job_url_allowed import is_job_url_allowed
+from app.services.notifications.notify_user import notify_user
 from app.services.profile.with_candidate_profile import with_candidate_profile
 from app.services.scans.find_previous_scan import find_previous_scan
 from app.services.usage.record_scan import record_scan
@@ -99,4 +100,10 @@ def analyze_job(
         ) from exc
 
     record_scan(user, result, payload.job_url, payload.job_title, payload.job_text, install_id)
+    verdict = getattr(result, "verdict", "")
+    notify_user(
+        user.id,
+        "scan_completed",
+        {"job": payload.job_title or "a job post", "verdict": verdict},
+    )
     return AnalyzeResponse(**result.model_dump())

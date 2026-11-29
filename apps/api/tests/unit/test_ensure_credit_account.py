@@ -75,3 +75,24 @@ def test_a_returning_email_whose_next_period_has_come_gets_the_explore_credits_b
         ("grant", ("user-1", "subscription", 15, "Explore credits", "explore-init:user-1")),
         ("row", ("user-1", "explore", NOW)),
     ]
+
+
+def test_a_new_user_is_welcomed_once(monkeypatch):
+    install(monkeypatch, has_row=False)
+    sent = []
+    monkeypatch.setattr(module, "notify_user", lambda *args: sent.append(args))
+
+    module.ensure_credit_account("user-1", NOW)
+
+    assert sent == [("user-1", "credits_welcome", {"welcome": 25, "monthly": 15}, "welcome:user-1")]
+
+
+def test_a_returning_email_is_told_when_its_credits_start(monkeypatch):
+    returning = DeletedEmailRecord("h", datetime(2027, 1, 20, tzinfo=UTC), 1)
+    install(monkeypatch, has_row=False, returning=returning)
+    sent = []
+    monkeypatch.setattr(module, "notify_user", lambda *args: sent.append(args))
+
+    module.ensure_credit_account("user-1", NOW)
+
+    assert sent == [("user-1", "credits_delayed", {"date": "Jan 20, 2027"}, "welcome:user-1")]

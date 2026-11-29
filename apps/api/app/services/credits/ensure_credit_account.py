@@ -5,6 +5,8 @@ from app.constants.plans import PLANS
 from app.constants.subscriptions import EXPLORE_RENEWAL_DAYS
 from app.services.credits.add_credits import add_credits
 from app.services.credits.find_returning_user import find_returning_user
+from app.services.notifications.format_notification_date import format_notification_date
+from app.services.notifications.notify_user import notify_user
 from app.services.subscriptions.create_subscription_row import create_subscription_row
 from app.services.subscriptions.has_subscription import has_subscription
 
@@ -32,8 +34,13 @@ def ensure_credit_account(user_id: str, now: datetime) -> None:
             f"explore-init:{user_id}",
         )
         create_subscription_row(user_id, explore.id, now)
+        if returning is None:
+            details = {"welcome": WELCOME_CREDITS, "monthly": explore.subscription_credits}
+            notify_user(user_id, "credits_welcome", details, f"welcome:{user_id}")
         return
 
     # Blocked until the next period: the monthly maintenance gives the credits on that date.
     renewed_at = returning.next_credits_at - timedelta(days=EXPLORE_RENEWAL_DAYS)
     create_subscription_row(user_id, explore.id, now, renewed_at)
+    date = format_notification_date(returning.next_credits_at)
+    notify_user(user_id, "credits_delayed", {"date": date}, f"welcome:{user_id}")

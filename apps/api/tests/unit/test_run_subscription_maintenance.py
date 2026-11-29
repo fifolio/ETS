@@ -11,7 +11,11 @@ NOW = datetime(2027, 1, 15, tzinfo=UTC)
 
 @pytest.fixture
 def env(monkeypatch):
-    done = SimpleNamespace(renewed=[], ended=[], reminded=[])
+    done = SimpleNamespace(renewed=[], ended=[], reminded=[], deleted=[])
+    monkeypatch.setattr(module, "list_old_notification_ids", lambda now: ["n1", "n2"])
+    monkeypatch.setattr(
+        module, "delete_row_by_id", lambda table_id, row_id: done.deleted.append(row_id)
+    )
     monkeypatch.setattr(
         module,
         "list_due_explore_renewals",
@@ -59,3 +63,11 @@ def test_one_failure_is_counted_and_the_rest_still_run(env, monkeypatch):
     result = module.run_subscription_maintenance(NOW, dry_run=False)
 
     assert (result.failed, result.ended, result.explore_renewed, result.reminded) == (1, 0, 1, 1)
+
+
+def test_old_notifications_are_counted_in_a_dry_run_and_deleted_in_a_real_run(env):
+    dry = module.run_subscription_maintenance(NOW, dry_run=True)
+    assert (dry.old_notifications_due, dry.old_notifications_deleted, env.deleted) == (2, 0, [])
+
+    real = module.run_subscription_maintenance(NOW, dry_run=False)
+    assert (real.old_notifications_deleted, env.deleted) == (2, ["n1", "n2"])

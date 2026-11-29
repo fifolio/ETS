@@ -11,6 +11,7 @@ from app.services.account.mark_cv_done import mark_cv_done
 from app.services.cv.save_cv import save_cv
 from app.services.cv_parsing.extract_text_from_pdf import extract_text_from_pdf
 from app.services.cv_validation.validate_cv import validate_cv
+from app.services.notifications.notify_user import notify_user
 from app.types.verified_user import VerifiedUser
 
 router = APIRouter(**CV_ROUTER_OPTIONS)
@@ -52,4 +53,5 @@ def upload_cv(user: VerifiedUser, file: UploadFile) -> CVInfo:
     file_name = file.filename or "cv.pdf"
     save_cv(user.id, file_name, text)
     mark_cv_done(user)
+    notify_user(user.id, "cv_uploaded")
     return CVInfo(file_name=file_name, characters=len(text))

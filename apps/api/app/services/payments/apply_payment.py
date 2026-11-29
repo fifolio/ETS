@@ -4,6 +4,7 @@ from app.constants.topups import TOPUP_SKU
 from app.services.account.user_exists import user_exists
 from app.services.credits.ensure_credit_account import ensure_credit_account
 from app.services.credits.grant_topup_credits import grant_topup_credits
+from app.services.notifications.notify_user import notify_user
 from app.services.payments.activate_plan import activate_plan
 from app.services.payments.judge_payment import judge_payment
 from app.services.payments.reject_payment import reject_payment
@@ -33,6 +34,12 @@ def apply_payment(notice: PaymentNotice, now: datetime) -> str:
     if notice.sku == TOPUP_SKU:
         credits = credits_for_cents(verdict.expected_cents)
         grant_topup_credits(notice.user_id, verdict.expected_cents, notice.payment_id)
+        notify_user(
+            notice.user_id,
+            "payment_confirmed",
+            {"credits": credits, "amount": f"${verdict.expected_cents / 100:.2f}"},
+            f"payment:{notice.payment_id}",
+        )
     else:
         plan_id = notice.sku.removeprefix("plan_")
         plan = find_plan(plan_id)

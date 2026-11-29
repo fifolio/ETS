@@ -118,3 +118,25 @@ def test_a_first_purchase_with_nothing_to_replace_cancels_nothing(monkeypatch):
     module.activate_plan(make_notice(sku="plan_nextmove", membership_id="mem_1"), "nextmove", NOW)
 
     assert not any(call[0] == "cancel" for call in calls)
+
+
+def test_a_new_plan_is_announced(monkeypatch):
+    install(monkeypatch)
+    sent = []
+    monkeypatch.setattr(module, "notify_user", lambda *args: sent.append(args))
+
+    module.activate_plan(make_notice(sku="plan_nextmove", membership_id="mem_1"), "nextmove", NOW)
+
+    assert sent == [
+        ("user-1", "plan_activated", {"plan": "Next Move", "credits": 150}, "payment:pay_1")
+    ]
+
+
+def test_a_renewal_of_the_same_plan_is_announced_as_a_renewal(monkeypatch):
+    install(monkeypatch, make_subscription(plan="nextmove", membership_id="mem_1"))
+    sent = []
+    monkeypatch.setattr(module, "notify_user", lambda *args: sent.append(args))
+
+    module.activate_plan(make_notice(sku="plan_nextmove", membership_id="mem_1"), "nextmove", NOW)
+
+    assert sent[0][1] == "plan_renewed"

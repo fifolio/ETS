@@ -89,3 +89,32 @@ def test_a_full_refund_of_a_plan_payment_ends_the_subscription(monkeypatch):
 
     assert calls[0] == ("end", "user-1")
     assert ("row", {"status": "refunded"}) in calls
+
+
+def test_a_top_up_refund_tells_the_user_how_many_credits_were_removed(monkeypatch):
+    install(monkeypatch, applied_topup())
+    monkeypatch.setattr(module, "revoke_credits", lambda *args: 30)
+    sent = []
+    monkeypatch.setattr(module, "notify_user", lambda *args: sent.append(args))
+
+    module.apply_refund(refund(500), NOW)
+
+    assert sent == [
+        (
+            "user-1",
+            "refund_processed",
+            {"amount": "$5.00", "effect": "30 unused credits were removed."},
+            "refund:rf_1",
+        )
+    ]
+
+
+def test_a_full_refund_of_a_plan_tells_the_user_the_subscription_ended(monkeypatch):
+    row = make_record(sku="plan_nextmove", payment_id="pay_1", amount_cents=700, applied=True)
+    install(monkeypatch, row)
+    sent = []
+    monkeypatch.setattr(module, "notify_user", lambda *args: sent.append(args))
+
+    module.apply_refund(refund(700), NOW)
+
+    assert sent[0][2]["effect"] == "Your subscription has ended."

@@ -1,0 +1,25 @@
+import logging
+from typing import Any
+
+from app.constants.notifications import NOTIFICATION_KINDS
+from app.services.notifications.create_notification_row import create_notification_row
+from app.services.notifications.format_notification_message import format_notification_message
+
+logger = logging.getLogger(__name__)
+
+
+def notify_user(
+    user_id: str, kind: str, details: dict[str, Any] | None = None, dedupe_key: str | None = None
+) -> None:
+    """Tell the user something happened. Best effort: it never raises, so a failed notification
+    can't break a payment or a scan. The same dedupe key never notifies twice."""
+    try:
+        message = format_notification_message(kind, details or {})
+        if message is None:
+            logger.error("Unknown notification kind: %s", kind)
+            return
+        create_notification_row(
+            user_id, kind, NOTIFICATION_KINDS[kind].importance, message, dedupe_key
+        )
+    except Exception:
+        logger.exception("Could not create the %s notification for user %s", kind, user_id)

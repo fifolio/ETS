@@ -1,5 +1,6 @@
 from datetime import datetime
 
+from app.services.notifications.notify_user import notify_user
 from app.services.payments.resolve_payment_rows import resolve_payment_rows
 from app.services.payments.save_payment_result import save_payment_result
 from app.types.payment_notice import PaymentNotice
@@ -15,4 +16,5 @@ def mark_payment_failed(notice: PaymentNotice, now: datetime) -> str:
         row.amount_cents if row else 0, row.credits if row else 0, "failed", False
     )
     save_payment_result(row, notice, amounts, now)
+    notify_user(notice.user_id, "payment_failed", None, f"payment-failed:{notice.payment_id}")
     return "failed"

@@ -4,6 +4,7 @@ from app.routers.extensions.options import EXTENSIONS_ROUTER_OPTIONS
 from app.schemas.extension_receipt import ExtensionReceipt
 from app.schemas.extension_registration import ExtensionRegistration
 from app.services.extensions.register_extension import register_extension
+from app.services.notifications.notify_user import notify_user
 from app.types.verified_user import VerifiedUser
 
 router = APIRouter(**EXTENSIONS_ROUTER_OPTIONS)
@@ -25,4 +26,11 @@ def register(
 ) -> ExtensionReceipt:
     created = register_extension(user.id, registration)
     response.status_code = 201 if created else 200
+    if created:
+        notify_user(
+            user.id,
+            "extension_installed",
+            {"browser": registration.browser},
+            f"extension:{registration.install_id}",
+        )
     return ExtensionReceipt(created=created)

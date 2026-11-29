@@ -10,6 +10,7 @@ from app.schemas.error_response import ErrorResponse
 from app.schemas.feedback_receipt import FeedbackReceipt
 from app.schemas.feedback_request import FeedbackRequest
 from app.services.feedback.submit_feedback import submit_feedback
+from app.services.notifications.notify_user import notify_user
 from app.types.verified_user import VerifiedUser
 
 router = APIRouter(**FEEDBACK_ROUTER_OPTIONS)
@@ -36,4 +37,5 @@ def send_feedback(payload: FeedbackRequest, user: VerifiedUser) -> FeedbackRecei
                 f"and {settings.feedback_min_scans} scans."
             ),
         ) from exc
+    notify_user(user.id, "feedback_received", None, f"feedback:{user.id}")
     return FeedbackReceipt(status="pending")

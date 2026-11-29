@@ -90,3 +90,16 @@ def test_an_unknown_plan_grants_nothing(monkeypatch):
 
     assert module.apply_payment(make_notice(sku="plan_platinum"), NOW) == "invalid_amount"
     assert calls == [("reject", "invalid_amount")]
+
+
+def test_a_confirmed_top_up_notifies_the_user_once_per_payment(monkeypatch):
+    record = make_record(amount_cents=500)
+    install(monkeypatch, PaymentRows(None, record, record))
+    sent = []
+    monkeypatch.setattr(module, "notify_user", lambda *args: sent.append(args))
+
+    module.apply_payment(make_notice(paid_cents=500), NOW)
+
+    assert sent == [
+        ("user-1", "payment_confirmed", {"credits": 40, "amount": "$5.00"}, "payment:pay_1")
+    ]
