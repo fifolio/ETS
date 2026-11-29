@@ -41,3 +41,13 @@ One scan saves, on average, 5 minutes of reading: a 600-word posting at 0.5 seco
 (`apps/api/app/constants/time_saved.py`). Time saved = credits / credits per scan x minutes per
 scan. The API serves the numbers in `GET /plans` (`time_saved`); the web app only multiplies.
 Plan cards show it per month, and the top-up page shows it for the selected credits.
+
+## Currency display
+
+Every price in the app is defined and charged in USD. The web app shows an estimate in the
+user's currency (`user.prefs.currency`) using `rate_from_usd` from `GET /currencies`, with the
+real USD charge next to it ("about TND 21.70 / month (charged $7.00 USD)"). The rates are fixed
+numbers in the `currencies` table, so they are approximations: refresh them when they drift.
+If the currency or its rate is missing, or the request fails, prices show in USD only. The
+top-up slider, its limits, and the payment history stay in USD on purpose. `formatCash` (the
+dashboard's rounded money figures) is a separate function and is unchanged.

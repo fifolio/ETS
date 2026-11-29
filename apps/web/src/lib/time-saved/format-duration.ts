@@ -1,9 +1,25 @@
 export function formatDuration(totalMinutes: number): string {
-  const minutes = Math.max(0, Math.round(totalMinutes));
-  const hours = Math.floor(minutes / 60);
-  const rest = minutes % 60;
-  if (hours === 0) {
-    return `${rest} min`;
+  const totalSeconds = Math.max(0, Math.round(totalMinutes * 60));
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  const parts: string[] = [];
+
+  if (hours > 0) {
+    parts.push(`${hours} ${hours === 1 ? "hour" : "hours"}`);
   }
-  return rest === 0 ? `${hours} h` : `${hours} h ${rest} min`;
+  if (minutes > 0) {
+    parts.push(`${minutes} ${minutes === 1 ? "minute" : "minutes"}`);
+  }
+  if (seconds > 0) {
+    parts.push(`${seconds} ${seconds === 1 ? "second" : "seconds"}`);
+  }
+
+  if (parts.length === 0) {
+    return "0 minutes";
+  }
+  if (parts.length === 1) {
+    return parts[0];
+  }
+  return `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}`;
 }

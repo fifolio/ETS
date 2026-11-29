@@ -1,4 +1,5 @@
 import type { TestimonialCardProps } from "@/types/feedback";
+import { formatDuration } from "@/lib/time-saved/format-duration";
 
 export function TestimonialCard({ testimonial }: TestimonialCardProps) {
     const { quote, display_name, role, hours_saved, scans } = testimonial;
@@ -12,7 +13,7 @@ export function TestimonialCard({ testimonial }: TestimonialCardProps) {
             </figcaption>
             {hours_saved > 0 && (
                 <p>
-                    {hours_saved} hours saved across {scans} scans
+                    {formatDuration(hours_saved * 60)} saved across {scans} scans
                 </p>
             )}
         </figure>

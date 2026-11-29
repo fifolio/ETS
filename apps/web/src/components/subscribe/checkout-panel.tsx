@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 
+import { Price } from "@/components/billing/price";
 import { useCheckout } from "@/hooks/use-checkout";
-import { formatUsd } from "@/lib/topup/format-usd";
 import type { CheckoutPanelProps } from "@/types/checkout";
 
 import { WhopCheckout } from "./whop-checkout";
@@ -17,7 +17,7 @@ export function CheckoutPanel({ product, amountUsd }: CheckoutPanelProps) {
       {session && (
         <>
           <p>
-            Total: {formatUsd(session.amount_cents)}. Adds {session.credits} credits
+            Total: <Price amountUsd={session.amount_cents / 100} />. Adds {session.credits} credits
             {product === "topup" ? "" : " each month"}.
           </p>
           <WhopCheckout

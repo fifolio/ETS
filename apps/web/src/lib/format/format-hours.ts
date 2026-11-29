@@ -1,7 +1,5 @@
-export function formatHours(value: number): string {
-    const totalMinutes = Math.max(0, Math.round(value * 60));
-    const hours = Math.floor(totalMinutes / 60);
-    const minutes = totalMinutes % 60;
+import { formatDuration } from "@/lib/time-saved/format-duration";
 
-    return `${hours}h ${minutes}m`;
+export function formatHours(value: number): string {
+    return formatDuration(value * 60);
 }

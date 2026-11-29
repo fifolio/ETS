@@ -1,7 +1,7 @@
 "use client";
 
+import { Price } from "@/components/billing/price";
 import { useTopupAmount } from "@/hooks/use-topup-amount";
-import { describeRate } from "@/lib/topup/describe-rate";
 import { formatUsd } from "@/lib/topup/format-usd";
 import { getPresetCents } from "@/lib/topup/get-preset-cents";
 import { getTopupLimits } from "@/lib/topup/get-topup-limits";
@@ -16,7 +16,9 @@ export function TopupPicker({ config, onContinue }: TopupPickerProps) {
 
   return (
     <div>
-      <h2>{formatUsd(amount.cents)}</h2>
+      <h2>
+        <Price amountUsd={amount.cents / 100} />
+      </h2>
       <p>{amount.credits} credits</p>
       <input
         type="range"
@@ -28,9 +30,9 @@ export function TopupPicker({ config, onContinue }: TopupPickerProps) {
         onChange={(event) => amount.setFromSlider(Number(event.target.value))}
       />
       <p>
-        {formatUsd(limits.minCents)} to {formatUsd(limits.maxCents)}, in steps
-        of {formatUsd(limits.stepCents)}. Rate: {describeRate(config)}, the same
-        on every plan.
+        {formatUsd(limits.minCents)} to {formatUsd(limits.maxCents)} USD, in steps of{" "}
+        {formatUsd(limits.stepCents)}. Rate: <Price amountUsd={1} /> = {config.credits_per_usd} credits,
+        the same on every plan.
       </p>
       <TopupPresets
         presets={getPresetCents(limits)}
@@ -48,7 +50,7 @@ export function TopupPicker({ config, onContinue }: TopupPickerProps) {
       </label>
       {amount.error && <p role="alert">{amount.error}</p>}
       <p>
-        You will pay {formatUsd(amount.cents)} for {amount.credits} credits.
+        You will pay <Price amountUsd={amount.cents / 100} /> for {amount.credits} credits.
       </p>
       <p>
         <TimeSavedLine credits={amount.credits} />

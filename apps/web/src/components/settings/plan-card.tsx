@@ -1,7 +1,7 @@
 import { describeCredits } from "@/lib/plans/describe-credits";
 import { describeJobBoards } from "@/lib/plans/describe-job-boards";
-import { formatPlanPrice } from "@/lib/plans/format-plan-price";
 import type { PlanCardProps } from "@/types/plans";
+import { Price } from "@/components/billing/price";
 import { TimeSavedLine } from "../billing/time-saved-line";
 
 export function PlanCard({
@@ -18,7 +18,11 @@ export function PlanCard({
       {current && " (your plan)"}
       <br />
       {describeJobBoards(plan.job_board_count)},{" "}
-      {formatPlanPrice(plan.price_usd_per_month)}
+      {plan.price_usd_per_month === null ? (
+        "Pricing unavailable"
+      ) : (
+        <Price amountUsd={plan.price_usd_per_month} suffix=" / month" />
+      )}
       {upgradable && (
         <>
           <br />

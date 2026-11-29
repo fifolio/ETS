@@ -4,17 +4,21 @@ import { formatDuration } from "@/lib/time-saved/format-duration";
 
 describe("formatDuration", () => {
   it.each([
-    [0, "0 min"],
-    [45, "45 min"],
-    [60, "1 h"],
-    [61, "1 h 1 min"],
-    [750, "12 h 30 min"],
-    [1500, "25 h"],
-  ])("%i minutes is %s", (minutes, text) => {
+    [0, "0 minutes"],
+    [0.5, "30 seconds"],
+    [1, "1 minute"],
+    [1 + 1 / 60, "1 minute and 1 second"],
+    [60, "1 hour"],
+    [61, "1 hour and 1 minute"],
+    [75, "1 hour and 15 minutes"],
+    [120, "2 hours"],
+    [60 + 1 / 60, "1 hour and 1 second"],
+    [1500, "25 hours"],
+  ])("%s minutes is %s", (minutes, text) => {
     expect(formatDuration(minutes)).toBe(text);
   });
 
   it("never goes below zero", () => {
-    expect(formatDuration(-5)).toBe("0 min");
+    expect(formatDuration(-5)).toBe("0 minutes");
   });
 });

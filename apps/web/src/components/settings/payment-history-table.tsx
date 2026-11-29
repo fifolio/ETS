@@ -11,7 +11,7 @@ export function PaymentHistoryTable({ entries }: PaymentHistoryTableProps) {
         <tr>
           <th>Date</th>
           <th>What</th>
-          <th>Amount</th>
+          <th>Amount (USD)</th>
           <th>Credits</th>
           <th>Status</th>
         </tr>

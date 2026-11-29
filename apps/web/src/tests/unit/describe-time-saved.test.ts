@@ -7,15 +7,25 @@ const config = { minutes_per_scan: 5, credits_per_scan: 1 };
 describe("describeTimeSaved", () => {
   it("describes a monthly plan", () => {
     expect(describeTimeSaved(150, config, true)).toBe(
-      "Saves about 12 h 30 min of evaluation time per month",
+      "Saves about 12 hours and 30 minutes of evaluation time per month.",
     );
   });
 
   it("describes a top-up without a period", () => {
-    expect(describeTimeSaved(40, config, false)).toBe("Saves about 3 h 20 min of evaluation time");
+    expect(describeTimeSaved(40, config, false)).toBe(
+      "Saves about 3 hours and 20 minutes of evaluation time.",
+    );
   });
 
   it("follows the credits of the slider", () => {
-    expect(describeTimeSaved(58, config, false)).toBe("Saves about 4 h 50 min of evaluation time");
+    expect(describeTimeSaved(58, config, false)).toBe(
+      "Saves about 4 hours and 50 minutes of evaluation time.",
+    );
+  });
+
+  it("uses singular units for a single saved minute", () => {
+    expect(describeTimeSaved(0.2, config, false)).toBe(
+      "Saves about 1 minute of evaluation time.",
+    );
   });
 });

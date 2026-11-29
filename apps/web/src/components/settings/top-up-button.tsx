@@ -3,15 +3,17 @@
 import Link from "next/link";
 
 import { usePlans } from "@/hooks/use-plans";
-import { describeRate } from "@/lib/topup/describe-rate";
+import { useUserCurrency } from "@/hooks/use-user-currency";
+import { describeRateLocal } from "@/lib/currency/describe-rate-local";
 
 export function TopUpButton() {
   const { topup, paymentsEnabled } = usePlans();
+  const currency = useUserCurrency();
 
   if (!topup) {
     return null;
   }
-  const label = `Buy credits (${describeRate(topup)})`;
+  const label = `Buy credits (${describeRateLocal(topup, currency)})`;
   return paymentsEnabled ? (
     <Link href="/subscribe?product=topup">{label}</Link>
   ) : (
