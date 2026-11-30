@@ -9,5 +9,5 @@ class ExtensionRowData(TypedDict, total=False):
     os: str
     extensionVersion: str
     lastUsedAt: str
-    scanCount: int
+    evaluationCount: int
     installedAt: str

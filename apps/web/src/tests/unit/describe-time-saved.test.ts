@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { describeTimeSaved } from "@/lib/time-saved/describe-time-saved";
 
-const config = { minutes_per_scan: 5, credits_per_scan: 1 };
+const config = { minutes_per_evaluation: 5, credits_per_evaluation: 1 };
 
 describe("describeTimeSaved", () => {
   it("describes a monthly plan", () => {

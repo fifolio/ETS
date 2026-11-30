@@ -9,7 +9,7 @@ def user_row(user_id):
 
 
 def usage_row(user_id):
-    return SimpleNamespace(id=user_id, data=SimpleNamespace(scanCount=1))
+    return SimpleNamespace(id=user_id, data=SimpleNamespace(evaluationCount=1))
 
 
 def test_collects_the_owners_of_every_table_that_holds_personal_data(monkeypatch):

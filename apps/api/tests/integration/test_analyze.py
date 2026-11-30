@@ -54,8 +54,8 @@ def stored_cv(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
-def nothing_scanned_before(monkeypatch):
-    monkeypatch.setattr("app.routers.analyze.find_previous_scan", lambda user_id, url: None)
+def nothing_evaluated_before(monkeypatch):
+    monkeypatch.setattr("app.routers.analyze.find_previous_evaluation", lambda user_id, url: None)
 
 
 @pytest.fixture
@@ -97,7 +97,7 @@ def test_the_candidates_preferences_are_sent_to_the_model_with_the_cv(
     monkeypatch.setattr(
         "app.routers.analyze.analyze", lambda cv, job: seen.append(cv) or FAKE_RESULT
     )
-    monkeypatch.setattr("app.routers.analyze.record_scan", lambda *args: None)
+    monkeypatch.setattr("app.routers.analyze.record_evaluation", lambda *args: None)
 
     client.post("/analyze", json=VALID_PAYLOAD)
 
@@ -109,24 +109,24 @@ def test_without_preferences_the_cv_is_sent_alone(monkeypatch, stored_cv, logged
     monkeypatch.setattr(
         "app.routers.analyze.analyze", lambda cv, job: seen.append(cv) or FAKE_RESULT
     )
-    monkeypatch.setattr("app.routers.analyze.record_scan", lambda *args: None)
+    monkeypatch.setattr("app.routers.analyze.record_evaluation", lambda *args: None)
 
     client.post("/analyze", json=VALID_PAYLOAD)
 
     assert "CANDIDATE PREFERENCES" not in seen[0]
 
 
-def test_analyze_returns_the_verdict_and_records_the_scan(monkeypatch, stored_cv):
+def test_analyze_returns_the_verdict_and_records_the_evaluation(monkeypatch, stored_cv):
     recorded = []
     monkeypatch.setattr("app.routers.analyze.analyze", lambda cv, job: FAKE_RESULT)
-    monkeypatch.setattr("app.routers.analyze.record_scan", lambda *args: recorded.append(args))
+    monkeypatch.setattr("app.routers.analyze.record_evaluation", lambda *args: recorded.append(args))
 
     response = client.post("/analyze", json=VALID_PAYLOAD)
 
     assert response.status_code == 200
     body = response.json()
     assert body["verdict"] == "smash"
-    assert body["already_scanned"] is False
+    assert body["already_evaluated"] is False
     user, result, job_url, job_title, job_text, install_id = recorded[0]
     assert user.id == "user-1"
     assert result == FAKE_RESULT
@@ -135,29 +135,29 @@ def test_analyze_returns_the_verdict_and_records_the_scan(monkeypatch, stored_cv
     assert install_id is None
 
 
-def test_a_page_scanned_before_returns_the_stored_result_and_counts_nothing(monkeypatch, stored_cv):
+def test_a_page_evaluated_before_returns_the_stored_result_and_counts_nothing(monkeypatch, stored_cv):
     calls = []
-    monkeypatch.setattr("app.routers.analyze.find_previous_scan", lambda user_id, url: FAKE_RESULT)
+    monkeypatch.setattr("app.routers.analyze.find_previous_evaluation", lambda user_id, url: FAKE_RESULT)
     monkeypatch.setattr("app.routers.analyze.analyze", lambda cv, job: calls.append("analyze"))
-    monkeypatch.setattr("app.routers.analyze.record_scan", lambda *args: calls.append("record"))
+    monkeypatch.setattr("app.routers.analyze.record_evaluation", lambda *args: calls.append("record"))
 
     response = client.post("/analyze", json=VALID_PAYLOAD)
 
     assert response.status_code == 200
     body = response.json()
-    assert body["already_scanned"] is True
+    assert body["already_evaluated"] is True
     assert (body["verdict"], body["score"]) == ("smash", 82)
     assert calls == []  # no AI call and nothing recorded
 
 
-def test_the_previous_scan_check_uses_the_user_and_the_url_of_the_request(monkeypatch, stored_cv):
+def test_the_previous_evaluation_check_uses_the_user_and_the_url_of_the_request(monkeypatch, stored_cv):
     asked = []
 
     def fake_lookup(user_id, url):
         asked.append((user_id, url))
         return FAKE_RESULT
 
-    monkeypatch.setattr("app.routers.analyze.find_previous_scan", fake_lookup)
+    monkeypatch.setattr("app.routers.analyze.find_previous_evaluation", fake_lookup)
 
     client.post("/analyze", json=VALID_PAYLOAD)
 
@@ -192,17 +192,17 @@ def test_analyze_missing_key_returns_503(monkeypatch, stored_cv):
 def test_the_install_id_header_reaches_the_bookkeeping(monkeypatch, stored_cv):
     recorded = []
     monkeypatch.setattr("app.routers.analyze.analyze", lambda cv, job: FAKE_RESULT)
-    monkeypatch.setattr("app.routers.analyze.record_scan", lambda *args: recorded.append(args))
+    monkeypatch.setattr("app.routers.analyze.record_evaluation", lambda *args: recorded.append(args))
 
     client.post("/analyze", json=VALID_PAYLOAD, headers={"X-ETS-Install-Id": "install-12345678"})
 
     assert recorded[0][-1] == "install-12345678"
 
 
-def test_a_page_scanned_before_only_updates_the_last_use_of_the_install(
+def test_a_page_evaluated_before_only_updates_the_last_use_of_the_install(
     monkeypatch, stored_cv, extension_uses
 ):
-    monkeypatch.setattr("app.routers.analyze.find_previous_scan", lambda user_id, url: FAKE_RESULT)
+    monkeypatch.setattr("app.routers.analyze.find_previous_evaluation", lambda user_id, url: FAKE_RESULT)
 
     client.post("/analyze", json=VALID_PAYLOAD, headers={"X-ETS-Install-Id": "install-12345678"})
 
@@ -210,7 +210,7 @@ def test_a_page_scanned_before_only_updates_the_last_use_of_the_install(
 
 
 def test_a_request_without_the_header_has_no_install(monkeypatch, stored_cv, extension_uses):
-    monkeypatch.setattr("app.routers.analyze.find_previous_scan", lambda user_id, url: FAKE_RESULT)
+    monkeypatch.setattr("app.routers.analyze.find_previous_evaluation", lambda user_id, url: FAKE_RESULT)
 
     client.post("/analyze", json=VALID_PAYLOAD)
 
@@ -230,7 +230,7 @@ def test_an_install_that_was_removed_is_refused(monkeypatch, stored_cv):
 
 def test_a_registered_install_is_accepted(monkeypatch, stored_cv):
     monkeypatch.setattr("app.routers.analyze.analyze", lambda cv, job: FAKE_RESULT)
-    monkeypatch.setattr("app.routers.analyze.record_scan", lambda *args: None)
+    monkeypatch.setattr("app.routers.analyze.record_evaluation", lambda *args: None)
 
     response = client.post(
         "/analyze", json=VALID_PAYLOAD, headers={"X-ETS-Install-Id": "install-12345678"}
@@ -245,7 +245,7 @@ def test_a_request_without_an_install_id_is_not_checked(monkeypatch, stored_cv):
 
     monkeypatch.setattr("app.routers.analyze.find_extension_id", fail)
     monkeypatch.setattr("app.routers.analyze.analyze", lambda cv, job: FAKE_RESULT)
-    monkeypatch.setattr("app.routers.analyze.record_scan", lambda *args: None)
+    monkeypatch.setattr("app.routers.analyze.record_evaluation", lambda *args: None)
 
     assert client.post("/analyze", json=VALID_PAYLOAD).status_code == 200
 
@@ -271,7 +271,7 @@ def test_the_job_board_check_gets_the_user_and_the_page_address(monkeypatch, sto
 
     monkeypatch.setattr("app.routers.analyze.is_job_url_allowed", fake_check)
     monkeypatch.setattr("app.routers.analyze.analyze", lambda cv, job: FAKE_RESULT)
-    monkeypatch.setattr("app.routers.analyze.record_scan", lambda *args: None)
+    monkeypatch.setattr("app.routers.analyze.record_evaluation", lambda *args: None)
 
     client.post("/analyze", json=VALID_PAYLOAD)
 
@@ -304,16 +304,16 @@ def test_the_credit_account_is_set_up_and_a_credit_is_reserved_before_the_model_
         return FAKE_RESULT
 
     monkeypatch.setattr("app.routers.analyze.analyze", fake_analyze)
-    monkeypatch.setattr("app.routers.analyze.record_scan", lambda *args: None)
+    monkeypatch.setattr("app.routers.analyze.record_evaluation", lambda *args: None)
 
     client.post("/analyze", json=VALID_PAYLOAD)
 
     assert [entry[0] for entry in credits] == ["ensure", "reserve", "analyze"]
 
 
-def test_a_successful_scan_keeps_the_credit_spent(monkeypatch, stored_cv, credits):
+def test_a_successful_evaluation_keeps_the_credit_spent(monkeypatch, stored_cv, credits):
     monkeypatch.setattr("app.routers.analyze.analyze", lambda cv, job: FAKE_RESULT)
-    monkeypatch.setattr("app.routers.analyze.record_scan", lambda *args: None)
+    monkeypatch.setattr("app.routers.analyze.record_evaluation", lambda *args: None)
 
     client.post("/analyze", json=VALID_PAYLOAD)
 
@@ -340,20 +340,20 @@ def test_a_missing_ai_key_refunds_the_credit(monkeypatch, stored_cv, credits):
     assert ("refund", "user-1", [("subscription", 1)]) in credits
 
 
-def test_a_page_scanned_before_costs_no_credit(monkeypatch, stored_cv, credits):
-    monkeypatch.setattr("app.routers.analyze.find_previous_scan", lambda user_id, url: FAKE_RESULT)
+def test_a_page_evaluated_before_costs_no_credit(monkeypatch, stored_cv, credits):
+    monkeypatch.setattr("app.routers.analyze.find_previous_evaluation", lambda user_id, url: FAKE_RESULT)
 
     client.post("/analyze", json=VALID_PAYLOAD)
 
     assert credits == []
 
 
-def test_a_scan_is_announced_in_the_notifications(monkeypatch, stored_cv):
+def test_a_evaluation_is_announced_in_the_notifications(monkeypatch, stored_cv):
     sent = []
     monkeypatch.setattr("app.routers.analyze.analyze", lambda cv, job: FAKE_RESULT)
-    monkeypatch.setattr("app.routers.analyze.record_scan", lambda *args: None)
+    monkeypatch.setattr("app.routers.analyze.record_evaluation", lambda *args: None)
     monkeypatch.setattr("app.routers.analyze.notify_user", lambda *args: sent.append(args))
 
     client.post("/analyze", json=VALID_PAYLOAD)
 
-    assert sent and sent[0][:2] == ("user-1", "scan_completed")
+    assert sent and sent[0][:2] == ("user-1", "evaluation_completed")

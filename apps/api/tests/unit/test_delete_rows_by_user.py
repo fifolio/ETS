@@ -23,9 +23,9 @@ def test_one_round_is_enough_when_nothing_remains(monkeypatch):
     tables = FakeTables([[]])
     monkeypatch.setattr(module, "get_tables_db", lambda: tables)
 
-    module.delete_rows_by_user("scans", "user-1")
+    module.delete_rows_by_user("evaluations", "user-1")
 
-    assert tables.delete_calls == ["scans"]
+    assert tables.delete_calls == ["evaluations"]
 
 
 def test_repeats_while_rows_remain(monkeypatch):
@@ -43,5 +43,5 @@ def test_gives_up_after_too_many_rounds(monkeypatch):
     monkeypatch.setattr(module, "MAX_DELETE_ROUNDS", 2)
 
     with pytest.raises(DataDeletionError):
-        module.delete_rows_by_user("scans", "user-1")
+        module.delete_rows_by_user("evaluations", "user-1")
     assert len(tables.delete_calls) == 2

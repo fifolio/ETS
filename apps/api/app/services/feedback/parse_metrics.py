@@ -8,9 +8,9 @@ def parse_metrics(text: str | None) -> FeedbackMetrics:
     try:
         data = json.loads(text or "")
         return FeedbackMetrics(
-            scans=int(data["scans"]),
+            evaluations=int(data["evaluations"]),
             words=int(data["words"]),
             minutes_saved=float(data["minutes_saved"]),
         )
     except (ValueError, KeyError, TypeError):
-        return FeedbackMetrics(scans=0, words=0, minutes_saved=0.0)
+        return FeedbackMetrics(evaluations=0, words=0, minutes_saved=0.0)

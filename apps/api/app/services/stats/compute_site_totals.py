@@ -7,11 +7,11 @@ from app.services.stats.build_site_totals import build_site_totals
 
 def compute_site_totals() -> SiteTotals:
     """Add up the whole usage_stats table, one page at a time."""
-    users = scans = 0
+    users = evaluations = 0
     minutes = cash = 0.0
     for row in iter_table_rows(settings.appwrite_usage_table_id, UsageRow):
         users += 1
-        scans += row.data.scanCount
+        evaluations += row.data.evaluationCount
         minutes += row.data.minutesTotal
         cash += row.data.cashTotal
-    return build_site_totals(users, scans, minutes, cash)
+    return build_site_totals(users, evaluations, minutes, cash)

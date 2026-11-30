@@ -5,7 +5,7 @@ from app.services.appwrite.get_tables_db import get_tables_db
 
 
 def delete_usage_row(user_id: str) -> None:
-    """Delete the user's usage totals. A user who never scanned has none, which is fine."""
+    """Delete the user's usage totals. A user who never evaluated has none, which is fine."""
     try:
         get_tables_db().delete_row(
             database_id=settings.appwrite_database_id,

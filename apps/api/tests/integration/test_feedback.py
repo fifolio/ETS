@@ -27,7 +27,7 @@ def raising(error):
 
 def test_eligibility_is_returned(monkeypatch, logged_in):
     result = FeedbackEligibility(
-        eligible=True, trial_over=True, enough_scans=True, already_submitted=False
+        eligible=True, trial_over=True, enough_evaluations=True, already_submitted=False
     )
     monkeypatch.setattr(
         "app.routers.feedback.eligibility.get_feedback_eligibility", lambda u, n: result

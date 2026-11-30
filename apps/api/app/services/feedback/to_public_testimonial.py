@@ -16,5 +16,5 @@ def to_public_testimonial(row_id: str, row: FeedbackRow) -> PublicTestimonial | 
         display_name=row.displayName or "Anonymous",
         role=row.role or None,
         hours_saved=round(metrics.minutes_saved / 60, 1),
-        scans=metrics.scans,
+        evaluations=metrics.evaluations,
     )

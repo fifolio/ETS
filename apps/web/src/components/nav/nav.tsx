@@ -6,6 +6,7 @@ import { useOnboardingStore } from "@/stores/onboarding/onboarding-store";
 import { LoggedInLinks } from "./logged-in-links";
 import { LoggedOutLinks } from "./logged-out-links";
 import { SettingUpLinks } from "./setting-up-links";
+import { NotificationBell } from "@/components/notifications/notification-bell";
 
 export function Nav() {
     const user = useAuthStore((state) => state.user);
@@ -22,5 +23,10 @@ export function Nav() {
             </nav>
         );
     }
-    return <nav>{setupComplete ? <LoggedInLinks name={user.name} /> : <SettingUpLinks name={user.name} />}</nav>;
+    return (
+        <nav>
+            {setupComplete ? <LoggedInLinks name={user.name} /> : <SettingUpLinks name={user.name} />}{" "}
+            <NotificationBell />
+        </nav>
+    );
 }

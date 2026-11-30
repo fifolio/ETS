@@ -5,7 +5,7 @@ from app.schemas.credit_entry_out import CreditEntryOut
 from app.schemas.credit_history_page import CreditHistoryPage
 
 client = TestClient(app)
-ENTRY = CreditEntryOut(amount=-1, kind="subscription", reason="Job scan", created_at=None)
+ENTRY = CreditEntryOut(amount=-1, kind="subscription", reason="Job evaluation", created_at=None)
 PAGE = CreditHistoryPage(items=[ENTRY], page=1, page_size=10, total=1, total_pages=1)
 
 

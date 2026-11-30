@@ -7,7 +7,7 @@ client = TestClient(app)
 
 TOTALS = SiteTotals(
     total_users=12,
-    total_scans=340,
+    total_evaluations=340,
     total_minutes_saved=1500.0,
     total_hours_saved=25.0,
     total_cash_saved_usd=1250.5,

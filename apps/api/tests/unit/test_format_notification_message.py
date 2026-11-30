@@ -18,7 +18,7 @@ def test_a_missing_detail_is_left_out_without_failing():
 
 def test_braces_in_a_value_stay_plain_text():
     message = format_notification_message(
-        "scan_completed", {"job": "Dev {x} {0}", "verdict": "smash"}
+        "evaluation_completed", {"job": "Dev {x} {0}", "verdict": "smash"}
     )
 
     assert "Dev {x} {0}" in message
@@ -26,7 +26,7 @@ def test_braces_in_a_value_stay_plain_text():
 
 def test_line_breaks_are_removed_and_long_values_are_cut():
     message = format_notification_message(
-        "scan_completed", {"job": "a\nb" + "x" * 200, "verdict": "pass"}
+        "evaluation_completed", {"job": "a\nb" + "x" * 200, "verdict": "pass"}
     )
 
     assert "\n" not in message and "x" * 81 not in message

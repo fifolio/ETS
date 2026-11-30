@@ -11,7 +11,7 @@ SAMPLE = PublicTestimonial(
     display_name="Jane D.",
     role="Nurse",
     hours_saved=1.7,
-    scans=18,
+    evaluations=18,
 )
 
 
@@ -39,7 +39,7 @@ def test_only_public_fields_are_exposed(monkeypatch):
 
     keys = set(client.get("/testimonials").json()[0])
 
-    assert keys == {"id", "quote", "display_name", "role", "hours_saved", "scans"}
+    assert keys == {"id", "quote", "display_name", "role", "hours_saved", "evaluations"}
 
 
 def test_the_limit_is_validated():

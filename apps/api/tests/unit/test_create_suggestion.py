@@ -1,5 +1,5 @@
 import app.services.suggestions.create_suggestion as module
-from app.services.scans.hash_job_url import hash_job_url
+from app.services.evaluations.hash_job_url import hash_job_url
 from app.types.validated_suggestion import ValidatedSuggestion
 
 

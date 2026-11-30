@@ -1,4 +1,4 @@
-from app.services.scans.hash_job_url import hash_job_url
+from app.services.evaluations.hash_job_url import hash_job_url
 
 
 def test_the_same_page_gives_the_same_hash_however_it_was_reached():

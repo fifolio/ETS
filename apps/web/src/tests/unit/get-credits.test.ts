@@ -12,7 +12,7 @@ beforeEach(() => {
 
 describe("getCredits", () => {
     it("asks the API for the balances", async () => {
-        const body = { subscription: 10, promotional: 2, purchased: 5, total: 17, credits_per_scan: 1 };
+        const body = { subscription: 10, promotional: 2, purchased: 5, total: 17, credits_per_evaluation: 1 };
         apiFetch.mockResolvedValue(new Response(JSON.stringify(body), { status: 200 }));
 
         expect(await getCredits()).toEqual(body);

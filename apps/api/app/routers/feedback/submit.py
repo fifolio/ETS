@@ -34,7 +34,7 @@ def send_feedback(payload: FeedbackRequest, user: VerifiedUser) -> FeedbackRecei
             status_code=403,
             detail=(
                 f"Feedback opens after {settings.feedback_min_days} days "
-                f"and {settings.feedback_min_scans} scans."
+                f"and {settings.feedback_min_evaluations} evaluations."
             ),
         ) from exc
     notify_user(user.id, "feedback_received", None, f"feedback:{user.id}")

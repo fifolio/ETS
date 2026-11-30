@@ -30,24 +30,24 @@ def install(monkeypatch, finds, create_error=None):
     return created, updated
 
 
-def test_a_new_install_is_created_with_zero_scans(monkeypatch):
+def test_a_new_install_is_created_with_zero_evaluations(monkeypatch):
     created, updated = install(monkeypatch, [None])
 
     assert module.register_extension("user-1", REGISTRATION) is True
     assert created[0]["userId"] == "user-1"
     assert created[0]["installId"] == "install-12345678"
-    assert created[0]["scanCount"] == 0
+    assert created[0]["evaluationCount"] == 0
     assert updated == []
     assert "installedAt" in created[0]
 
 
-def test_a_known_install_is_refreshed_without_touching_its_scan_count(monkeypatch):
+def test_a_known_install_is_refreshed_without_touching_its_evaluation_count(monkeypatch):
     created, updated = install(monkeypatch, ["row-1"])
 
     assert module.register_extension("user-1", REGISTRATION) is False
     assert created == []
     assert updated[0][0] == "row-1"
-    assert "scanCount" not in updated[0][1]
+    assert "evaluationCount" not in updated[0][1]
     assert updated[0][1]["browser"] == "Chrome"
     assert "installedAt" not in updated[0][1]
 

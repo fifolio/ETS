@@ -11,5 +11,5 @@ def to_extension_info(row_id: str, row: ExtensionRow) -> ExtensionInfo:
         extension_version=row.extensionVersion,
         installed_at=row.installedAt,
         last_used_at=row.lastUsedAt,
-        scan_count=row.scanCount,
+        evaluation_count=row.evaluationCount,
     )

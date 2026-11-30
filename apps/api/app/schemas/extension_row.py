@@ -12,4 +12,4 @@ class ExtensionRow(BaseModel):
     extensionVersion: str | None = None
     installedAt: str | None = None
     lastUsedAt: str | None = None
-    scanCount: int = 0
+    evaluationCount: int = 0

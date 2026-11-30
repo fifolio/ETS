@@ -3,6 +3,6 @@ export interface CreditsInfo {
     promotional: number;
     purchased: number;
     total: number;
-    credits_per_scan: number;
+    credits_per_evaluation: number;
     renews_at: string | null;
 } 

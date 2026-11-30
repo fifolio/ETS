@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useFormSubmit } from "@/hooks/use-form-submit";
 import { validateResetPassword } from "@/lib/account/validate-new-password";
 import { changePassword } from "@/services/auth/change-password";
+import { reportAccountEvent } from "@/services/notifications/report-account-event";
 
 export function ChangePasswordForm() {
     const [version, setVersion] = useState(0);
@@ -21,6 +22,7 @@ export function ChangePasswordForm() {
             throw new Error(problem);
         }
         await changePassword(oldPassword, newPassword);
+        await reportAccountEvent("password_changed");
         setVersion((value) => value + 1); // a new key empties the form
         setDone(true);
     });

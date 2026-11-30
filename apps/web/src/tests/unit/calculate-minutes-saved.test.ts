@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { calculateMinutesSaved } from "@/lib/time-saved/calculate-minutes-saved";
 
-const config = { minutes_per_scan: 5, credits_per_scan: 1 };
+const config = { minutes_per_evaluation: 5, credits_per_evaluation: 1 };
 
 describe("calculateMinutesSaved", () => {
   it.each([
@@ -15,16 +15,16 @@ describe("calculateMinutesSaved", () => {
     expect(calculateMinutesSaved(credits, config)).toBe(minutes);
   });
 
-  it("counts scans, not credits, when a scan costs more than one credit", () => {
-    expect(calculateMinutesSaved(10, { minutes_per_scan: 5, credits_per_scan: 2 })).toBe(25);
+  it("counts evaluations, not credits, when an evaluation costs more than one credit", () => {
+    expect(calculateMinutesSaved(10, { minutes_per_evaluation: 5, credits_per_evaluation: 2 })).toBe(25);
   });
 
   it("rounds to whole minutes", () => {
-    expect(calculateMinutesSaved(3, { minutes_per_scan: 2.5, credits_per_scan: 1 })).toBe(8);
+    expect(calculateMinutesSaved(3, { minutes_per_evaluation: 2.5, credits_per_evaluation: 1 })).toBe(8);
   });
 
-  it("is zero without credits or with an invalid cost per scan", () => {
+  it("is zero without credits or with an invalid cost per evaluation", () => {
     expect(calculateMinutesSaved(0, config)).toBe(0);
-    expect(calculateMinutesSaved(10, { minutes_per_scan: 5, credits_per_scan: 0 })).toBe(0);
+    expect(calculateMinutesSaved(10, { minutes_per_evaluation: 5, credits_per_evaluation: 0 })).toBe(0);
   });
 });

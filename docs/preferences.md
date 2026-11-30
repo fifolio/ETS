@@ -28,7 +28,7 @@ only; the chosen language is used by the extension.
 
 ## What the AI receives
 
-Each scan sends the CV and, when set, these preferences: target role, industry, seniority,
+Each evaluation sends the CV and, when set, these preferences: target role, industry, seniority,
 years of experience, current location, desired locations, work arrangements, employment types,
 and willingness to relocate. They are cleaned (80 characters per value, no line breaks, 8 items
 per list) and put under their own header with rules telling the model to judge fit, not skill.

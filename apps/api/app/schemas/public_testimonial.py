@@ -7,4 +7,4 @@ class PublicTestimonial(BaseModel):
     display_name: str
     role: str | None
     hours_saved: float
-    scans: int
+    evaluations: int

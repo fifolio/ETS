@@ -32,7 +32,7 @@ def test_spends_a_credit_and_records_it_in_the_history(monkeypatch):
 
     assert module.reserve_credits("user-1") == [("subscription", 1)]
     assert attempts == [[("subscription", 1)]]
-    assert ledger == [("user-1", -1, "subscription", "Job scan")]
+    assert ledger == [("user-1", -1, "subscription", "Job evaluation")]
 
 
 def test_not_enough_credits_spends_nothing(monkeypatch):

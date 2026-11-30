@@ -1,0 +1,32 @@
+import type { NotificationIconKey } from "@/types/notifications";
+
+/** Which icon group each kind of notification uses. Add new kinds here. */
+export const NOTIFICATION_ICON_KEYS: Record<string, NotificationIconKey> = {
+  payment_confirmed: "payment",
+  payment_failed: "payment",
+  payment_not_applied: "payment",
+  refund_processed: "payment",
+  plan_activated: "plan",
+  plan_renewed: "plan",
+  job_boards_enabled: "plan",
+  subscription_cancelled: "plan",
+  subscription_renewing: "plan",
+  subscription_ending: "plan",
+  subscription_ended: "plan",
+  credits_welcome: "credits",
+  credits_delayed: "credits",
+  credits_renewed: "credits",
+  credits_low: "credits",
+  credits_out: "credits",
+  evaluation_completed: "evaluate",
+  cv_uploaded: "account",
+  cv_deleted: "account",
+  email_verified: "account",
+  password_changed: "account",
+  extension_installed: "account",
+  feedback_received: "account",
+  job_board_suggestion_received: "support",
+  ticket_opened: "support",
+  ticket_answered: "support",
+  ticket_closed: "support",
+};

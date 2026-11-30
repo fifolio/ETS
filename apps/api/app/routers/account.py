@@ -20,7 +20,7 @@ router = APIRouter(
     status_code=204,
     summary="Delete your account and all your data",
     description=(
-        "Deletes your CV, scans, credits, usage totals, and extensions, then the account itself. "
+        "Deletes your CV, evaluations, credits, usage totals, and extensions, then the account itself. "
         "Testimonials and payment records are kept. A paid subscription that is still set to "
         "renew must be cancelled first. This can't be undone."
     ),

@@ -3,7 +3,7 @@ from appwrite.id import ID
 from app.constants.suggestions import SUGGESTION_STATUS_PENDING
 from app.core.config import settings
 from app.services.appwrite.get_tables_db import get_tables_db
-from app.services.scans.hash_job_url import hash_job_url
+from app.services.evaluations.hash_job_url import hash_job_url
 from app.types.suggestion_row_data import SuggestionRowData
 from app.types.validated_suggestion import ValidatedSuggestion
 

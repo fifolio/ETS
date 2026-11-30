@@ -7,7 +7,7 @@ from app.types.usage_stats import UsageStats
 
 
 def get_usage_stats(user_id: str) -> UsageStats:
-    """The user's running totals. A user who never scanned has zeros."""
+    """The user's running totals. A user who never evaluated has zeros."""
     result = get_tables_db().list_rows(
         database_id=settings.appwrite_database_id,
         table_id=settings.appwrite_usage_table_id,
@@ -15,10 +15,10 @@ def get_usage_stats(user_id: str) -> UsageStats:
         model_type=UsageRow,
     )
     if not result.rows:
-        return UsageStats(scans=0, words=0, minutes=0, cash=0)
+        return UsageStats(evaluations=0, words=0, minutes=0, cash=0)
     row = result.rows[0].data
     return UsageStats(
-        scans=row.scanCount,
+        evaluations=row.evaluationCount,
         words=row.wordsTotal,
         minutes=row.minutesTotal,
         cash=row.cashTotal,

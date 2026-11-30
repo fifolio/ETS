@@ -1,7 +1,7 @@
 "use client";
 
 import { useCredits } from "@/hooks/use-credits";
-import { countScansLeft } from "@/lib/credits/count-scans-left";
+import { countEvaluationsLeft } from "@/lib/credits/count-evaluations-left";
 import { describeRenewsAt } from "@/lib/credits/describe-renews-at";
 import { TimeSavedLine } from "../billing/time-saved-line";
 import { TopUpButton } from "./top-up-button";
@@ -18,7 +18,7 @@ export function CreditsSection() {
         <>
           <p>
             {credits.total} credits (about{" "}
-            {countScansLeft(credits.total, credits.credits_per_scan)} scans)
+            {countEvaluationsLeft(credits.total, credits.credits_per_evaluation)} evaluations)
             <br />
             <TimeSavedLine credits={credits.total} />
           </p>
@@ -32,9 +32,9 @@ export function CreditsSection() {
             Credits are used in this order: monthly allowance, welcome bonus,
             purchased. The monthly allowance resets each billing period and
             doesn&apos;t roll over. The welcome bonus (25 credits, granted once per
-            account) and purchased credits don&apos;t expire. A scan costs{" "}
-            {credits.credits_per_scan} credit, and a job page you already
-            scanned costs nothing.
+            account) and purchased credits don&apos;t expire. An evaluation costs{" "}
+            {credits.credits_per_evaluation} credit, and a job page you already
+            evaluated costs nothing.
           </p>
           <TopUpButton />
         </>

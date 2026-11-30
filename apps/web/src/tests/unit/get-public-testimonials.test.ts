@@ -17,7 +17,7 @@ afterEach(() => {
 
 describe("getPublicTestimonials", () => {
     it("returns the testimonials from the public endpoint", async () => {
-        const list = [{ id: "1", quote: "Great", display_name: "Jane D.", role: null, hours_saved: 2, scans: 20 }];
+        const list = [{ id: "1", quote: "Great", display_name: "Jane D.", role: null, hours_saved: 2, evaluations: 20 }];
         fetchMock.mockResolvedValue(new Response(JSON.stringify(list), { status: 200 }));
 
         expect(await getPublicTestimonials()).toEqual(list);

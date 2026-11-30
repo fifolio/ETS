@@ -1,7 +1,7 @@
 from app.schemas.feedback_row import FeedbackRow
 from app.services.feedback.to_public_testimonial import to_public_testimonial
 
-METRICS = '{"scans": 18, "words": 9000, "minutes_saved": 100.0}'
+METRICS = '{"evaluations": 18, "words": 9000, "minutes_saved": 100.0}'
 
 
 def make_row(**overrides):
@@ -27,7 +27,7 @@ def test_an_approved_row_becomes_a_public_testimonial():
         "display_name": "Jane D.",
         "role": "Nurse",
         "hours_saved": 1.7,
-        "scans": 18,
+        "evaluations": 18,
     }
 
 

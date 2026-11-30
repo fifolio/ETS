@@ -7,7 +7,7 @@ logger = logging.getLogger(__name__)
 
 
 def refund_credits(
-    user_id: str, steps: list[tuple[str, int]], reason: str = "Refund: the scan failed"
+    user_id: str, steps: list[tuple[str, int]], reason: str = "Refund: the evaluation failed"
 ) -> None:
     """Give back credits that were reserved for something that then failed. Never raises."""
     for kind, amount in steps:

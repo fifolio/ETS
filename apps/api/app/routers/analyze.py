@@ -17,8 +17,8 @@ from app.services.extensions.record_extension_use import record_extension_use
 from app.services.job_boards.is_job_url_allowed import is_job_url_allowed
 from app.services.notifications.notify_user import notify_user
 from app.services.profile.with_candidate_profile import with_candidate_profile
-from app.services.scans.find_previous_scan import find_previous_scan
-from app.services.usage.record_scan import record_scan
+from app.services.evaluations.find_previous_evaluation import find_previous_evaluation
+from app.services.usage.record_evaluation import record_evaluation
 from app.types.verified_user import VerifiedUser
 
 logger = logging.getLogger(__name__)
@@ -46,8 +46,8 @@ router = APIRouter(
     response_description="Verdict, score, and reasons for the match.",
     summary="Smash or pass a job post",
     description=(
-        "Compares the logged-in user's stored CV with a job post. If this user already scanned "
-        "the same page, the stored result is returned with already_scanned set to true, and "
+        "Compares the logged-in user's stored CV with a job post. If this user already evaluated "
+        "the same page, the stored result is returned with already_evaluated set to true, and "
         "nothing is counted again."
     ),
 )
@@ -59,7 +59,7 @@ def analyze_job(
 
     cv = get_cv(user.id)
     if cv is None:
-        raise HTTPException(status_code=404, detail="Upload your CV before scanning a job.")
+        raise HTTPException(status_code=404, detail="Upload your CV before evaluating a job.")
 
     if install_id and find_extension_id(user.id, install_id) is None:
         raise HTTPException(
@@ -73,10 +73,10 @@ def analyze_job(
             detail="This job board isn't enabled for your account. Check Settings, Job boards.",
         )
 
-    previous = find_previous_scan(user.id, payload.job_url)
+    previous = find_previous_evaluation(user.id, payload.job_url)
     if previous is not None:
         record_extension_use(user.id, install_id, counted=False)
-        return AnalyzeResponse(**previous.model_dump(), already_scanned=True)
+        return AnalyzeResponse(**previous.model_dump(), already_evaluated=True)
 
     ensure_credit_account(user.id, datetime.now(UTC))
     reserved = reserve_credits(user.id)
@@ -99,11 +99,11 @@ def analyze_job(
             status_code=502, detail="The AI model failed to respond. Please try again."
         ) from exc
 
-    record_scan(user, result, payload.job_url, payload.job_title, payload.job_text, install_id)
+    record_evaluation(user, result, payload.job_url, payload.job_title, payload.job_text, install_id)
     verdict = getattr(result, "verdict", "")
     notify_user(
         user.id,
-        "scan_completed",
+        "evaluation_completed",
         {"job": payload.job_title or "a job post", "verdict": verdict},
     )
     return AnalyzeResponse(**result.model_dump())

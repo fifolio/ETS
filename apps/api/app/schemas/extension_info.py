@@ -9,4 +9,4 @@ class ExtensionInfo(BaseModel):
     extension_version: str | None
     installed_at: str | None
     last_used_at: str | None
-    scan_count: int
+    evaluation_count: int

@@ -76,3 +76,38 @@ def test_a_user_who_hasnt_verified_their_email_can_read_notifications_too(monkey
 
 def test_notifications_need_a_login():
     assert client.get("/notifications").status_code == 401
+
+
+def test_an_account_event_is_announced(monkeypatch, logged_in):
+    asked = []
+    monkeypatch.setattr(
+        f"{MODULE}.report_account_event", lambda user, event, now: asked.append(event) or True
+    )
+
+    response = client.post("/notifications/account-event", json={"event": "password_changed"})
+
+    assert response.status_code == 200 and response.json() == {"created": True}
+    assert asked == ["password_changed"]
+
+
+def test_an_account_event_that_cant_be_confirmed_returns_409(monkeypatch, logged_in):
+    from app.exceptions.account_event_refused_error import AccountEventRefusedError
+
+    def refuse(user, event, now):
+        raise AccountEventRefusedError("No recent password change was found.")
+
+    monkeypatch.setattr(f"{MODULE}.report_account_event", refuse)
+
+    assert (
+        client.post("/notifications/account-event", json={"event": "password_changed"}).status_code
+        == 409
+    )
+
+
+def test_an_unknown_account_event_is_rejected(logged_in):
+    assert (
+        client.post(
+            "/notifications/account-event", json={"event": "deleted_everything"}
+        ).status_code
+        == 422
+    )

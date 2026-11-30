@@ -2,6 +2,7 @@ from datetime import UTC, datetime
 
 import app.services.payments.activate_plan as module
 from tests.conftest import make_notice, make_subscription
+from app.types.job_board import JobBoard
 
 NOW = datetime(2026, 12, 5, tzinfo=UTC)
 
@@ -21,6 +22,8 @@ def install(monkeypatch, current=None):
     monkeypatch.setattr(
         module, "cancel_replaced_membership", lambda mid: calls.append(("cancel", mid))
     )
+    monkeypatch.setattr(module, "list_active_job_boards", lambda: [])
+    monkeypatch.setattr(module, "select_boards_for_plan", lambda boards, plan: [])
     return calls
 
 
@@ -129,6 +132,37 @@ def test_a_new_plan_is_announced(monkeypatch):
 
     assert sent == [
         ("user-1", "plan_activated", {"plan": "Next Move", "credits": 150}, "payment:pay_1")
+    ]
+
+
+def test_newly_enabled_job_boards_are_announced_on_upgrade(monkeypatch):
+    install(monkeypatch)
+    boards = [
+        JobBoard("linkedin", "LinkedIn", "https://linkedin.com/jobs", "explore"),
+        JobBoard("indeed", "Indeed", "https://indeed.com/jobs", "nextmove"),
+    ]
+    monkeypatch.setattr(module, "list_active_job_boards", lambda: boards)
+    monkeypatch.setattr(
+        module,
+        "select_boards_for_plan",
+        lambda items, plan: [
+            board
+            for board in items
+            if (plan == "explore" and board.min_plan == "explore")
+            or (plan == "nextmove")
+        ],
+    )
+    sent = []
+    monkeypatch.setattr(module, "notify_user", lambda *args: sent.append(args))
+
+    module.activate_plan(
+        make_notice(sku="plan_nextmove", membership_id="mem_1"),
+        "nextmove",
+        NOW,
+    )
+
+    assert ("job_boards_enabled", {"plan": "Next Move", "boards": "Indeed"}) in [
+        (call[1], call[2]) for call in sent
     ]
 
 

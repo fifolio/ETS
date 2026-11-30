@@ -6,7 +6,7 @@ export interface InstalledExtension {
     extension_version: string | null;
     installed_at: string | null;
     last_used_at: string | null;
-    scan_count: number;
+    evaluation_count: number;
 }
 
 export interface ExtensionRowProps {

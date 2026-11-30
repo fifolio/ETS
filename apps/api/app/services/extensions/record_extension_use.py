@@ -6,7 +6,7 @@ logger = logging.getLogger(__name__)
 
 
 def record_extension_use(user_id: str, install_id: str | None, counted: bool) -> None:
-    """Update the install's usage. Never raises: tracking must not break a scan."""
+    """Update the install's usage. Never raises: tracking must not break an evaluation."""
     if not install_id:
         return
     try:

@@ -24,7 +24,7 @@ const item = {
     extension_version: "0.1.0",
     installed_at: null,
     last_used_at: null,
-    scan_count: 2,
+    evaluation_count: 2,
 };
 
 beforeEach(() => {

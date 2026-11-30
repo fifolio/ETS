@@ -17,13 +17,16 @@ NOTIFICATION_KINDS: dict[str, NotificationKind] = {
     "credits_out": NotificationKind(
         "warning", "You are out of credits. Buy a top-up or upgrade your plan."
     ),
-    "scan_completed": NotificationKind("info", "Evaluated {job}: {verdict}. 1 credit used."),
+    "evaluation_completed": NotificationKind("info", "Evaluated {job}: {verdict}. 1 credit used."),
     # billing
     "payment_confirmed": NotificationKind(
         "success", "Payment of {amount} confirmed: {credits} credits added."
     ),
     "plan_activated": NotificationKind(
         "success", "Your plan is now {plan}: {credits} monthly credits."
+    ),
+    "job_boards_enabled": NotificationKind(
+        "success", "New job boards are enabled by your {plan} plan: {boards}."
     ),
     "plan_renewed": NotificationKind(
         "success", "{plan} renewed: your monthly credits were reset to {credits}."
@@ -47,6 +50,9 @@ NOTIFICATION_KINDS: dict[str, NotificationKind] = {
     "cv_deleted": NotificationKind("info", "Your CV was deleted."),
     "email_verified": NotificationKind("success", "Your email address is verified."),
     "password_changed": NotificationKind("success", "Your password was changed."),
+    "job_board_suggestion_received": NotificationKind(
+        "success", "Your job board suggestion for {board} was received."
+    ),
     "extension_installed": NotificationKind(
         "success", "The extension was connected to your account ({browser})."
     ),

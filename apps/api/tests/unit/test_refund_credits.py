@@ -28,8 +28,8 @@ def test_gives_back_each_credit_and_records_it_in_the_history(monkeypatch):
 
     assert balance == STEPS
     assert ledger == [
-        ("user-1", 1, "promotional", "Refund: the scan failed"),
-        ("user-1", 2, "subscription", "Refund: the scan failed"),
+        ("user-1", 1, "promotional", "Refund: the evaluation failed"),
+        ("user-1", 2, "subscription", "Refund: the evaluation failed"),
     ]
 
 

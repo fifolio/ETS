@@ -11,7 +11,7 @@ router = APIRouter(tags=["stats"])
     "/stats/totals",
     response_model=SiteTotals,
     summary="Public totals for the landing page",
-    description="Users, scans, time saved, and cash saved, /"
+    description="Users, evaluations, time saved, and cash saved, /"
     "added up over everyone. Public and cached.",
 )
 def site_totals(response: Response) -> SiteTotals:

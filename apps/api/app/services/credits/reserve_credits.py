@@ -1,7 +1,7 @@
 import logging
 from datetime import UTC, datetime
 
-from app.constants.credits import CREDITS_PER_SCAN, MAX_SPEND_ATTEMPTS
+from app.constants.credits import CREDITS_PER_EVALUATION, MAX_SPEND_ATTEMPTS
 from app.services.credits.apply_spend_steps import apply_spend_steps
 from app.services.credits.plan_spend import plan_spend
 from app.services.credits.read_credit_balance import get_credit_balance
@@ -12,7 +12,7 @@ logger = logging.getLogger(__name__)
 
 
 def reserve_credits(
-    user_id: str, amount: int = CREDITS_PER_SCAN, reason: str = "Job scan"
+    user_id: str, amount: int = CREDITS_PER_EVALUATION, reason: str = "Job evaluation"
 ) -> list[tuple[str, int]] | None:
     """Spend credits monthly allowance first, then welcome bonus, then purchased.
 

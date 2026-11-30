@@ -37,9 +37,9 @@ $0.125 (2.7x). The $3 minimum loses about 16% to fees (`TOPUP_MIN_CENTS`).
 
 ## Time saved (an estimate)
 
-One scan saves, on average, 5 minutes of reading: a 600-word posting at 0.5 seconds per word
-(`apps/api/app/constants/time_saved.py`). Time saved = credits / credits per scan x minutes per
-scan. The API serves the numbers in `GET /plans` (`time_saved`); the web app only multiplies.
+One evaluation saves, on average, 5 minutes of reading: a 600-word posting at 0.5 seconds per word
+(`apps/api/app/constants/time_saved.py`). Time saved = credits / credits per evaluation x minutes per
+evaluation. The API serves the numbers in `GET /plans` (`time_saved`); the web app only multiplies.
 Plan cards show it per month, and the top-up page shows it for the selected credits.
 
 ## Currency display

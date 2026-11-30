@@ -19,7 +19,7 @@ describe("getSiteTotals", () => {
     it("returns the totals from the public endpoint", async () => {
         const totals = {
             total_users: 12,
-            total_scans: 340,
+            total_evaluations: 340,
             total_minutes_saved: 1500,
             total_hours_saved: 25,
             total_cash_saved_usd: 1250.5,

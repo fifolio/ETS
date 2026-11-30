@@ -60,3 +60,20 @@ def test_a_failure_is_logged_and_never_raised(monkeypatch, caplog):
     module.notify_user("user-1", "cv_uploaded")
 
     assert "Could not create the cv_uploaded notification" in caplog.text
+
+
+def test_says_true_when_a_notification_was_created(monkeypatch):
+    install(monkeypatch, result=True)
+
+    assert module.notify_user("user-1", "cv_uploaded") is True
+
+
+def test_says_false_for_a_repeated_key_an_unknown_kind_and_a_failure(monkeypatch):
+    install(monkeypatch, result=False)
+    assert module.notify_user("user-1", "cv_uploaded", None, "k") is False
+
+    install(monkeypatch)
+    assert module.notify_user("user-1", "nope") is False
+
+    install(monkeypatch, error=RuntimeError("table down"))
+    assert module.notify_user("user-1", "cv_uploaded") is False

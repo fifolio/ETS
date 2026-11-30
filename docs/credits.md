@@ -16,10 +16,10 @@ Credits are used in this order: monthly allowance, welcome bonus (kind `promotio
   spend the same credit twice.
 - A new user gets an Explore subscription row and 15 credits the first time credits are needed.
 
-## Scans
+## Evaluations
 
-A scan costs 1 credit. It is reserved before the AI runs and refunded (with a ledger row) if the
-AI fails. A page the user already scanned returns the stored result and costs nothing. With no
+An evaluation costs 1 credit. It is reserved before the AI runs and refunded (with a ledger row) if the
+AI fails. A page the user already evaluated returns the stored result and costs nothing. With no
 credits, `POST /analyze` answers 402.
 
 Account deletion removes balances, the credit history, and the subscription row. Payment

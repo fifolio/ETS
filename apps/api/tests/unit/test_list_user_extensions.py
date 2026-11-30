@@ -3,7 +3,7 @@ from types import SimpleNamespace
 import app.services.extensions.list_user_extensions as module
 
 
-def row(row_id, last_used, scans=0):
+def row(row_id, last_used, evaluations=0):
     data = SimpleNamespace(
         browser="Chrome",
         browserVersion="130",
@@ -11,7 +11,7 @@ def row(row_id, last_used, scans=0):
         extensionVersion="0.1.0",
         installedAt="2026-11-01T10:00:00+00:00",
         lastUsedAt=last_used,
-        scanCount=scans,
+        evaluationCount=evaluations,
     )
     return SimpleNamespace(id=row_id, data=data)
 
@@ -43,9 +43,9 @@ def test_an_install_that_was_never_used_comes_last(monkeypatch):
 
 
 def test_asks_only_for_the_installs_of_this_user(monkeypatch):
-    seen = install(monkeypatch, [row("a", None, scans=3)])
+    seen = install(monkeypatch, [row("a", None, evaluations=3)])
 
     items = module.list_user_extensions("user-1")
 
     assert "userId" in seen["queries"][0] and "user-1" in seen["queries"][0]
-    assert (items[0].browser, items[0].scan_count) == ("Chrome", 3)
+    assert (items[0].browser, items[0].evaluation_count) == ("Chrome", 3)

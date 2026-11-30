@@ -24,7 +24,7 @@ def make_user(labels=None):
 
 def eligibility(eligible=True):
     return FeedbackEligibility(
-        eligible=eligible, trial_over=eligible, enough_scans=eligible, already_submitted=False
+        eligible=eligible, trial_over=eligible, enough_evaluations=eligible, already_submitted=False
     )
 
 
@@ -48,7 +48,7 @@ def test_stores_a_pending_row_with_a_snapshot_and_marks_the_user(env):
     assert row["displayName"] == "Jane D."
     assert row["role"] == "Nurse"
     assert row["consent"] is True
-    assert '"scans": 18' in row["metricsSaved"]
+    assert '"evaluations": 18' in row["metricsSaved"]
     assert env.labeled == [("user-1", [], "feedbackdone")]
 
 

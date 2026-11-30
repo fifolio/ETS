@@ -1,13 +1,13 @@
 from app.core.config import settings
 from app.services.appwrite.get_tables_db import get_tables_db
-from app.types.scan_savings import ScanSavings
+from app.types.evaluation_savings import EvaluationSavings
 
 
-def increment_usage(user_id: str, words: int, savings: ScanSavings) -> None:
-    """Add one scan and its words, minutes, and cash to the user's totals (atomic per column)."""
+def increment_usage(user_id: str, words: int, savings: EvaluationSavings) -> None:
+    """Add one evaluation and its words, minutes, and cash to the user's totals (atomic per column)."""
     tables = get_tables_db()
     amounts = (
-        ("scanCount", 1),
+        ("evaluationCount", 1),
         ("wordsTotal", words),
         ("minutesTotal", savings.minutes),
         ("cashTotal", savings.cash),

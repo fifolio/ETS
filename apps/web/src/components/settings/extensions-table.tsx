@@ -12,7 +12,7 @@ export function ExtensionsTable({ extensions, onRemove }: ExtensionsTableProps) 
                     <th>Extension</th>
                     <th>Installed</th>
                     <th>Last used</th>
-                    <th>Scans</th>
+                    <th>Evaluations</th>
                     <th />
                 </tr>
             </thead>

@@ -22,13 +22,13 @@ def row(amount, kind, reason, created="2026-12-01T10:00:00+00:00"):
 
 
 def test_maps_the_rows_and_the_page_information(monkeypatch):
-    rows = [row(-1, "subscription", "Job scan"), row(25, "promotional", "Welcome bonus")]
+    rows = [row(-1, "subscription", "Job evaluation"), row(25, "promotional", "Welcome bonus")]
     monkeypatch.setattr(module, "get_tables_db", lambda: FakeTables(rows, 25))
 
     page = module.list_credit_history("user-1", 2, "all", "all")
 
     assert [(e.amount, e.kind, e.reason) for e in page.items] == [
-        (-1, "subscription", "Job scan"),
+        (-1, "subscription", "Job evaluation"),
         (25, "promotional", "Welcome bonus"),
     ]
     assert page.items[0].created_at == "2026-12-01T10:00:00+00:00"

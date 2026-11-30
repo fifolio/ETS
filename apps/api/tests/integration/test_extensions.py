@@ -23,7 +23,7 @@ INFO = ExtensionInfo(
     extension_version="0.1.0",
     installed_at="2026-11-01T10:00:00+00:00",
     last_used_at=None,
-    scan_count=4,
+    evaluation_count=4,
 )
 
 
@@ -83,7 +83,7 @@ def test_lists_the_installs_of_the_user(monkeypatch, logged_in):
     response = client.get("/extensions")
 
     assert response.status_code == 200
-    assert response.json()[0]["scan_count"] == 4
+    assert response.json()[0]["evaluation_count"] == 4
 
 
 def test_an_empty_list_when_there_are_no_installs(monkeypatch, logged_in):

@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     appwrite_api_key: str = ""
     appwrite_database_id: str = ""
     appwrite_cvs_table_id: str = ""
-    appwrite_scans_table_id: str = ""
+    appwrite_evaluations_table_id: str = ""
     appwrite_testimonials_table_id: str = ""
     appwrite_usage_table_id: str = ""
     appwrite_industries_table_id: str = ""
@@ -40,7 +40,7 @@ class Settings(BaseSettings):
     setup_deadline_hours: int = 48
 
     feedback_min_days: int = 7
-    feedback_min_scans: int = 15
+    feedback_min_evaluations: int = 15
 
     payment_provider: str = ""
 

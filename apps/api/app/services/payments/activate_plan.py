@@ -1,7 +1,10 @@
+import logging
 from datetime import datetime, timedelta
 
 from app.services.account.set_user_plan import set_user_plan
 from app.services.credits.apply_plan_credits import apply_plan_credits
+from app.services.job_boards.list_active_job_boards import list_active_job_boards
+from app.services.job_boards.select_boards_for_plan import select_boards_for_plan
 from app.services.notifications.notify_user import notify_user
 from app.services.payments.cancel_replaced_membership import cancel_replaced_membership
 from app.services.plans.find_plan import find_plan
@@ -11,6 +14,7 @@ from app.types.payment_notice import PaymentNotice
 
 # A new plan remains provisional until the provider confirms the first payment.
 PROVISIONAL_PERIOD_DAYS = 30
+logger = logging.getLogger(__name__)
 
 
 def activate_plan(notice: PaymentNotice, plan_id: str, now: datetime) -> None:
@@ -54,3 +58,22 @@ def activate_plan(notice: PaymentNotice, plan_id: str, now: datetime) -> None:
             {"plan": plan.name, "credits": plan.subscription_credits},
             f"payment:{notice.payment_id}",
         )
+        previous_plan = current.plan if current is not None else "explore"
+        try:
+            boards = list_active_job_boards()
+            previous_ids = {board.id for board in select_boards_for_plan(boards, previous_plan)}
+            newly_enabled = [
+                board.name
+                for board in select_boards_for_plan(boards, plan_id)
+                if board.id not in previous_ids
+            ]
+        except Exception:
+            logger.exception("Could not determine newly enabled job boards for user %s", notice.user_id)
+            newly_enabled = []
+        if newly_enabled:
+            notify_user(
+                notice.user_id,
+                "job_boards_enabled",
+                {"plan": plan.name, "boards": ", ".join(newly_enabled)},
+                f"job-boards-enabled:{notice.payment_id}",
+            )

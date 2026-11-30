@@ -5,11 +5,11 @@ def install(monkeypatch, row_id):
     updated, incremented = [], []
     monkeypatch.setattr(module, "find_extension_id", lambda user_id, install_id: row_id)
     monkeypatch.setattr(module, "update_extension", lambda rid, data: updated.append((rid, data)))
-    monkeypatch.setattr(module, "increment_extension_scans", incremented.append)
+    monkeypatch.setattr(module, "increment_extension_evaluations", incremented.append)
     return updated, incremented
 
 
-def test_a_counted_use_updates_the_time_and_adds_a_scan(monkeypatch):
+def test_a_counted_use_updates_the_time_and_adds_a_evaluation(monkeypatch):
     updated, incremented = install(monkeypatch, "row-1")
 
     module.touch_extension("user-1", "install-12345678", counted=True)

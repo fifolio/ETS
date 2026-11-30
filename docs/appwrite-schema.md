@@ -39,21 +39,21 @@ Indexes:
 
 The unique index guarantees one CV per user.
 
-### Table `scans`
+### Table `evaluations`
 
 Stores the history of smash-or-pass results. The full job post text is intentionally **not** stored.
 
 | Column | Type | Required | Notes |
 |---|---|---|---|
 | `userId` | Varchar, size 64 | Yes | Appwrite account ID of the owner |
-| `jobUrl` | Text | No | Page that was scanned |
+| `jobUrl` | Text | No | Page that was evaluated |
 | `urlHash` | Varchar, size 64 | No | Hash of the page URL |
 | `jobTitle` | Varchar, size 255 | No | Job title, if detected |
 | `verdict` | Enum: `smash`, `pass` | Yes | Result of the analysis |
 | `score` | Integer, min 0, max 100 | Yes | Match score |
 | `resultJson` | Text | Yes | Full `MatchResult` response as JSON |
 | `wordCount` | Integer, min 0 | Yes | Number of words in the analyzed job post |
-| `minutesSaved` | Float | No | Minutes saved by the scan (default 0) |
+| `minutesSaved` | Float | No | Minutes saved by the evaluation (default 0) |
 | `cashEquivalent` | Float | No | Cash equivalent of the time saved (default 0) |
 
 Indexes:
@@ -63,7 +63,7 @@ Indexes:
 | `userId_key` | Key | `userId` |
 | `userId_urlHash` | Unique | `userId`, `urlHash` |
 
-A page scanned twice by the same user returns the stored result and counts once.
+A page evaluated twice by the same user returns the stored result and counts once.
 
 ### Table `usage_stats`
 
@@ -71,7 +71,7 @@ Stores aggregate usage totals per user. Use the user's Appwrite account ID as th
 
 | Column | Type | Required | Notes |
 |---|---|---|---|
-| `scanCount` | Integer, min 0 | No | Total scans (default 0) |
+| `evaluationCount` | Integer, min 0 | No | Total evaluations (default 0) |
 | `wordsTotal` | Integer, min 0 | No | Total words analyzed (default 0) |
 | `minutesTotal` | Float | No | Total minutes saved (default 0) |
 | `cashTotal` | Float | No | Total cash equivalent (default 0) |
@@ -92,7 +92,7 @@ Stores browser extension installations registered to a user. Leave table permiss
 | `extensionVersion` | Varchar, size 20 | No | Extension version |
 | `installedAt` | Datetime | Yes | When the install first registered |
 | `lastUsedAt` | Datetime | Yes | Last time the extension was used |
-| `scanCount` | Integer, min 0 | No | Scans attributed to this installation (default 0) |
+| `evaluationCount` | Integer, min 0 | No | Evaluations attributed to this installation (default 0) |
 
 Indexes:
 
@@ -309,8 +309,8 @@ Create a key under **Overview → Integrations → API keys**, named `ets-api`, 
 
 | Scope | Used for |
 |---|---|
-| `rows.read` | Reading CVs, scan history, extension registrations, and job board suggestions |
-| `rows.write` | Saving CVs, scan results, extension registrations, and job board suggestions |
+| `rows.read` | Reading CVs, evaluation history, extension registrations, and job board suggestions |
+| `rows.write` | Saving CVs, evaluation results, extension registrations, and job board suggestions |
 | `users.read` | List and read user accounts |
 | `users.write` | Update user labels and delete expired accounts |
 
@@ -352,7 +352,7 @@ Set these in the root `.env` file (see `.env.example` for the empty template):
 | `APPWRITE_API_KEY` | The server key from step 5 (secret) |
 | `APPWRITE_DATABASE_ID` | `ets` |
 | `APPWRITE_CVS_TABLE_ID` | `cvs` |
-| `APPWRITE_SCANS_TABLE_ID` | `scans` |
+| `APPWRITE_EVALUATIONS_TABLE_ID` | `evaluations` |
 | `APPWRITE_TESTIMONIALS_TABLE_ID` | `testimonials` |
 | `APPWRITE_EXTENSIONS_TABLE_ID` | `extensions` |
 | `APPWRITE_SUGGESTIONS_TABLE_ID` | `job_board_suggestions` |
@@ -364,11 +364,11 @@ The web app additionally needs `NEXT_PUBLIC_APPWRITE_ENDPOINT` and `NEXT_PUBLIC_
 1. The user signs up and logs in through the web app, and Appwrite creates a session.
 2. The client sends a short-lived token (JWT) from that session to the ETS API.
 3. The API verifies the token with Appwrite to learn the user's ID.
-4. The API reads and writes the user's CV and scan history with its secret server key.
+4. The API reads and writes the user's CV and evaluation history with its secret server key.
 
 ## Deleting an account
 
 Deleting an account (the 48-hour cleanup, `DELETE /account`, or a manual deletion in the
 console followed by the next cleanup run) removes the user's CV row and file, usage totals,
-scans, extension registrations, and job board suggestions. Testimonials are kept on purpose:
+evaluations, extension registrations, and job board suggestions. Testimonials are kept on purpose:
 delete a row by hand in the `testimonials` table if a user asks for it to be erased.

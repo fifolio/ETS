@@ -15,5 +15,5 @@ class PlansResponse(BaseModel):
         )
     )
     time_saved: TimeSavedConfigOut = Field(
-        description="How much reading time a scan saves, on average"
+        description="How much reading time an evaluation saves, on average"
     )

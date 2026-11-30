@@ -9,7 +9,7 @@ export function DeleteCvButton() {
     const [error, setError] = useState("");
 
     async function handleClick() {
-        if (!window.confirm("Delete your CV? You will need to upload it again to scan jobs.")) {
+        if (!window.confirm("Delete your CV? You will need to upload it again to evaluate jobs.")) {
             return;
         }
         setError("");

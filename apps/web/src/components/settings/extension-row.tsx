@@ -12,7 +12,7 @@ export function ExtensionRow({ extension, onRemove }: ExtensionRowProps) {
             <td>{extension.extension_version || "Unknown"}</td>
             <td>{formatDateTime(extension.installed_at, "Unknown")}</td>
             <td>{formatDateTime(extension.last_used_at, "Never")}</td>
-            <td>{extension.scan_count}</td>
+            <td>{extension.evaluation_count}</td>
             <td>
                 <button type="button" onClick={() => onRemove(extension.id)}>
                     Remove

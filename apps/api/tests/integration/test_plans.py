@@ -56,6 +56,6 @@ def test_the_time_saved_rules_come_from_the_server(monkeypatch):
     monkeypatch.setattr("app.routers.plans.list_active_job_boards", lambda: BOARDS)
 
     assert client.get("/plans").json()["time_saved"] == {
-        "minutes_per_scan": 5.0,
-        "credits_per_scan": 1,
+        "minutes_per_evaluation": 5.0,
+        "credits_per_evaluation": 1,
     }

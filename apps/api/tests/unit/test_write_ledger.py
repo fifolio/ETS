@@ -19,14 +19,14 @@ def test_stores_the_event_and_returns_its_id(monkeypatch):
     tables = FakeTables()
     monkeypatch.setattr(module, "get_tables_db", lambda: tables)
 
-    row_id = module.write_ledger("user-1", -1, "promotional", "Job scan", None, "key-1")
+    row_id = module.write_ledger("user-1", -1, "promotional", "Job evaluation", None, "key-1")
 
     assert row_id == tables.calls[0]["row_id"]
     assert tables.calls[0]["data"] == {
         "userId": "user-1",
         "amount": -1,
         "kind": "promotional",
-        "reason": "Job scan",
+        "reason": "Job evaluation",
         "refId": None,
         "idempotencyKey": "key-1",
     }

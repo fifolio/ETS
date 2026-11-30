@@ -4,7 +4,7 @@ from app.schemas.match_result import MatchResult
 
 
 class AnalyzeResponse(MatchResult):
-    already_scanned: bool = Field(
+    already_evaluated: bool = Field(
         default=False,
-        description="True when this page was scanned before: the stored result is returned",
+        description="True when this page was evaluated before: the stored result is returned",
     )

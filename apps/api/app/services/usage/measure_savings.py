@@ -4,13 +4,13 @@ from app.services.catalog.get_job_rate import get_job_rate
 from app.services.usage.minutes_to_cash import minutes_to_cash
 from app.services.usage.words_to_minutes import words_to_minutes
 from app.types.authenticated_user import AuthenticatedUser
-from app.types.scan_savings import ScanSavings
+from app.types.evaluation_savings import EvaluationSavings
 
 logger = logging.getLogger(__name__)
 
 
-def measure_savings(user: AuthenticatedUser, words: int) -> ScanSavings:
-    """Minutes and cash a scan of `words` words saved.
+def measure_savings(user: AuthenticatedUser, words: int) -> EvaluationSavings:
+    """Minutes and cash an evaluation of `words` words saved.
 
     The rate comes from the jobs table, never from the user's own (editable) preferences.
     """
@@ -24,5 +24,5 @@ def measure_savings(user: AuthenticatedUser, words: int) -> ScanSavings:
             logger.exception("Could not read the hourly rate of job %s", job_id)
     if rate is None:
         logger.warning("No hourly rate for user %s, so the cash saved is 0", user.id)
-        return ScanSavings(minutes=minutes, cash=0.0)
-    return ScanSavings(minutes=minutes, cash=minutes_to_cash(minutes, rate))
+        return EvaluationSavings(minutes=minutes, cash=0.0)
+    return EvaluationSavings(minutes=minutes, cash=minutes_to_cash(minutes, rate))

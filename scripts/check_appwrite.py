@@ -12,7 +12,7 @@ def main():
     tables = get_tables_db()
     checks = {
         "cvs": settings.appwrite_cvs_table_id,
-        "scans": settings.appwrite_scans_table_id,
+        "evaluations": settings.appwrite_evaluations_table_id,
         "usage_stats": settings.appwrite_usage_table_id,
         "testimonials": settings.appwrite_testimonials_table_id,
         "industries": settings.appwrite_industries_table_id,

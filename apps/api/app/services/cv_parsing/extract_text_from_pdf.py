@@ -19,5 +19,5 @@ def extract_text_from_pdf(data: bytes) -> str:
         text = clean_text("\n".join(page.get_text() for page in doc))
 
     if len(text) < MIN_TEXT_LENGTH:
-        raise CVParsingError("No readable text found. The PDF may be a scanned image.")
+        raise CVParsingError("No readable text found. The PDF may be an image-only PDF.")
     return text

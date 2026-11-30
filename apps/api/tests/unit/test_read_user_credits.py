@@ -27,7 +27,7 @@ def test_creates_the_credit_account_first_and_returns_the_balances(monkeypatch):
 
     assert order == ["ensure", "read"]
     assert (result.subscription, result.promotional, result.purchased) == (10, 2, 5)
-    assert (result.total, result.credits_per_scan) == (17, 1)
+    assert (result.total, result.credits_per_evaluation) == (17, 1)
 
 
 def test_a_missing_balance_row_shows_zeros(monkeypatch):

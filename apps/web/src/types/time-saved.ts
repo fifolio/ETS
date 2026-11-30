@@ -1,6 +1,6 @@
 export interface TimeSavedConfig {
-  minutes_per_scan: number;
-  credits_per_scan: number;
+  minutes_per_evaluation: number;
+  credits_per_evaluation: number;
 }
 
 export interface TimeSavedResponse {

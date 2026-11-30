@@ -6,6 +6,8 @@ from app.exceptions.suggestion_rejected_error import SuggestionRejectedError
 from app.schemas.error_response import ErrorResponse
 from app.schemas.job_board_suggestion_request import JobBoardSuggestionRequest
 from app.schemas.suggestion_receipt import SuggestionReceipt
+from app.services.evaluations.hash_job_url import hash_job_url
+from app.services.notifications.notify_user import notify_user
 from app.services.suggestions.submit_suggestion import submit_suggestion
 from app.types.verified_user import VerifiedUser
 
@@ -40,4 +42,10 @@ def suggest_job_board(payload: JobBoardSuggestionRequest, user: VerifiedUser) ->
         remaining = submit_suggestion(user.id, payload, datetime.now(UTC))
     except SuggestionRejectedError as exc:
         raise HTTPException(status_code=exc.status_code, detail=exc.message) from exc
+    notify_user(
+        user.id,
+        "job_board_suggestion_received",
+        {"board": payload.name},
+        f"job-board-suggestion:{user.id}:{hash_job_url(payload.url)}",
+    )
     return SuggestionReceipt(status="pending", remaining_today=remaining)

@@ -1,7 +1,7 @@
 export interface FeedbackEligibility {
     eligible: boolean;
     trial_over: boolean;
-    enough_scans: boolean;
+    enough_evaluations: boolean;
     already_submitted: boolean;
 }
 
@@ -17,7 +17,7 @@ export interface PublicTestimonial {
     display_name: string;
     role: string | null;
     hours_saved: number;
-    scans: number;
+    evaluations: number;
 }
 
 export interface TestimonialCardProps {

@@ -1,6 +1,6 @@
 import pytest
 
-from app.services.scans.normalize_job_url import normalize_job_url
+from app.services.evaluations.normalize_job_url import normalize_job_url
 
 
 @pytest.mark.parametrize(
