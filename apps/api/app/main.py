@@ -25,6 +25,7 @@ from app.routers import (
     testimonials,
     webhooks,
 )
+from app.routers import help as help_router
 from app.routers.catalog import industries, industry_jobs
 from app.routers.cv import delete_cv, read_cv, upload_cv
 from app.routers.extensions import list_extensions, register, revoke_extension
@@ -53,6 +54,7 @@ app.add_middleware(
 register_exception_handlers(app)
 
 app.include_router(health.router)
+app.include_router(help_router.router)
 app.include_router(upload_cv.router)
 app.include_router(read_cv.router)
 app.include_router(analyze.router)

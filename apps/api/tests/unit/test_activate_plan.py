@@ -1,8 +1,8 @@
 from datetime import UTC, datetime
 
 import app.services.payments.activate_plan as module
-from tests.conftest import make_notice, make_subscription
 from app.types.job_board import JobBoard
+from tests.conftest import make_notice, make_subscription
 
 NOW = datetime(2026, 12, 5, tzinfo=UTC)
 
@@ -148,8 +148,7 @@ def test_newly_enabled_job_boards_are_announced_on_upgrade(monkeypatch):
         lambda items, plan: [
             board
             for board in items
-            if (plan == "explore" and board.min_plan == "explore")
-            or (plan == "nextmove")
+            if (plan == "explore" and board.min_plan == "explore") or (plan == "nextmove")
         ],
     )
     sent = []

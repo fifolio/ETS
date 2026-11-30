@@ -3,8 +3,8 @@ import logging
 from appwrite.query import Query
 
 from app.core.config import settings
-from app.schemas.match_result import MatchResult
 from app.schemas.evaluation_row import EvaluationRow
+from app.schemas.match_result import MatchResult
 from app.services.appwrite.get_tables_db import get_tables_db
 
 logger = logging.getLogger(__name__)

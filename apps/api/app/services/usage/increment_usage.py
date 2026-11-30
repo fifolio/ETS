@@ -4,7 +4,7 @@ from app.types.evaluation_savings import EvaluationSavings
 
 
 def increment_usage(user_id: str, words: int, savings: EvaluationSavings) -> None:
-    """Add one evaluation and its words, minutes, and cash to the user's totals (atomic per column)."""
+    """Add an evaluation's words, minutes, and cash to the user's totals atomically."""
     tables = get_tables_db()
     amounts = (
         ("evaluationCount", 1),

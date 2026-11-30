@@ -119,7 +119,9 @@ def test_without_preferences_the_cv_is_sent_alone(monkeypatch, stored_cv, logged
 def test_analyze_returns_the_verdict_and_records_the_evaluation(monkeypatch, stored_cv):
     recorded = []
     monkeypatch.setattr("app.routers.analyze.analyze", lambda cv, job: FAKE_RESULT)
-    monkeypatch.setattr("app.routers.analyze.record_evaluation", lambda *args: recorded.append(args))
+    monkeypatch.setattr(
+        "app.routers.analyze.record_evaluation", lambda *args: recorded.append(args)
+    )
 
     response = client.post("/analyze", json=VALID_PAYLOAD)
 
@@ -135,11 +137,17 @@ def test_analyze_returns_the_verdict_and_records_the_evaluation(monkeypatch, sto
     assert install_id is None
 
 
-def test_a_page_evaluated_before_returns_the_stored_result_and_counts_nothing(monkeypatch, stored_cv):
+def test_a_page_evaluated_before_returns_the_stored_result_and_counts_nothing(
+    monkeypatch, stored_cv
+):
     calls = []
-    monkeypatch.setattr("app.routers.analyze.find_previous_evaluation", lambda user_id, url: FAKE_RESULT)
+    monkeypatch.setattr(
+        "app.routers.analyze.find_previous_evaluation", lambda user_id, url: FAKE_RESULT
+    )
     monkeypatch.setattr("app.routers.analyze.analyze", lambda cv, job: calls.append("analyze"))
-    monkeypatch.setattr("app.routers.analyze.record_evaluation", lambda *args: calls.append("record"))
+    monkeypatch.setattr(
+        "app.routers.analyze.record_evaluation", lambda *args: calls.append("record")
+    )
 
     response = client.post("/analyze", json=VALID_PAYLOAD)
 
@@ -150,7 +158,9 @@ def test_a_page_evaluated_before_returns_the_stored_result_and_counts_nothing(mo
     assert calls == []  # no AI call and nothing recorded
 
 
-def test_the_previous_evaluation_check_uses_the_user_and_the_url_of_the_request(monkeypatch, stored_cv):
+def test_the_previous_evaluation_check_uses_the_user_and_the_url_of_the_request(
+    monkeypatch, stored_cv
+):
     asked = []
 
     def fake_lookup(user_id, url):
@@ -192,7 +202,9 @@ def test_analyze_missing_key_returns_503(monkeypatch, stored_cv):
 def test_the_install_id_header_reaches_the_bookkeeping(monkeypatch, stored_cv):
     recorded = []
     monkeypatch.setattr("app.routers.analyze.analyze", lambda cv, job: FAKE_RESULT)
-    monkeypatch.setattr("app.routers.analyze.record_evaluation", lambda *args: recorded.append(args))
+    monkeypatch.setattr(
+        "app.routers.analyze.record_evaluation", lambda *args: recorded.append(args)
+    )
 
     client.post("/analyze", json=VALID_PAYLOAD, headers={"X-ETS-Install-Id": "install-12345678"})
 
@@ -202,7 +214,9 @@ def test_the_install_id_header_reaches_the_bookkeeping(monkeypatch, stored_cv):
 def test_a_page_evaluated_before_only_updates_the_last_use_of_the_install(
     monkeypatch, stored_cv, extension_uses
 ):
-    monkeypatch.setattr("app.routers.analyze.find_previous_evaluation", lambda user_id, url: FAKE_RESULT)
+    monkeypatch.setattr(
+        "app.routers.analyze.find_previous_evaluation", lambda user_id, url: FAKE_RESULT
+    )
 
     client.post("/analyze", json=VALID_PAYLOAD, headers={"X-ETS-Install-Id": "install-12345678"})
 
@@ -210,7 +224,9 @@ def test_a_page_evaluated_before_only_updates_the_last_use_of_the_install(
 
 
 def test_a_request_without_the_header_has_no_install(monkeypatch, stored_cv, extension_uses):
-    monkeypatch.setattr("app.routers.analyze.find_previous_evaluation", lambda user_id, url: FAKE_RESULT)
+    monkeypatch.setattr(
+        "app.routers.analyze.find_previous_evaluation", lambda user_id, url: FAKE_RESULT
+    )
 
     client.post("/analyze", json=VALID_PAYLOAD)
 
@@ -341,7 +357,9 @@ def test_a_missing_ai_key_refunds_the_credit(monkeypatch, stored_cv, credits):
 
 
 def test_a_page_evaluated_before_costs_no_credit(monkeypatch, stored_cv, credits):
-    monkeypatch.setattr("app.routers.analyze.find_previous_evaluation", lambda user_id, url: FAKE_RESULT)
+    monkeypatch.setattr(
+        "app.routers.analyze.find_previous_evaluation", lambda user_id, url: FAKE_RESULT
+    )
 
     client.post("/analyze", json=VALID_PAYLOAD)
 

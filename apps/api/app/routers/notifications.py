@@ -9,6 +9,7 @@ from app.schemas.error_response import ErrorResponse
 from app.schemas.marked_read_out import MarkedReadOut
 from app.schemas.notification_page import NotificationPage
 from app.schemas.unread_count_out import UnreadCountOut
+from app.services.help.sync_ticket_notices import sync_ticket_notices
 from app.services.notifications.count_unread_notifications import count_unread_notifications
 from app.services.notifications.list_notifications import list_notifications
 from app.services.notifications.mark_all_notifications_read import mark_all_notifications_read
@@ -31,6 +32,7 @@ def notifications(
     user: CurrentUser,
     cursor: str | None = Query(None, max_length=64, pattern=r"^[A-Za-z0-9._-]+$"),
 ) -> NotificationPage:
+    sync_ticket_notices(user.id)
     return list_notifications(user.id, cursor)
 
 
@@ -38,6 +40,7 @@ def notifications(
     "/unread-count", response_model=UnreadCountOut, summary="How many notifications are unread"
 )
 def unread_count(user: CurrentUser) -> UnreadCountOut:
+    sync_ticket_notices(user.id)
     return UnreadCountOut(unread_count=count_unread_notifications(user.id))
 
 

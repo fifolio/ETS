@@ -238,6 +238,48 @@ is never stored.
 
 No additional indexes are needed; the API looks up records by row ID.
 
+### Table `help_tickets`
+
+Stores support requests and staff replies. Leave table permissions empty.
+
+| Column | Type | Required | Notes |
+|---|---|---|---|
+| `userId` | Varchar, size 64 | Yes | Appwrite account ID; use `anonymous` for visitors |
+| `reference` | Varchar, size 12 | Yes | Public ticket reference |
+| `email` | Varchar, size 254 | Yes | Address for the support reply |
+| `helpType` | Varchar, size 20 | Yes | Help form type |
+| `category` | Varchar, size 40 | Yes | Help form category |
+| `urgency` | Varchar, size 10 | Yes | Default `normal` |
+| `subject` | Varchar, size 120 | Yes | Ticket subject |
+| `message` | Varchar, size 5000 | Yes | Ticket message |
+| `status` | Enum: `open`, `answered`, `closed` | Yes | Default `open` |
+| `staffReply` | Varchar, size 5000 | No | Staff's latest reply |
+| `notifiedStatus` | Varchar, size 12 | No | Last status shown to the user; default `open` |
+| `isSettled` | Boolean | No | Default `false` |
+| `plan` | Varchar, size 20 | No | User plan at submission |
+| `userAgent` | Varchar, size 200 | No | Browser or client user agent |
+| `attachmentFileId` | Varchar, size 64 | No | File ID in `help_attachments` |
+| `attachmentName` | Varchar, size 80 | No | Original attachment name |
+
+Indexes:
+
+| Index | Type | Columns |
+|---|---|---|
+| `reference_unique` | Unique | `reference` |
+| `userId_key` | Key | `userId` |
+| `userId_isSettled` | Key | `userId`, `isSettled` |
+| `userId_status` | Key | `userId`, `status` |
+| `email_key` | Key | `email` |
+
+### Storage bucket `help_attachments`
+
+Leave bucket permissions empty and disable file security.
+
+| Setting | Value |
+|---|---|
+| Maximum file size | 3 MB |
+| Allowed file extensions | `png`, `jpg`, `jpeg`, `webp` |
+
 ### Account preferences
 
 The app writes these preference keys: `industryId`, `industry`, `jobId`, `role`, `hourlyRateUsd`, `seniority`, `yearsOfExperience`, `currentLocation`, `desiredLocations`, `workArrangements`, `employmentTypes`, `willingToRelocate`, `jobBoardIds`, `theme`, and `language`.
@@ -356,6 +398,8 @@ Set these in the root `.env` file (see `.env.example` for the empty template):
 | `APPWRITE_TESTIMONIALS_TABLE_ID` | `testimonials` |
 | `APPWRITE_EXTENSIONS_TABLE_ID` | `extensions` |
 | `APPWRITE_SUGGESTIONS_TABLE_ID` | `job_board_suggestions` |
+| `APPWRITE_HELP_TICKETS_TABLE_ID` | `help_tickets` |
+| `APPWRITE_HELP_BUCKET_ID` | `help_attachments` |
 
 The web app additionally needs `NEXT_PUBLIC_APPWRITE_ENDPOINT` and `NEXT_PUBLIC_APPWRITE_PROJECT_ID` in `apps/web/.env.local`. Never put the API key in a variable that starts with `NEXT_PUBLIC_`, because those values are sent to the browser.
 

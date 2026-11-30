@@ -12,12 +12,12 @@ from app.services.credits.ensure_credit_account import ensure_credit_account
 from app.services.credits.refund_credits import refund_credits
 from app.services.credits.reserve_credits import reserve_credits
 from app.services.cv.get_cv import get_cv
+from app.services.evaluations.find_previous_evaluation import find_previous_evaluation
 from app.services.extensions.find_extension_id import find_extension_id
 from app.services.extensions.record_extension_use import record_extension_use
 from app.services.job_boards.is_job_url_allowed import is_job_url_allowed
 from app.services.notifications.notify_user import notify_user
 from app.services.profile.with_candidate_profile import with_candidate_profile
-from app.services.evaluations.find_previous_evaluation import find_previous_evaluation
 from app.services.usage.record_evaluation import record_evaluation
 from app.types.verified_user import VerifiedUser
 
@@ -99,7 +99,9 @@ def analyze_job(
             status_code=502, detail="The AI model failed to respond. Please try again."
         ) from exc
 
-    record_evaluation(user, result, payload.job_url, payload.job_title, payload.job_text, install_id)
+    record_evaluation(
+        user, result, payload.job_url, payload.job_title, payload.job_text, install_id
+    )
     verdict = getattr(result, "verdict", "")
     notify_user(
         user.id,

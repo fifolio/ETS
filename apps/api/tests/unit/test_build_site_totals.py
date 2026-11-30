@@ -20,4 +20,8 @@ def test_hours_are_the_minutes_divided_by_60():
 def test_an_empty_table_gives_zeros():
     totals = build_site_totals(0, 0, 0.0, 0.0)
 
-    assert (totals.total_users, totals.total_evaluations, totals.total_cash_saved_usd) == (0, 0, 0.0)
+    assert (totals.total_users, totals.total_evaluations, totals.total_cash_saved_usd) == (
+        0,
+        0,
+        0.0,
+    )

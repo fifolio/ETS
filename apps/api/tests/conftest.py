@@ -46,6 +46,11 @@ def no_real_notifications(monkeypatch):
     )
 
 
+@pytest.fixture(autouse=True)
+def no_ticket_sync(monkeypatch):
+    monkeypatch.setattr("app.routers.notifications.sync_ticket_notices", lambda user_id: None)
+
+
 def make_notice(**overrides):
     values = {
         "provider": "whop",

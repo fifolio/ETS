@@ -12,7 +12,8 @@ def get_feedback_eligibility(user: AuthenticatedUser, now: datetime) -> Feedback
     already_submitted = FEEDBACK_DONE_LABEL in user.labels
     trial_over = is_trial_over(user.registered_at, now)
     enough_evaluations = (
-        count_evaluations_up_to(user.id, settings.feedback_min_evaluations) >= settings.feedback_min_evaluations
+        count_evaluations_up_to(user.id, settings.feedback_min_evaluations)
+        >= settings.feedback_min_evaluations
     )
     return FeedbackEligibility(
         eligible=trial_over and enough_evaluations and not already_submitted,

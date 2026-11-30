@@ -4,7 +4,9 @@ import app.services.stats.compute_site_totals as module
 
 
 def usage_row(user_id, evaluations, minutes, cash):
-    data = SimpleNamespace(evaluationCount=evaluations, wordsTotal=0, minutesTotal=minutes, cashTotal=cash)
+    data = SimpleNamespace(
+        evaluationCount=evaluations, wordsTotal=0, minutesTotal=minutes, cashTotal=cash
+    )
     return SimpleNamespace(id=user_id, data=data)
 
 

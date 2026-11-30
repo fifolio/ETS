@@ -25,7 +25,13 @@ def test_stores_the_word_count_the_minutes_and_the_cash(monkeypatch):
     )
 
     module.save_evaluation(
-        "user-1", result, "https://example.com", "Dev", 900, EvaluationSavings(4.0, 3.3333), "abc123"
+        "user-1",
+        result,
+        "https://example.com",
+        "Dev",
+        900,
+        EvaluationSavings(4.0, 3.3333),
+        "abc123",
     )
 
     data = tables.calls[0]["data"]

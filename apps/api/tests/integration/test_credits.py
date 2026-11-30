@@ -7,7 +7,9 @@ from app.types.authenticated_user import AuthenticatedUser
 
 client = TestClient(app)
 
-CREDITS = CreditsOut(subscription=10, promotional=2, purchased=5, total=17, credits_per_evaluation=1)
+CREDITS = CreditsOut(
+    subscription=10, promotional=2, purchased=5, total=17, credits_per_evaluation=1
+)
 
 
 def test_returns_the_balances_of_the_logged_in_user(monkeypatch, logged_in):

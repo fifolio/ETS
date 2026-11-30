@@ -6,7 +6,7 @@ from app.types.evaluation_savings import EvaluationSavings
 
 
 def record_evaluation_usage(user_id: str, words: int, savings: EvaluationSavings) -> None:
-    """Count one evaluation of `words` words for the user, creating their row on the first evaluation."""
+    """Count an evaluation and create the user's usage row on the first evaluation."""
     try:
         increment_usage(user_id, words, savings)
     except AppwriteException as exc:

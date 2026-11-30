@@ -68,7 +68,9 @@ def activate_plan(notice: PaymentNotice, plan_id: str, now: datetime) -> None:
                 if board.id not in previous_ids
             ]
         except Exception:
-            logger.exception("Could not determine newly enabled job boards for user %s", notice.user_id)
+            logger.exception(
+                "Could not determine newly enabled job boards for user %s", notice.user_id
+            )
             newly_enabled = []
         if newly_enabled:
             notify_user(

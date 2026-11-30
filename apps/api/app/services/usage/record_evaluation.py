@@ -3,9 +3,9 @@ import logging
 from appwrite.exception import AppwriteException
 
 from app.schemas.match_result import MatchResult
-from app.services.extensions.record_extension_use import record_extension_use
 from app.services.evaluations.hash_job_url import hash_job_url
 from app.services.evaluations.save_evaluation import save_evaluation
+from app.services.extensions.record_extension_use import record_extension_use
 from app.services.text.count_words import count_words
 from app.services.usage.measure_savings import measure_savings
 from app.services.usage.record_evaluation_usage import record_evaluation_usage
@@ -22,7 +22,10 @@ def record_evaluation(
     job_text: str,
     install_id: str | None = None,
 ) -> None:
-    """Save the evaluation and add it to the user's totals. Never raises: the verdict matters more."""
+    """Save the evaluation and add it to the user's totals.
+
+    Never raises: the verdict matters more.
+    """
     words = count_words(job_text)
     savings = measure_savings(user, words)
     url_hash = hash_job_url(job_url) if job_url else None

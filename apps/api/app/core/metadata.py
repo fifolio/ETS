@@ -71,4 +71,5 @@ TAGS_METADATA = [
     {"name": "credits", "description": "The user's credit balance."},
     {"name": "payments", "description": "Your payment history."},
     {"name": "notifications", "description": "Your recent account notifications."},
+    {"name": "help", "description": "Open and follow help requests."},
 ]

@@ -27,6 +27,7 @@ def main():
         "payments": settings.appwrite_payments_table_id,
         "deleted_emails": settings.appwrite_deleted_emails_table_id,
         "notifications": settings.appwrite_notifications_table_id,
+        "help_tickets": settings.appwrite_help_tickets_table_id,
 
     }
     for name, table_id in checks.items():

@@ -30,6 +30,9 @@ def install(monkeypatch, fail_on=None):
     monkeypatch.setattr(module, "delete_cv", make("cv"))
     monkeypatch.setattr(module, "delete_usage_row", make("usage"))
     monkeypatch.setattr(
+        module, "delete_user_tickets", lambda user_id: calls.append(("tickets", user_id))
+    )
+    monkeypatch.setattr(
         module, "delete_row_by_id", lambda table_id, row_id: calls.append((table_id, row_id))
     )
     monkeypatch.setattr(
@@ -53,6 +56,7 @@ def test_deletes_everything_the_user_left_behind_but_not_payments_or_testimonial
         ("extensions-table", "user-1"),
         ("suggestions-table", "user-1"),
         ("notifications-table", "user-1"),
+        ("tickets", "user-1"),
     ]
 
 

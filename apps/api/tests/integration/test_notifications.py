@@ -111,3 +111,23 @@ def test_an_unknown_account_event_is_rejected(logged_in):
         ).status_code
         == 422
     )
+
+
+def test_reading_the_notifications_checks_the_help_tickets_first(monkeypatch, logged_in):
+    checked = []
+    monkeypatch.setattr(f"{MODULE}.sync_ticket_notices", lambda user_id: checked.append(user_id))
+    monkeypatch.setattr(f"{MODULE}.list_notifications", lambda user_id, cursor: PAGE)
+
+    client.get("/notifications")
+
+    assert checked == ["user-1"]
+
+
+def test_the_unread_count_checks_the_help_tickets_first(monkeypatch, logged_in):
+    checked = []
+    monkeypatch.setattr(f"{MODULE}.sync_ticket_notices", lambda user_id: checked.append(user_id))
+    monkeypatch.setattr(f"{MODULE}.count_unread_notifications", lambda user_id: 0)
+
+    client.get("/notifications/unread-count")
+
+    assert checked == ["user-1"]

@@ -31,6 +31,8 @@ class Settings(BaseSettings):
     appwrite_payments_table_id: str = ""
     appwrite_deleted_emails_table_id: str = ""
     appwrite_notifications_table_id: str = ""
+    appwrite_help_tickets_table_id: str = ""
+    appwrite_help_bucket_id: str = ""
 
     email_hash_secret: str = ""
 
