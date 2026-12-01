@@ -271,6 +271,11 @@ Indexes:
 | `userId_status` | Key | `userId`, `status` |
 | `email_key` | Key | `email` |
 
+Index roles are important: only `reference_unique` may be unique. `email_key`,
+`userId_key`, `userId_isSettled`, and `userId_status` must remain normal
+`Key` indexes. Marking `email` or `userId` as unique prevents one user or email
+from having multiple support tickets.
+
 ### Storage bucket `help_attachments`
 
 Leave bucket permissions empty and disable file security.

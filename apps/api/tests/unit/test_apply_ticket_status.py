@@ -1,3 +1,5 @@
+import pytest
+
 import app.services.help.apply_ticket_status as module
 from app.types.ticket_record import TicketRecord
 
@@ -8,7 +10,9 @@ def ticket(status="open", notified="open", reply=None):
 
 def install(monkeypatch):
     calls = []
-    monkeypatch.setattr(module, "notify_user", lambda *args: calls.append(("notify", args)))
+    monkeypatch.setattr(
+        module, "notify_user", lambda *args, **kwargs: calls.append(("notify", args))
+    )
     monkeypatch.setattr(
         module, "update_ticket_row", lambda row_id, data: calls.append(("row", data))
     )
@@ -56,6 +60,23 @@ def test_nothing_changed_means_no_notice_and_no_write(monkeypatch):
         module.apply_ticket_status(ticket(status="answered", notified="answered", reply="Done."))
         is False
     )
+    assert calls == []
+
+
+def test_a_failed_notice_does_not_mark_the_ticket_as_notified(monkeypatch):
+    calls = []
+
+    def fail(*args, **kwargs):
+        raise RuntimeError("down")
+
+    monkeypatch.setattr(module, "notify_user", fail)
+    monkeypatch.setattr(
+        module, "update_ticket_row", lambda row_id, data: calls.append(("row", data))
+    )
+
+    with pytest.raises(RuntimeError, match="down"):
+        module.apply_ticket_status(ticket(status="answered", reply="Done."))
+
     assert calls == []
 
 

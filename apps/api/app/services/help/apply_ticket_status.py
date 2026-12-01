@@ -21,6 +21,7 @@ def apply_ticket_status(ticket: TicketRecord) -> bool:
             kind,
             {"reference": ticket.reference},
             f"ticket-{effective}:{ticket.row_id}",
+            raise_on_failure=True,
         )
     update_ticket_row(
         ticket.row_id,

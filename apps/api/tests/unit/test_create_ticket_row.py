@@ -2,6 +2,7 @@ import pytest
 from appwrite.exception import AppwriteException
 
 import app.services.help.create_ticket_row as module
+from app.exceptions.help_ticket_refused_error import HelpTicketRefusedError
 
 
 class FakeTables:
@@ -27,6 +28,7 @@ def test_creates_the_row_with_the_reference_and_returns_it(monkeypatch):
 def test_a_taken_reference_is_replaced_by_a_new_one(monkeypatch):
     tables = FakeTables([AppwriteException("dup", 409)])
     monkeypatch.setattr(module, "get_tables_db", lambda: tables)
+    monkeypatch.setattr(module, "_reference_exists", lambda reference: True)
     monkeypatch.setattr(module, "generate_ticket_reference", lambda: "HT-BBBBBB")
 
     assert module.create_ticket_row("HT-AAAAAA", {}) == "HT-BBBBBB"
@@ -40,3 +42,17 @@ def test_other_errors_are_raised(monkeypatch):
 
     with pytest.raises(AppwriteException):
         module.create_ticket_row("HT-AAAAAA", {})
+
+
+def test_a_non_reference_unique_conflict_is_not_retried_as_a_reference_collision(monkeypatch):
+    monkeypatch.setattr(
+        module,
+        "get_tables_db",
+        lambda: FakeTables([AppwriteException("dup", 409)] * module.MAX_ATTEMPTS),
+    )
+    monkeypatch.setattr(module, "_reference_exists", lambda reference: False)
+
+    with pytest.raises(HelpTicketRefusedError) as error:
+        module.create_ticket_row("HT-AAAAAA", {})
+
+    assert error.value.status_code == 409

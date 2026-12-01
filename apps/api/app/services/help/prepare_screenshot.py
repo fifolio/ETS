@@ -13,10 +13,10 @@ def prepare_screenshot(upload: ScreenshotUpload | None) -> Screenshot | None:
     if upload is None or not upload.data:
         return None
     if len(upload.data) > SCREENSHOT_MAX_BYTES:
-        raise HelpTicketRefusedError("The screenshot is larger than 3 MB.", 413)
+        raise HelpTicketRefusedError("The attached image is larger than 3 MB.", 413)
     detected = detect_screenshot_type(upload.data)
     if detected is None:
-        raise HelpTicketRefusedError("The screenshot must be a PNG, JPEG, or WebP image.")
+        raise HelpTicketRefusedError("The attached image must be a PNG, JPEG, or WebP image.")
     mime, extension = detected
 
     base = upload.filename.replace("\\", "/").rsplit("/", 1)[-1]

@@ -10,7 +10,7 @@ def draft(**overrides):
         "help_type": "problem",
         "category": "evaluate",
         "subject": "A wrong score",
-        "message": "The score for my last scan doesn't match the job.",
+        "message": "The score for my last evaluation doesn't match the job.",
         "urgency": "normal",
         "contact_email": None,
         "honeypot": "",

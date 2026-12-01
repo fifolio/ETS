@@ -60,7 +60,7 @@ NOTIFICATION_KINDS: dict[str, NotificationKind] = {
     # support
     "ticket_opened": NotificationKind("info", "Your help request {reference} was received."),
     "ticket_answered": NotificationKind(
-        "success", "Support answered your help request {reference}."
+        "success", "Support answered your help request {reference}. Check the help center."
     ),
     "ticket_closed": NotificationKind("info", "Your help request {reference} was closed."),
 }

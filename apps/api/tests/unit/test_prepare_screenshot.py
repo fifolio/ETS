@@ -35,6 +35,7 @@ def test_a_file_that_is_not_an_image_is_refused_whatever_its_name():
         prepare_screenshot(ScreenshotUpload("notes.png", b"just some text"))
 
     assert error.value.status_code == 422
+    assert str(error.value) == "The attached image must be a PNG, JPEG, or WebP image."
 
 
 def test_an_image_over_3_mb_is_refused_with_413():
@@ -42,3 +43,4 @@ def test_an_image_over_3_mb_is_refused_with_413():
         prepare_screenshot(ScreenshotUpload("big.png", PNG + b"0" * (3 * 1024 * 1024)))
 
     assert error.value.status_code == 413
+    assert str(error.value) == "The attached image is larger than 3 MB."

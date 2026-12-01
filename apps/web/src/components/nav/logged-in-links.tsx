@@ -8,7 +8,8 @@ export function LoggedInLinks({ name }: LoggedInLinksProps) {
     return (
         <>
             <Link href="/">Dashboard</Link> |{" "}
-            <Link href="/history">Jobs history</Link> | <Link href="/settings">Settings</Link> | {name}{" "}
+            <Link href="/history">Jobs history</Link> | <Link href="/settings">Settings</Link> |{" "}
+            <Link href="/help">Help</Link> | {name}{" "} |
             <LogOutButton />
         </>
     );

@@ -19,8 +19,8 @@ router = APIRouter(
 )
 
 REFUSED = {
-    413: {"model": ErrorResponse, "description": "The screenshot is larger than 3 MB."},
-    422: {"model": ErrorResponse, "description": "The form or the screenshot isn't valid."},
+    413: {"model": ErrorResponse, "description": "The attached image is larger than 3 MB."},
+    422: {"model": ErrorResponse, "description": "The form or attached image isn't valid."},
     429: {"model": ErrorResponse, "description": "Too many requests: wait for our answer."},
 }
 
@@ -38,7 +38,8 @@ def help_options() -> HelpOptionsOut:
     status_code=201,
     summary="Open a help request (logged in)",
     description=(
-        "Send the form as multipart data, with an optional image `screenshot` (PNG, JPEG, or WebP, "
+        "Send the form as multipart data, with an optional image attachment `screenshot` "
+        "(PNG, JPEG, or WebP, "
         "up to 3 MB). The reply goes to `contact_email`, or to your account email."
     ),
     responses={

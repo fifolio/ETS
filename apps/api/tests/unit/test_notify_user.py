@@ -1,3 +1,5 @@
+import pytest
+
 import app.services.notifications.notify_user as module
 
 
@@ -77,3 +79,10 @@ def test_says_false_for_a_repeated_key_an_unknown_kind_and_a_failure(monkeypatch
 
     install(monkeypatch, error=RuntimeError("table down"))
     assert module.notify_user("user-1", "cv_uploaded") is False
+
+
+def test_can_raise_notification_creation_failures_when_requested(monkeypatch):
+    install(monkeypatch, error=RuntimeError("table down"))
+
+    with pytest.raises(RuntimeError, match="table down"):
+        module.notify_user("user-1", "ticket_answered", raise_on_failure=True)
