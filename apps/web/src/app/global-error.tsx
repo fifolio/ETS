@@ -1,11 +1,10 @@
 "use client";
 
-import { formatErrorReference } from "@/lib/errors/format-error-reference";
 import type { ErrorPageProps } from "@/types/error-page";
 import Link from "next/link";
 
 export default function GlobalError({ error, reset }: ErrorPageProps) {
-  const reference = formatErrorReference(error.digest);
+  const reference = error.digest ? `Reference: ${error.digest}` : "";
 
   return (
     <html lang="en">

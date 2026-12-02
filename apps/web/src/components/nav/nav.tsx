@@ -7,6 +7,7 @@ import { LoggedInLinks } from "./logged-in-links";
 import { LoggedOutLinks } from "./logged-out-links";
 import { SettingUpLinks } from "./setting-up-links";
 import { NotificationBell } from "@/components/notifications/notification-bell";
+import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 
 export function Nav() {
     const user = useAuthStore((state) => state.user);
@@ -19,7 +20,7 @@ export function Nav() {
     if (!user) {
         return (
             <nav>
-                <LoggedOutLinks />
+                <LoggedOutLinks /> <LanguageSwitcher />
             </nav>
         );
     }
