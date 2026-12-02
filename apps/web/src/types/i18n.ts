@@ -17,6 +17,13 @@ export type MessageKey =
 
 export type TranslateFunction = (key: MessageKey, params?: TranslateParams) => string;
 
+export interface MessageDescriptor {
+  key: MessageKey;
+  params?: TranslateParams;
+}
+
+export type UserMessage = string | MessageDescriptor;
+
 export interface LanguageOption {
   code: string;
   nativeName: string;

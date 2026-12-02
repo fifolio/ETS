@@ -24,7 +24,7 @@ export function useHelpOptions() {
     let current = true;
     loadOnce()
       .then((loaded) => current && setOptions(loaded))
-      .catch((err) => current && setError(err instanceof Error ? err.message : "Could not load the help form."));
+      .catch((err) => current && setError(err instanceof Error ? err.message : "app.help.loadFailed"));
     return () => {
       current = false;
     };

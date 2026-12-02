@@ -9,7 +9,7 @@ export function usePaymentHistory() {
   const [page, setPage] = useState(1);
   const [filters, setFilters] = useState<PaymentFilters>(DEFAULT_PAYMENT_FILTERS);
   const load = useCallback(() => getPaymentHistory(page, filters), [page, filters]);
-  const { data, error } = useBillingData(load, "Could not load your payments.");
+  const { data, error } = useBillingData(load, "app.errors.loadPayments");
 
   function changeFilters(next: PaymentFilters) {
     setFilters(next);

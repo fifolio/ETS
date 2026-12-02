@@ -1,16 +1,17 @@
+import type { MessageKey } from "@/types/i18n";
 import type { PaymentResultState } from "@/types/billing";
 
-export function describePaymentResult(state: PaymentResultState): string {
+export function describePaymentResult(state: PaymentResultState): MessageKey | null {
   switch (state) {
     case "waiting":
-      return "We are confirming your payment. This usually takes a few seconds.";
+      return "app.settings.paymentResult.waiting";
     case "done":
-      return "Your payment was confirmed. Your plan and credits are updated.";
+      return "app.settings.paymentResult.done";
     case "problem":
-      return "Your payment could not be applied. If you were charged, please contact support.";
+      return "app.settings.paymentResult.problem";
     case "slow":
-      return "Confirmation is taking longer than usual. It will appear in your payment history shortly.";
+      return "app.settings.paymentResult.slow";
     default:
-      return "";
+      return null;
   }
 }

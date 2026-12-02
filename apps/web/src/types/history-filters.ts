@@ -15,11 +15,11 @@ export interface PaymentFilters {
 
 export interface FilterOption<T extends string> {
     value: T;
-    label: string;
+    label: MessageKey;
 }
 
 export interface FilterSelectProps<T extends string> {
-    label: string;
+    label: MessageKey;
     value: T;
     options: FilterOption<T>[];
     onChange: (value: T) => void;
@@ -34,3 +34,4 @@ export interface PaymentHistoryFiltersProps {
     filters: PaymentFilters;
     onChange: (filters: PaymentFilters) => void;
 }
+import type { MessageKey } from "@/types/i18n";

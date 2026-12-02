@@ -1,15 +1,19 @@
+"use client";
+
 import Link from "next/link";
 
 import { SignUpForm } from "@/components/auth/sign-up-form";
+import { useTranslation } from "@/hooks/use-translation";
 
 export default function SignUpPage() {
+  const { t } = useTranslation();
   return (
     <main>
-      <h1>Sign up</h1>
-      <p>Use the same name and email as on your CV.</p>
+      <h1>{t("app.navigation.signUp")}</h1>
+      <p>{t("app.auth.signUpInstructions")}</p>
       <SignUpForm />
       <p>
-        Already have an account? <Link href="/login">Log in</Link>
+        {t("app.auth.alreadyAccount")} <Link href="/login">{t("app.navigation.login")}</Link>
       </p>
     </main>
   );

@@ -1,20 +1,20 @@
 import type { TicketReceiptViewProps } from "@/types/help";
+import { useTranslation } from "@/hooks/use-translation";
 
 export function TicketReceiptView({ receipt, loggedIn, onAnother }: TicketReceiptViewProps) {
+  const { t } = useTranslation();
   return (
     <div role="status">
-      <h3>Request received</h3>
+      <h3>{t("app.help.ticket.received")}</h3>
       <p>
-        Your reference is <strong>{receipt.reference}</strong>.
+        {t("app.help.ticket.reference")} <strong>{receipt.reference}</strong>.
       </p>
-      {receipt.email && <p>We&apos;ll reply to {receipt.email}.</p>}
+      {receipt.email && <p>{t("app.help.ticket.replyNotice", { email: receipt.email })}</p>}
       <p>
-        {loggedIn
-          ? "You can follow it under Your requests below, and you'll get a notification when we answer."
-          : "Keep this reference. We'll answer by email."}
+        {t(loggedIn ? "app.help.ticket.followNotice" : "app.help.ticket.emailNotice")}
       </p>
       <button type="button" onClick={onAnother}>
-        Send another request
+        {t("app.help.ticket.sendAnother")}
       </button>
     </div>
   );

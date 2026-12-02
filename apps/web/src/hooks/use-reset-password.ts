@@ -4,6 +4,7 @@ import type { SubmitEvent } from "react";
 
 import { validateResetPassword } from "@/lib/account/validate-new-password";
 import { confirmPasswordReset } from "@/services/auth/confirm-password-reset";
+import type { UserMessage } from "@/types/i18n";
 
 export function useResetPassword() {
     const router = useRouter();
@@ -12,7 +13,7 @@ export function useResetPassword() {
     const secret = params.get("secret") ?? "";
     const [busy, setBusy] = useState(false);
     const [done, setDone] = useState(false);
-    const [error, setError] = useState("");
+    const [error, setError] = useState<UserMessage | "">("");
     const hasToken = Boolean(userId && secret);
 
     async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -32,7 +33,7 @@ export function useResetPassword() {
             setDone(true);
             setTimeout(() => router.push("/login"), 2000);
         } catch (err) {
-            setError(err instanceof Error ? err.message : "Could not reset the password. The link may have expired.");
+            setError(err instanceof Error ? err.message : "app.settings.password.resetFailed");
             setBusy(false);
         }
     }

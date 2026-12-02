@@ -2,9 +2,12 @@
 
 import { useCurrencies } from "@/hooks/use-currencies";
 import { useSaveAccountPref } from "@/hooks/use-save-account-pref";
+import { useTranslation } from "@/hooks/use-translation";
 import { useAuthStore } from "@/stores/auth/auth-store";
+import { LocalizedText } from "@/components/i18n/localized-text";
 
 export function CurrencySection() {
+    const { t } = useTranslation();
     const user = useAuthStore((state) => state.user);
     const { currencies, error: loadError } = useCurrencies();
     const { save, busy, message, error } = useSaveAccountPref();
@@ -16,12 +19,12 @@ export function CurrencySection() {
 
     return (
         <section>
-            <h2>Currency</h2>
-            {loadError && <p role="alert">{loadError}</p>}
-            {!currencies && !loadError && <p>Loading...</p>}
+            <h2>{t("app.settings.currency.title")}</h2>
+            {loadError && <p role="alert"><LocalizedText message={loadError} /></p>}
+            {!currencies && !loadError && <p>{t("common.loading")}</p>}
             {currencies && (
                 <label>
-                    Display currency{" "}
+                    {t("app.settings.currency.display")}{" "}
                     <select value={saved} disabled={busy} onChange={(e) => save({ currency: e.target.value } as never)}>
                         {currencies.map((c) => (
                             <option key={c.code} value={c.code}>
@@ -31,9 +34,9 @@ export function CurrencySection() {
                     </select>
                 </label>
             )}
-            <p>Cash saved figures are converted from USD using stored rates. Rates are approximate.</p>
-            {message && <p>{message}</p>}
-            {error && <p role="alert">{error}</p>}
+            <p>{t("app.settings.currency.description")}</p>
+            {message && <p><LocalizedText message={message} /></p>}
+            {error && <p role="alert"><LocalizedText message={error} /></p>}
         </section>
     );
 }

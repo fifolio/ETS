@@ -2,6 +2,9 @@
 
 import { Price } from "@/components/billing/price";
 import { useTopupAmount } from "@/hooks/use-topup-amount";
+import { useTranslation } from "@/hooks/use-translation";
+import { useUserCurrency } from "@/hooks/use-user-currency";
+import { describePrice } from "@/lib/currency/describe-price";
 import { formatUsd } from "@/lib/topup/format-usd";
 import { getPresetCents } from "@/lib/topup/get-preset-cents";
 import { getTopupLimits } from "@/lib/topup/get-topup-limits";
@@ -9,8 +12,12 @@ import type { TopupPickerProps } from "@/types/topup";
 
 import { TopupPresets } from "./topup-presets";
 import { TimeSavedLine } from "../billing/time-saved-line";
+import { LocalizedText } from "../i18n/localized-text";
+import { resolveUserMessage } from "@/lib/i18n/resolve-user-message";
 
 export function TopupPicker({ config, onContinue }: TopupPickerProps) {
+  const { t } = useTranslation();
+  const currency = useUserCurrency();
   const limits = getTopupLimits(config);
   const amount = useTopupAmount(limits);
 
@@ -19,10 +26,10 @@ export function TopupPicker({ config, onContinue }: TopupPickerProps) {
       <h2>
         <Price amountUsd={amount.cents / 100} />
       </h2>
-      <p>{amount.credits} credits</p>
+      <p>{amount.credits} {t("app.common.credits")}</p>
       <input
         type="range"
-        aria-label="Top-up amount"
+        aria-label={t("app.topup.amountLabel")}
         min={limits.minCents}
         max={limits.maxCents}
         step={limits.stepCents}
@@ -30,9 +37,13 @@ export function TopupPicker({ config, onContinue }: TopupPickerProps) {
         onChange={(event) => amount.setFromSlider(Number(event.target.value))}
       />
       <p>
-        {formatUsd(limits.minCents)} to {formatUsd(limits.maxCents)} USD, in steps of{" "}
-        {formatUsd(limits.stepCents)}. Rate: <Price amountUsd={1} /> = {config.credits_per_usd} credits,
-        the same on every plan.
+        {t("app.topup.rateExplanation", {
+          min: formatUsd(limits.minCents),
+          max: formatUsd(limits.maxCents),
+          step: formatUsd(limits.stepCents),
+          price: resolveUserMessage(describePrice(1, currency).main, t),
+          credits: config.credits_per_usd,
+        })}
       </p>
       <TopupPresets
         presets={getPresetCents(limits)}
@@ -40,7 +51,7 @@ export function TopupPicker({ config, onContinue }: TopupPickerProps) {
         onPick={amount.setFromSlider}
       />
       <label>
-        Or type an amount in dollars{" "}
+        {t("app.topup.amountInput")}{" "}
         <input
           inputMode="decimal"
           value={amount.text}
@@ -48,9 +59,10 @@ export function TopupPicker({ config, onContinue }: TopupPickerProps) {
           onBlur={amount.commitText}
         />
       </label>
-      {amount.error && <p role="alert">{amount.error}</p>}
+      {amount.error && <p role="alert"><LocalizedText message={amount.error} /></p>}
       <p>
-        You will pay <Price amountUsd={amount.cents / 100} /> for {amount.credits} credits.
+        {t("app.topup.youWillPayPrefix")} <Price amountUsd={amount.cents / 100} />{" "}
+        {t("app.topup.youWillPaySuffix", { credits: amount.credits })}
       </p>
       <p>
         <TimeSavedLine credits={amount.credits} />
@@ -60,7 +72,7 @@ export function TopupPicker({ config, onContinue }: TopupPickerProps) {
         disabled={Boolean(amount.error)}
         onClick={() => onContinue(amount.cents)}
       >
-        Continue to payment
+        {t("app.topup.continue")}
       </button>
     </div>
   );

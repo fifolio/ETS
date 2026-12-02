@@ -12,10 +12,10 @@ export function useMyJobBoards() {
     useEffect(() => {
         getJobBoards()
             .then(setAll)
-            .catch(() => setError("Could not load the job boards."));
+            .catch(() => setError("app.errors.loadJobBoards"));
         getMyJobBoards()
             .then(setMine)
-            .catch(() => setError("Could not load your job boards."));
+            .catch(() => setError("app.errors.loadMyJobBoards"));
     }, []);
 
     return { all, mine, error };

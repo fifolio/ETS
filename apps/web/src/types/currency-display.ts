@@ -1,6 +1,8 @@
+import type { UserMessage } from "@/types/i18n";
+
 export interface PriceParts {
-  main: string;
-  note: string;
+  main: UserMessage;
+  note: UserMessage | null;
 }
 
 export interface PriceProps {

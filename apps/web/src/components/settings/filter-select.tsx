@@ -1,13 +1,15 @@
 import type { FilterSelectProps } from "@/types/history-filters";
+import { useTranslation } from "@/hooks/use-translation";
 
 export function FilterSelect<T extends string>({ label, value, options, onChange }: FilterSelectProps<T>) {
+  const { t } = useTranslation();
   return (
     <label>
-      {label}{" "}
+      {t(label)}{" "}
       <select value={value} onChange={(event) => onChange(event.target.value as T)}>
         {options.map((option) => (
           <option key={option.value} value={option.value}>
-            {option.label}
+            {t(option.label)}
           </option>
         ))}
       </select>

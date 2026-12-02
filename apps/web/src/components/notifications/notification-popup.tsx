@@ -3,11 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 
 import { isNearBottom } from "@/lib/notifications/is-near-bottom";
+import { useTranslation } from "@/hooks/use-translation";
 import { useNotificationsStore } from "@/stores/notifications/notifications-store";
 
+import { LocalizedText } from "../i18n/localized-text";
 import { NotificationRow } from "./notification-row";
 
 export function NotificationPopup() {
+  const { t } = useTranslation();
   const items = useNotificationsStore((state) => state.items);
   const nextCursor = useNotificationsStore((state) => state.nextCursor);
   const loading = useNotificationsStore((state) => state.loading);
@@ -51,13 +54,13 @@ export function NotificationPopup() {
   return (
     <div
       role="dialog"
-      aria-label="Notifications"
+      aria-label={t("app.notifications.title")}
       style={{ position: "absolute", right: 0, width: 320, border: "1px solid", background: "Canvas", color: "CanvasText", zIndex: 10 }}
     >
       <div ref={listRef} onScroll={handleScroll} style={{ maxHeight: 240, overflowY: "auto" }}>
-        {loading && <p>Loading...</p>}
-        {error && <p role="alert">{error}</p>}
-        {!loading && !error && items.length === 0 && <p>No notifications yet.</p>}
+        {loading && <p>{t("common.loading")}</p>}
+        {error && <p role="alert"><LocalizedText message={error} /></p>}
+        {!loading && !error && items.length === 0 && <p>{t("app.notifications.empty")}</p>}
         {items.length > 0 && (
           <ul>
             {items.map((item) => (
@@ -65,8 +68,8 @@ export function NotificationPopup() {
             ))}
           </ul>
         )}
-        {loadingMore && <p>Loading more...</p>}
-        {!loading && !nextCursor && items.length > 10 && <p>That&apos;s everything.</p>}
+        {loadingMore && <p>{t("app.notifications.loadingMore")}</p>}
+        {!loading && !nextCursor && items.length > 10 && <p>{t("app.notifications.everything")}</p>}
       </div>
     </div>
   );

@@ -2,23 +2,24 @@ import { describe, expect, it } from "vitest";
 
 import { validateTicketForm } from "@/lib/help/validate-ticket-form";
 import type { TicketFormValues } from "@/types/help";
+import { renderEnglishMessage } from "./helpers/translation";
 
 import { HELP_OPTIONS, VALID_VALUES } from "../helpers/help-options";
 
 const validate = (overrides: Partial<TicketFormValues>, loggedIn = true) =>
-  validateTicketForm({ ...VALID_VALUES, ...overrides }, HELP_OPTIONS, loggedIn);
+  renderEnglishMessage(validateTicketForm({ ...VALID_VALUES, ...overrides }, HELP_OPTIONS, loggedIn));
 
 describe("validateTicketForm", () => {
   it("accepts a valid form from a logged-in user, who needs no email", () => {
-    expect(validate({})).toBe("");
+    expect(validate({})).toBeNull();
   });
 
   it("accepts a valid form from a visitor who gives an email", () => {
-    expect(validate({ contactEmail: "visitor@mail.com" }, false)).toBe("");
+    expect(validate({ contactEmail: "visitor@mail.com" }, false)).toBeNull();
   });
 
   it("accepts a valid different email typed by a logged-in user", () => {
-    expect(validate({ contactEmail: "other@mail.com" })).toBe("");
+    expect(validate({ contactEmail: "other@mail.com" })).toBeNull();
   });
 
   it("asks a visitor for an email", () => {

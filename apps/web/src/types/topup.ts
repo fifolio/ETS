@@ -15,7 +15,7 @@ export interface TopupLimits {
 
 export interface AmountInputResult {
     cents: number | null;
-    error: string;
+    error: UserMessage | "";
 }
 
 export interface TopupPickerProps {
@@ -28,3 +28,4 @@ export interface TopupPresetsProps {
     selected: number;
     onPick: (cents: number) => void;
 }
+import type { UserMessage } from "@/types/i18n";

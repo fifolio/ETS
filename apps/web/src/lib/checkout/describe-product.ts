@@ -1,8 +1,9 @@
 import type { CheckoutProduct } from "@/types/checkout";
+import type { MessageKey } from "@/types/i18n";
 
-export function describeProduct(product: CheckoutProduct): string {
+export function describeProduct(product: CheckoutProduct): MessageKey {
     if (product === "topup") {
-        return "A credit top-up";
+        return "app.checkout.product.topUp";
     }
-    return product === "nextmove" ? "The Next Move plan" : "The Urgent plan";
+    return product === "nextmove" ? "app.checkout.product.nextMove" : "app.checkout.product.urgent";
 }

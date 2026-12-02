@@ -1,7 +1,7 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { siteMetadata } from "@/lib/metadata";
+import { getSiteMetadata } from "@/lib/metadata";
 import { AuthInitializer } from "@/components/auth/auth-initializer";
 import { Nav } from "@/components/nav/nav";
 import { OnboardingInitializer } from "@/components/onboarding/onboarding-initializer";
@@ -11,8 +11,15 @@ import { I18nProvider } from "@/components/i18n/i18n-provider";
 import { en } from "@/i18n/messages/en";
 import { DEFAULT_LANGUAGE } from "@/lib/i18n/constants";
 import { getInitialI18n } from "@/i18n/get-initial-i18n";
+import { translate } from "@/lib/i18n/translate";
+import type { MessageKey } from "@/types/i18n";
 
-export const metadata: Metadata = siteMetadata;
+export async function generateMetadata(): Promise<Metadata> {
+  const initial = await getInitialI18n();
+  const t = (key: MessageKey) =>
+    translate(key, undefined, initial.language, initial.messages, en);
+  return getSiteMetadata(t);
+}
 
 function AppShell({ children }: { children: React.ReactNode }) {
   return (

@@ -1,10 +1,12 @@
-export function formatPlanPrice(price: number | null): string {
+import type { UserMessage } from "@/types/i18n";
+
+export function formatPlanPrice(price: number | null): UserMessage {
     if (price === null) {
-        return "Price announced soon";
+        return "app.plan.priceAnnouncedSoon";
     }
     if (price === 0) {
-        return "Free";
+        return "app.price.free";
     }
     const amount = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(price);
-    return `${amount} per month`;
+    return { key: "app.plan.pricePerMonth", params: { amount } };
 }

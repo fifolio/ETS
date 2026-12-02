@@ -16,7 +16,7 @@ const INITIAL: NotificationsState = {
 };
 
 const failureText = (error: unknown) =>
-  error instanceof Error ? error.message : "Could not load your notifications.";
+  error instanceof Error ? error.message : "app.errors.loadNotifications";
 
 export const useNotificationsStore = create<NotificationsStore>()((set, get) => ({
   ...INITIAL,

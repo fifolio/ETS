@@ -6,12 +6,12 @@ const NOW = Date.parse("2026-12-10T12:00:00Z");
 
 describe("formatTimeAgo", () => {
   it.each([
-    ["2026-12-10T11:59:40Z", "just now"],
-    ["2026-12-10T11:55:00Z", "5 min ago"],
-    ["2026-12-10T09:00:00Z", "3 h ago"],
-    ["2026-12-08T12:00:00Z", "2 d ago"],
+    ["2026-12-10T11:59:40Z", "app.notifications.timeAgo.justNow"],
+    ["2026-12-10T11:55:00Z", { key: "app.notifications.timeAgo.minutes", params: { count: 5 } }],
+    ["2026-12-10T09:00:00Z", { key: "app.notifications.timeAgo.hours", params: { count: 3 } }],
+    ["2026-12-08T12:00:00Z", { key: "app.notifications.timeAgo.days", params: { count: 2 } }],
   ])("%s is %s", (createdAt, text) => {
-    expect(formatTimeAgo(createdAt, NOW)).toBe(text);
+    expect(formatTimeAgo(createdAt, NOW)).toEqual(text);
   });
 
   it("shows the date after a week", () => {
@@ -19,7 +19,7 @@ describe("formatTimeAgo", () => {
   });
 
   it("treats a time slightly in the future as just now, and says nothing without a date", () => {
-    expect(formatTimeAgo("2026-12-10T12:00:30Z", NOW)).toBe("just now");
+    expect(formatTimeAgo("2026-12-10T12:00:30Z", NOW)).toBe("app.notifications.timeAgo.justNow");
     expect(formatTimeAgo(null, NOW)).toBe("");
     expect(formatTimeAgo("nonsense", NOW)).toBe("");
   });

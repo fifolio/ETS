@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { validateSuggestion } from "@/lib/job-boards/validate-suggestion";
 import type { SuggestionInput } from "@/types/suggestions";
+import { renderEnglishMessage } from "./helpers/translation";
 
 const valid: SuggestionInput = {
     name: "Wellfound",
@@ -21,22 +22,22 @@ describe("validateSuggestion", () => {
     });
 
     it("asks for a name of at least two characters", () => {
-        expect(validateSuggestion({ ...valid, name: " x " })).toMatch(/name of the job board/);
+        expect(renderEnglishMessage(validateSuggestion({ ...valid, name: " x " }))).toMatch(/name of the job board/);
     });
 
     it.each(["", "wellfound", "ftp://wellfound.com/jobs", "http://localhost/jobs"])(
         "rejects %j as the main address",
         (url) => {
-            expect(validateSuggestion({ ...valid, url })).toMatch(/valid web address/);
+            expect(renderEnglishMessage(validateSuggestion({ ...valid, url }))).toMatch(/valid web address/);
         },
     );
 
     it("rejects an example link that isn't a web address", () => {
-        expect(validateSuggestion({ ...valid, example_url: "not a link" })).toMatch(/isn't a valid/);
+        expect(renderEnglishMessage(validateSuggestion({ ...valid, example_url: "not a link" }))).toMatch(/isn't a valid/);
     });
 
     it("rejects an example link on another website", () => {
-        expect(validateSuggestion({ ...valid, example_url: "https://other.com/jobs/1" })).toMatch(
+        expect(renderEnglishMessage(validateSuggestion({ ...valid, example_url: "https://other.com/jobs/1" }))).toMatch(
             /same website/,
         );
     });

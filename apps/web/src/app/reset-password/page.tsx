@@ -1,17 +1,24 @@
 "use client";
 
+import Link from "next/link";
 import { Suspense } from "react";
 
 import { useResetPassword } from "@/hooks/use-reset-password";
+import { useTranslation } from "@/hooks/use-translation";
+import { LocalizedText } from "@/components/i18n/localized-text";
 
 function ResetForm() {
+    const { t } = useTranslation();
     const { busy, done, error, hasToken, handleSubmit } = useResetPassword();
 
     if (!hasToken) {
         return (
             <main>
-                <h1>Invalid link</h1>
-                <p>This link is missing the required token. Try requesting a new one from the <a href="/forgot-password">forgot password page</a>.</p>
+                <h1>{t("auth.reset.invalid.title")}</h1>
+                <p>{t("auth.reset.invalid.message")}</p>
+                <p>
+                    <Link href="/forgot-password">{t("auth.reset.invalid.link")}</Link>
+                </p>
             </main>
         );
     }
@@ -19,30 +26,30 @@ function ResetForm() {
     if (done) {
         return (
             <main>
-                <h1>Password changed</h1>
-                <p>Your password has been updated. Taking you to the login page…</p>
+                <h1>{t("auth.reset.done.title")}</h1>
+                <p>{t("auth.reset.done.message")}</p>
             </main>
         );
     }
 
     return (
         <main>
-            <h1>Set a new password</h1>
+            <h1>{t("auth.reset.title")}</h1>
             <form onSubmit={handleSubmit}>
                 <label>
-                    New password{" "}
+                    {t("auth.reset.password")}{" "}
                     <input name="password" type="password" required minLength={8} autoComplete="new-password" autoFocus />
                 </label>
                 <br />
                 <label>
-                    Repeat the new password{" "}
+                    {t("auth.reset.confirmPassword")}{" "}
                     <input name="confirmPassword" type="password" required autoComplete="new-password" />
                 </label>
                 <br />
                 <button type="submit" disabled={busy}>
-                    Set new password
+                    {t("auth.reset.submit")}
                 </button>
-                {error && <p role="alert">{error}</p>}
+                {error && <p role="alert"><LocalizedText message={error} /></p>}
             </form>
         </main>
     );

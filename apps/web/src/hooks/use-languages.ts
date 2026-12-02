@@ -10,7 +10,7 @@ export function useLanguages() {
     useEffect(() => {
         getLanguages()
             .then(setLanguages)
-            .catch(() => setError("Could not load the languages."));
+            .catch(() => setError("app.errors.loadLanguages"));
     }, []);
 
     return { languages, error };

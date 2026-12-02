@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { describeCreditKind } from "@/lib/billing/describe-credit-kind";
 import { describePaymentProduct } from "@/lib/billing/describe-payment-product";
 import { describePaymentStatus } from "@/lib/billing/describe-payment-status";
+import { renderEnglishMessage } from "./helpers/translation";
 
 describe("describeCreditKind", () => {
   it.each([
@@ -11,7 +12,7 @@ describe("describeCreditKind", () => {
     ["purchased", "Purchased"],
     ["gift", "gift"],
   ])("%s is %s", (kind, label) => {
-    expect(describeCreditKind(kind)).toBe(label);
+    expect(renderEnglishMessage(describeCreditKind(kind))).toBe(label);
   });
 });
 
@@ -22,7 +23,7 @@ describe("describePaymentProduct", () => {
     ["topup", "Credit top-up"],
     ["other", "other"],
   ])("%s is %s", (sku, label) => {
-    expect(describePaymentProduct(sku)).toBe(label);
+    expect(renderEnglishMessage(describePaymentProduct(sku))).toBe(label);
   });
 });
 
@@ -34,6 +35,6 @@ describe("describePaymentStatus", () => {
     ["refunded", "Refunded"],
     ["pending", "Pending"],
   ])("%s is %s", (status, label) => {
-    expect(describePaymentStatus(status)).toBe(label);
+    expect(renderEnglishMessage(describePaymentStatus(status))).toBe(label);
   });
 });

@@ -2,28 +2,30 @@
 
 import { DEV_TOOLS_ENABLED, EXTENSION_DOWNLOAD_URL } from "@/constants/extension";
 import { useExtensionPolling } from "@/hooks/use-extension-polling";
+import { useTranslation } from "@/hooks/use-translation";
 import { useAuthStore } from "@/stores/auth/auth-store";
 
 import { DevExtensionButton } from "./dev-extension-button";
 
 export function ExtensionStep() {
+    const { t } = useTranslation();
     const email = useAuthStore((state) => state.user?.email);
     useExtensionPolling(true);
 
     return (
         <div>
-            <h2>Install the ETS extension</h2>
+            <h2>{t("onboarding.extension.title")}</h2>
             <ol>
                 <li>
                     {EXTENSION_DOWNLOAD_URL ? (
-                        <a href={EXTENSION_DOWNLOAD_URL}>Download the extension</a>
+                        <a href={EXTENSION_DOWNLOAD_URL}>{t("onboarding.extension.download")}</a>
                     ) : (
-                        "The extension is not published yet."
+                        t("onboarding.extension.notPublished")
                     )}
                 </li>
-                <li>Open the extension and log in with {email}.</li>
+                <li>{t("onboarding.extension.login", { email: email ?? "" })}</li>
             </ol>
-            <p>This page continues by itself as soon as the extension is logged in.</p>
+            <p>{t("onboarding.extension.auto")}</p>
             {DEV_TOOLS_ENABLED && <DevExtensionButton />}
         </div>
     );

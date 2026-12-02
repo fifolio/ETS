@@ -9,7 +9,7 @@ export function useCreditHistory() {
   const [page, setPage] = useState(1);
   const [filters, setFilters] = useState<CreditFilters>(DEFAULT_CREDIT_FILTERS);
   const load = useCallback(() => getCreditHistory(page, filters), [page, filters]);
-  const { data, error } = useBillingData(load, "Could not load your credit history.");
+  const { data, error } = useBillingData(load, "app.errors.loadCreditHistory");
 
   function changeFilters(next: CreditFilters) {
     setFilters(next);

@@ -10,7 +10,7 @@ export function usePlans() {
     useEffect(() => {
         getPlans()
             .then(setData)
-            .catch(() => setError("Could not load the plans."));
+            .catch(() => setError("app.errors.loadPlans"));
     }, []);
 
     return {

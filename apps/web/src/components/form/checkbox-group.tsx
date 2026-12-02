@@ -1,3 +1,6 @@
+"use client";
+
+import { useTranslation } from "@/hooks/use-translation";
 import type { CheckboxGroupProps } from "@/types/form";
 
 export function CheckboxGroup<T extends string>({
@@ -6,6 +9,7 @@ export function CheckboxGroup<T extends string>({
     options,
     selected,
 }: CheckboxGroupProps<T>) {
+    const { t } = useTranslation();
     return (
         <fieldset>
             <legend>{legend}</legend>
@@ -17,7 +21,7 @@ export function CheckboxGroup<T extends string>({
                         value={value}
                         defaultChecked={selected.includes(value)}
                     />{" "}
-                    {label}{" "}
+                    {t(label)}{" "}
                 </label>
             ))}
         </fieldset>

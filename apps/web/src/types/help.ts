@@ -60,22 +60,22 @@ export interface ScreenshotInfo {
 }
 
 export interface FaqItem {
-  question: string;
-  answer: string;
+  question: MessageKey;
+  answer: MessageKey;
 }
 
 export interface HelpSelectProps {
-  label: string;
+  label: MessageKey;
   value: string;
   options: HelpOption[];
-  placeholder?: string;
+  placeholder?: MessageKey;
   onChange: (value: string) => void;
 }
 
 export interface ScreenshotFieldProps {
   limits: HelpLimits;
   file: File | null;
-  error: string;
+  error: UserMessage;
   onPick: (file: File | null) => void;
 }
 
@@ -104,3 +104,4 @@ export interface TicketCardProps {
   ticket: TicketItem;
   options: HelpOptions | null;
 }
+import type { MessageKey, UserMessage } from "@/types/i18n";

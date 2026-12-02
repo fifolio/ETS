@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 
+import { useTranslation } from "@/hooks/use-translation";
 import { registerDevExtension } from "@/services/extensions/register-dev-extension";
 import { useOnboardingStore } from "@/stores/onboarding/onboarding-store";
 
 /** Development only: does what the extension will do after the user logs in. */
 export function DevExtensionButton() {
+    const { t } = useTranslation();
     const load = useOnboardingStore((state) => state.load);
     const [message, setMessage] = useState("");
 
@@ -16,15 +18,15 @@ export function DevExtensionButton() {
             await registerDevExtension();
             await load();
         } catch (err) {
-            setMessage(err instanceof Error ? err.message : "Could not register the simulated extension.");
+            setMessage(err instanceof Error ? err.message : t("onboarding.dev.failed"));
         }
     }
 
     return (
         <div>
-            <p>Development only: the real extension does this by itself after you log in.</p>
+            <p>{t("onboarding.dev.note")}</p>
             <button type="button" onClick={handleClick}>
-                Simulate extension login
+                {t("onboarding.dev.button")}
             </button>
             {message && <p role="alert">{message}</p>}
         </div>

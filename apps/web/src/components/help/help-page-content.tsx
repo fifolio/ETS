@@ -4,13 +4,16 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { useHelpOptions } from "@/hooks/use-help-options";
+import { useTranslation } from "@/hooks/use-translation";
 import { useAuthStore } from "@/stores/auth/auth-store";
 
+import { LocalizedText } from "../i18n/localized-text";
 import { FaqSection } from "./faq-section";
 import { MyTicketsSection } from "./my-tickets-section";
 import { TicketForm } from "./ticket-form";
 
 export function HelpPageContent() {
+  const { t } = useTranslation();
   const user = useAuthStore((state) => state.user);
   const loading = useAuthStore((state) => state.loading);
   const { options, error } = useHelpOptions();
@@ -18,22 +21,19 @@ export function HelpPageContent() {
 
   return (
     <main>
-      <h1>Get help</h1>
-      <p>
-        Look for a quick answer first. If it doesn&apos;t help, send us a request: about a problem, or simply a
-        question or an idea.
-      </p>
+      <h1>{t("app.home.helpTitle")}</h1>
+      <p>{t("app.help.intro")}</p>
       <FaqSection />
       <section>
-        <h2>Contact support</h2>
+        <h2>{t("app.help.contactTitle")}</h2>
         {!user && !loading && (
           <p>
-            Can&apos;t log in? You can still write to us here. <Link href="/login">Log in</Link> to follow your
-            requests on this page.
+            {t("app.help.loginHint")} <Link href="/login">{t("app.navigation.login")}</Link>{" "}
+            {t("app.help.followRequestsHint")}
           </p>
         )}
-        {error && <p role="alert">{error}</p>}
-        {(!options || loading) && !error && <p>Loading...</p>}
+        {error && <p role="alert"><LocalizedText message={error} /></p>}
+        {(!options || loading) && !error && <p>{t("common.loading")}</p>}
         {options && !loading && <TicketForm options={options} onCreated={() => setVersion((current) => current + 1)} />}
       </section>
       {user && <MyTicketsSection options={options} version={version} />}

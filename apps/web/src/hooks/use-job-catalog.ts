@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 
+import type { MessageKey } from "@/types/i18n";
 import { getIndustries } from "@/services/catalog/get-industries";
 import { getIndustryJobs } from "@/services/catalog/get-industry-jobs";
 import type { Industry, Job, JobCatalogStart } from "@/types/catalog";
@@ -9,12 +10,12 @@ export function useJobCatalog(start: JobCatalogStart) {
     const [jobs, setJobs] = useState<Job[]>([]);
     const [industryId, setIndustryId] = useState(start.industryId);
     const [jobId, setJobId] = useState(start.jobId);
-    const [error, setError] = useState("");
+    const [error, setError] = useState<MessageKey | "">("");
 
     useEffect(() => {
         getIndustries()
             .then(setIndustries)
-            .catch(() => setError("Could not load the industries."));
+            .catch(() => setError("profile.catalog.industriesFailed"));
     }, []);
 
     useEffect(() => {
@@ -30,7 +31,7 @@ export function useJobCatalog(start: JobCatalogStart) {
             })
             .catch(() => {
                 if (current) {
-                    setError("Could not load the roles.");
+                    setError("profile.catalog.rolesFailed");
                 }
             });
         return () => {

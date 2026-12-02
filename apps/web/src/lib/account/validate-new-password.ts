@@ -1,32 +1,33 @@
 import { MIN_PASSWORD_LENGTH } from "@/constants/password";
+import type { MessageDescriptor } from "@/types/i18n";
 
 /** Returns a message for the first problem found, or null when the change can be sent. */
 export function validateNewPassword(
     oldPassword: string,
     newPassword: string,
     confirmation: string,
-): string | null {
+): MessageDescriptor | null {
     if (!oldPassword) {
-        return "Enter your current password.";
+        return { key: "app.settings.password.currentRequired" };
     }
     if (newPassword.length < MIN_PASSWORD_LENGTH) {
-        return `The new password must have at least ${MIN_PASSWORD_LENGTH} characters.`;
+        return { key: "app.settings.password.minLength", params: { min: MIN_PASSWORD_LENGTH } };
     }
     if (newPassword !== confirmation) {
-        return "The two new passwords don't match.";
+        return { key: "app.settings.password.mismatch" };
     }
     if (newPassword === oldPassword) {
-        return "The new password must be different from the current one.";
+        return { key: "app.settings.password.sameAsCurrent" };
     }
     return null;
 }
 
-export function validateResetPassword(password: string, confirmation: string): string | null {
+export function validateResetPassword(password: string, confirmation: string): MessageDescriptor | null {
   if (password.length < MIN_PASSWORD_LENGTH) {
-    return `The password must have at least ${MIN_PASSWORD_LENGTH} characters.`;
+    return { key: "app.settings.password.resetMinLength", params: { min: MIN_PASSWORD_LENGTH } };
   }
   if (password !== confirmation) {
-    return "The two passwords don't match.";
+    return { key: "app.settings.password.resetMismatch" };
   }
   return null;
 }

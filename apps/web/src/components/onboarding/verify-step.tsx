@@ -3,11 +3,13 @@
 import { useState } from "react";
 
 import { useResendCooldown } from "@/hooks/use-resend-cooldown";
+import { useTranslation } from "@/hooks/use-translation";
 import { useVerificationPolling } from "@/hooks/use-verification-polling";
 import { sendVerificationEmail } from "@/services/auth/send-verification-email";
 import { useAuthStore } from "@/stores/auth/auth-store";
 
 export function VerifyStep() {
+    const { t } = useTranslation();
     const user = useAuthStore((state) => state.user);
     const { remaining, start } = useResendCooldown();
     const [message, setMessage] = useState("");
@@ -17,21 +19,18 @@ export function VerifyStep() {
         try {
             await sendVerificationEmail();
             start();
-            setMessage("Verification email sent.");
+            setMessage(t("onboarding.verify.sent"));
         } catch (err) {
-            setMessage(err instanceof Error ? err.message : "Could not send the email.");
+            setMessage(err instanceof Error ? err.message : t("onboarding.verify.failed"));
         }
     }
 
     return (
         <div>
-            <h2>Verify your email</h2>
-            <p>
-                We sent a verification link to {user?.email}. Open it to continue. This page moves on by
-                itself once your email is verified.
-            </p>
+            <h2>{t("onboarding.verify.title")}</h2>
+            <p>{t("onboarding.verify.message", { email: user?.email ?? "" })}</p>
             <button type="button" onClick={handleResend} disabled={remaining > 0}>
-                {remaining > 0 ? `Send again in ${remaining}s` : "Send the email again"}
+                {remaining > 0 ? t("onboarding.verify.resendIn", { seconds: remaining }) : t("onboarding.verify.resend")}
             </button>
             {message && <p>{message}</p>}
         </div>

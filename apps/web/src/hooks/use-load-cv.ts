@@ -9,7 +9,7 @@ export function useLoadCv() {
 
     useEffect(() => {
         load().catch((err: unknown) =>
-            setError(err instanceof Error ? err.message : "Could not load your CV."),
+            setError(err instanceof Error ? err.message : "app.errors.loadCv"),
         );
     }, [load]);
 

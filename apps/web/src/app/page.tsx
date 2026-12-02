@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { AuthAwareHome } from "@/components/home/auth-aware-home";
+import { PublicHomeCopy } from "@/components/home/public-home-copy";
 import { SiteTotalsSection } from "@/components/stats/site-totals-section";
 import { TestimonialList } from "@/components/testimonials/testimonial-list";
 import { getSiteTotals } from "@/services/stats/get-site-totals";
@@ -23,8 +24,7 @@ export default function HomePage() {
     <AuthAwareHome
       publicContent={
         <main>
-          <h1>ETS: Employment Targeting System</h1>
-          <p>Smash or pass: know in seconds if a job post is worth your time.</p>
+          <PublicHomeCopy />
           <Suspense fallback={null}>
             <HomePageContent />
           </Suspense>

@@ -3,10 +3,13 @@
 import { THEMES } from "@/constants/account-defaults";
 import { THEME_LABELS } from "@/constants/theme-labels";
 import { useSaveAccountPref } from "@/hooks/use-save-account-pref";
+import { useTranslation } from "@/hooks/use-translation";
 import { readAccountPrefs } from "@/lib/account/read-account-prefs";
 import { useAuthStore } from "@/stores/auth/auth-store";
+import { LocalizedText } from "@/components/i18n/localized-text";
 
 export function AppearanceSection() {
+    const { t } = useTranslation();
     const user = useAuthStore((state) => state.user);
     const { save, busy, message, error } = useSaveAccountPref();
 
@@ -17,9 +20,9 @@ export function AppearanceSection() {
 
     return (
         <section>
-            <h2>Appearance</h2>
+            <h2>{t("app.appearance.title")}</h2>
             <fieldset disabled={busy}>
-                <legend>Theme</legend>
+                <legend>{t("app.appearance.theme")}</legend>
                 {THEMES.map((option) => (
                     <label key={option}>
                         <input
@@ -29,13 +32,13 @@ export function AppearanceSection() {
                             checked={theme === option}
                             onChange={() => save({ theme: option })}
                         />{" "}
-                        {THEME_LABELS[option]}{" "}
+                        {t(THEME_LABELS[option])}{" "}
                     </label>
                 ))}
             </fieldset>
-            <p>This theme also applies to the ETS extension.</p>
-            {message && <p>{message}</p>}
-            {error && <p role="alert">{error}</p>}
+            <p>{t("app.appearance.description")}</p>
+            {message && <p><LocalizedText message={message} /></p>}
+            {error && <p role="alert"><LocalizedText message={error} /></p>}
         </section>
     );
 }

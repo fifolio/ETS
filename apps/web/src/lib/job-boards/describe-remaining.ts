@@ -1,8 +1,10 @@
-export function describeRemaining(count: number): string {
+import type { MessageDescriptor } from "@/types/i18n";
+
+export function describeRemaining(count: number): MessageDescriptor {
     if (count <= 0) {
-        return "You have no suggestions left today.";
+        return { key: "app.settings.suggestBoard.noneLeft" };
     }
     return count === 1
-        ? "You can send 1 more suggestion today."
-        : `You can send ${count} more suggestions today.`;
+        ? { key: "app.settings.suggestBoard.oneLeft" }
+        : { key: "app.settings.suggestBoard.manyLeft", params: { count } };
 }

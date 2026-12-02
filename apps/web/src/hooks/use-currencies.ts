@@ -7,7 +7,7 @@ export function useCurrencies() {
     const [error, setError] = useState("");
 
     useEffect(() => {
-        getCurrencies().then(setCurrencies).catch(() => setError("Could not load currencies."));
+        getCurrencies().then(setCurrencies).catch(() => setError("app.errors.loadCurrencies"));
     }, []);
 
     return { currencies, error };

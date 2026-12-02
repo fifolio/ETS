@@ -1,3 +1,4 @@
+import { useTranslation } from "@/hooks/use-translation";
 import type { JobPickerProps } from "@/types/catalog";
 
 export function JobPicker({
@@ -8,16 +9,17 @@ export function JobPicker({
     onIndustryChange,
     onJobChange,
 }: JobPickerProps) {
+    const { t } = useTranslation();
     return (
         <>
             <label>
-                Industry{" "}
+                {t("profile.field.industry")}{" "}
                 <select
                     value={industryId}
                     onChange={(event) => onIndustryChange(event.target.value)}
                     required
                 >
-                    <option value="">Choose...</option>
+                    <option value="">{t("profile.choose")}</option>
                     {industries.map((industry) => (
                         <option key={industry.id} value={industry.id}>
                             {industry.name}
@@ -27,14 +29,16 @@ export function JobPicker({
             </label>
             <br />
             <label>
-                Role{" "}
+                {t("profile.field.role")}{" "}
                 <select
                     value={jobId}
                     onChange={(event) => onJobChange(event.target.value)}
                     required
                     disabled={!industryId}
                 >
-                    <option value="">{industryId ? "Choose..." : "Choose an industry first"}</option>
+                    <option value="">
+                        {industryId ? t("profile.choose") : t("profile.chooseIndustryFirst")}
+                    </option>
                     {jobs.map((job) => (
                         <option key={job.id} value={job.id}>
                             {job.name}

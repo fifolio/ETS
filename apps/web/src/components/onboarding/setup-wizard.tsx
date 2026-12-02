@@ -8,14 +8,16 @@ import { StepList } from "./step-list";
 import { VerifyStep } from "./verify-step";
 import { SetupDeadlineNotice } from "./setup-deadline-notice";
 import { ExtensionStep } from "./extension-step";
-
+import { useTranslation } from "@/hooks/use-translation";
+import { LocalizedText } from "@/components/i18n/localized-text";
 
 export function SetupWizard() {
+    const { t } = useTranslation();
     const status = useOnboardingStore((state) => state.status);
     const error = useOnboardingStore((state) => state.error);
 
     if (!status) {
-        return error ? <p role="alert">{error}</p> : <p>Loading...</p>;
+        return error ? <p role="alert"><LocalizedText message={error} /></p> : <p>{t("common.loading")}</p>;
     }
 
     return (
@@ -26,7 +28,7 @@ export function SetupWizard() {
             {status.next_step === "cv" && <CvStep />}
             {status.next_step === "profile" && <ProfileStep />}
             {status.next_step === "extension" && <ExtensionStep />}
-            {status.complete && <p>All set. Taking you to your dashboard...</p>}
+            {status.complete && <p>{t("onboarding.wizard.complete")}</p>}
         </section>
     );
 }

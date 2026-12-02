@@ -1,10 +1,11 @@
+import { LANGUAGES } from "@/i18n/languages";
+import type { TranslateFunction } from "@/types/i18n";
 import type { LanguageInfo } from "@/types/language";
 
-/** The name shown in the language list, marking languages that aren't translated yet. */
-export function describeLanguage(language: LanguageInfo): string {
-    const label =
-        language.native_name === language.name
-            ? language.name
-            : `${language.native_name} (${language.name})`;
-    return language.translated ? label : `${label} - coming soon`;
+/** Shows the language's native name and marks languages without a web dictionary. */
+export function describeLanguage(language: LanguageInfo, t: TranslateFunction): string {
+    const label = language.native_name;
+    return Object.prototype.hasOwnProperty.call(LANGUAGES, language.code)
+        ? label
+        : t("app.language.comingSoon", { label });
 }

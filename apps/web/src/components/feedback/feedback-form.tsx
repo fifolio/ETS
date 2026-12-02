@@ -2,19 +2,22 @@
 
 import { MAX_QUOTE_LENGTH, MAX_SUGGESTIONS_LENGTH } from "@/constants/feedback";
 import { useFeedbackForm } from "@/hooks/use-feedback-form";
+import { useTranslation } from "@/hooks/use-translation";
 import { useFeedbackStore } from "@/stores/feedback/feedback-store";
+import { LocalizedText } from "@/components/i18n/localized-text";
 
 export function FeedbackForm() {
+    const { t } = useTranslation();
     const dismiss = useFeedbackStore((state) => state.dismiss);
     const form = useFeedbackForm();
 
     return (
         <form onSubmit={form.handleSubmit}>
-            <h2 id="feedback-title">How is ETS working for you?</h2>
-            <p>You have been using ETS for a while. Two quick questions help us a lot.</p>
+            <h2 id="feedback-title">{t("app.feedback.title")}</h2>
+            <p>{t("app.feedback.intro")}</p>
 
             <label>
-                Public testimonial (optional, shown on our website, up to {MAX_QUOTE_LENGTH} characters)
+                {t("app.feedback.testimonial", { max: MAX_QUOTE_LENGTH })}
                 <br />
                 <textarea
                     value={form.quote}
@@ -32,13 +35,12 @@ export function FeedbackForm() {
                     checked={form.consent}
                     onChange={(event) => form.setConsent(event.target.checked)}
                 />{" "}
-                I agree that my testimonial, my first name with the initial of my last name, my role, and
-                the time I saved can be shown publicly.
+                {t("app.feedback.consent")}
             </label>
 
             <p>
                 <label>
-                    Suggestions for us (optional, private: only our team reads this)
+                    {t("app.feedback.suggestions")}
                     <br />
                     <textarea
                         value={form.suggestions}
@@ -50,12 +52,12 @@ export function FeedbackForm() {
             </p>
 
             <button type="submit" disabled={form.busy}>
-                Send
+                {t("app.feedback.send")}
             </button>{" "}
             <button type="button" onClick={dismiss}>
-                Maybe later
+                {t("app.feedback.maybeLater")}
             </button>
-            {form.error && <p role="alert">{form.error}</p>}
+            {form.error && <p role="alert"><LocalizedText message={form.error} /></p>}
         </form>
     );
 }

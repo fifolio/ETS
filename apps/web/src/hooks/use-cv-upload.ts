@@ -1,10 +1,12 @@
 import { useState } from "react";
 import type { SubmitEvent } from "react";
 
+import { useTranslation } from "@/hooks/use-translation";
 import { describeUploadError } from "@/lib/cv/describe-upload-error";
 import { useCvStore } from "@/stores/cv/cv-store";
 
 export function useCvUpload() {
+    const { t } = useTranslation();
     const upload = useCvStore((state) => state.upload);
     const [busy, setBusy] = useState(false);
     const [problems, setProblems] = useState<string[]>([]);
@@ -14,7 +16,7 @@ export function useCvUpload() {
         const form = event.currentTarget;
         const file = new FormData(form).get("file");
         if (!(file instanceof File) || file.size === 0) {
-            setProblems(["Choose a PDF file first."]);
+            setProblems([t("cv.upload.chooseFile")]);
             return;
         }
 
@@ -24,7 +26,7 @@ export function useCvUpload() {
             await upload(file);
             form.reset();
         } catch (error) {
-            setProblems(describeUploadError(error));
+            setProblems(describeUploadError(error, t("cv.upload.failed")));
         } finally {
             setBusy(false);
         }

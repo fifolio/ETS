@@ -13,12 +13,12 @@ export function useVerifyEmail(): VerificationStatus {
         const userId = params.get("userId");
         const secret = params.get("secret");
 
-        const task =
-            userId && secret
-                ? confirmVerification({ userId, secret })
-                : Promise.reject(new Error("Missing link parameters"));
+        if (!userId || !secret) {
+            setStatus("failed");
+            return;
+        }
 
-        task
+        confirmVerification({ userId, secret })
             .then(() => refresh())
             .then(() => setStatus("done"))
             .catch(() => setStatus("failed"));

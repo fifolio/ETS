@@ -21,9 +21,9 @@ export function useSaveAccountPref() {
         try {
             await saveAccountPrefs(user.prefs, changes);
             await refresh();
-            setMessage("Saved.");
+            setMessage("app.settings.saved");
         } catch (err) {
-            setError(err instanceof Error ? err.message : "Could not save your choice.");
+            setError(err instanceof Error ? err.message : "app.settings.saveFailed");
         } finally {
             setBusy(false);
         }

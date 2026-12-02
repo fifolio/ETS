@@ -7,13 +7,13 @@ export function CreditHistoryFilters({ filters, onChange }: CreditHistoryFilters
   return (
     <p>
       <FilterSelect
-        label="Type"
+        label="app.settings.creditHistory.filterType"
         value={filters.kind}
         options={CREDIT_KIND_OPTIONS}
         onChange={(kind) => onChange({ ...filters, kind })}
       />{" "}
       <FilterSelect
-        label="Change"
+        label="app.settings.creditHistory.filterChange"
         value={filters.change}
         options={CREDIT_CHANGE_OPTIONS}
         onChange={(change) => onChange({ ...filters, change })}

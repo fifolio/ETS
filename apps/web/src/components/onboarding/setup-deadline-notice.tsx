@@ -1,10 +1,13 @@
 "use client";
 
+import { useTranslation } from "@/hooks/use-translation";
+import { formatLocalDateTime } from "@/lib/i18n/format-local-date-time";
 import { getSetupDeadline } from "@/lib/onboarding/get-setup-deadline";
 import { useAuthStore } from "@/stores/auth/auth-store";
 import { useOnboardingStore } from "@/stores/onboarding/onboarding-store";
 
 export function SetupDeadlineNotice() {
+    const { language, t } = useTranslation();
     const user = useAuthStore((state) => state.user);
     const status = useOnboardingStore((state) => state.status);
 
@@ -13,10 +16,5 @@ export function SetupDeadlineNotice() {
     }
     const deadline = getSetupDeadline(user.$createdAt);
 
-    return (
-        <p>
-            Verify your email and upload your CV before {deadline.toLocaleString()}, or your account is
-            deleted automatically.
-        </p>
-    );
+    return <p>{t("onboarding.deadline.notice", { date: formatLocalDateTime(deadline, language) })}</p>;
 }

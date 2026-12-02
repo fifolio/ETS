@@ -1,6 +1,10 @@
-export function describeJobBoards(count: number): string {
+import type { MessageDescriptor } from "@/types/i18n";
+
+export function describeJobBoards(count: number): MessageDescriptor {
     if (count === 0) {
-        return "No job boards yet";
+        return { key: "app.jobBoards.none" };
     }
-    return count === 1 ? "1 job board" : `${count} job boards`;
+    return count === 1
+        ? { key: "app.jobBoards.one" }
+        : { key: "app.jobBoards.many", params: { count } };
 }

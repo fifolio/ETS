@@ -3,6 +3,7 @@ import type { SubmitEvent } from "react";
 
 import { validateFeedback } from "@/lib/feedback/validate-feedback";
 import { useFeedbackStore } from "@/stores/feedback/feedback-store";
+import type { UserMessage } from "@/types/i18n";
 
 export function useFeedbackForm() {
     const submit = useFeedbackStore((state) => state.submit);
@@ -10,7 +11,7 @@ export function useFeedbackForm() {
     const [suggestions, setSuggestions] = useState("");
     const [consent, setConsent] = useState(false);
     const [busy, setBusy] = useState(false);
-    const [error, setError] = useState("");
+    const [error, setError] = useState<UserMessage | "">("");
 
     async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -25,7 +26,7 @@ export function useFeedbackForm() {
         try {
             await submit(input);
         } catch (err) {
-            setError(err instanceof Error ? err.message : "Could not send your feedback.");
+            setError(err instanceof Error ? err.message : "app.feedback.defaultError");
             setBusy(false);
         }
     }

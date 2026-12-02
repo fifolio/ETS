@@ -7,13 +7,16 @@ import { Suspense, useEffect } from "react";
 import { CheckoutPanel } from "@/components/subscribe/checkout-panel";
 import { TopupPicker } from "@/components/subscribe/topup-picker";
 import { usePlans } from "@/hooks/use-plans";
+import { useTranslation } from "@/hooks/use-translation";
 import { describeProduct } from "@/lib/checkout/describe-product";
 import { parseProduct } from "@/lib/checkout/parse-product";
 import { parseAmountText } from "@/lib/topup/parse-amount-text";
+import { LocalizedText } from "@/components/i18n/localized-text";
 
 function SubscribeContent() {
   const router = useRouter();
   const params = useSearchParams();
+  const { t } = useTranslation();
   const paymentSucceeded =
     params.get("payment_result") === "success" || params.get("payment") === "success";
   const product = parseProduct(params.get("product"));
@@ -28,7 +31,7 @@ function SubscribeContent() {
   if (paymentSucceeded) {
     return (
       <main>
-        <p>Loading...</p>
+        <p>{t("common.loading")}</p>
       </main>
     );
   }
@@ -36,9 +39,9 @@ function SubscribeContent() {
   if (!product) {
     return (
       <main>
-        <h1>Checkout</h1>
-        <p>Choose a plan or buy credits in Settings.</p>
-        <Link href="/settings">Go to Settings</Link>
+        <h1>{t("app.subscribe.checkout")}</h1>
+        <p>{t("app.subscribe.choosePlanOrCredits")}</p>
+        <Link href="/settings">{t("app.subscribe.goToSettings")}</Link>
       </main>
     );
   }
@@ -47,9 +50,9 @@ function SubscribeContent() {
     if (cents === null) {
       return (
         <main>
-          <h1>Buy credits</h1>
-          {error && <p role="alert">{error}</p>}
-          {!topup && !error && <p>Loading...</p>}
+          <h1>{t("app.subscribe.buyCredits")}</h1>
+          {error && <p role="alert"><LocalizedText message={error} /></p>}
+          {!topup && !error && <p>{t("common.loading")}</p>}
           {topup && (
             <TopupPicker
               config={topup}
@@ -61,23 +64,23 @@ function SubscribeContent() {
             />
           )}
           <p>
-            <Link href="/settings">Cancel</Link>
+            <Link href="/settings">{t("app.subscribe.cancel")}</Link>
           </p>
         </main>
       );
     }
     return (
       <main>
-        <h1>Checkout</h1>
-        <p>{describeProduct(product)}</p>
+        <h1>{t("app.subscribe.checkout")}</h1>
+        <p>{t(describeProduct(product))}</p>
         <CheckoutPanel product={product} amountUsd={cents / 100} />
       </main>
     );
   }
   return (
     <main>
-      <h1>Checkout</h1>
-      <p>{describeProduct(product)}</p>
+      <h1>{t("app.subscribe.checkout")}</h1>
+      <p>{t(describeProduct(product))}</p>
       <CheckoutPanel product={product} />
     </main>
   );

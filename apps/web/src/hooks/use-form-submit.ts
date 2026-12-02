@@ -12,7 +12,7 @@ export function useFormSubmit(submit: (data: FormData) => Promise<void>) {
         try {
             await submit(new FormData(event.currentTarget));
         } catch (err) {
-            setError(err instanceof Error ? err.message : "Something went wrong.");
+            setError(err instanceof Error ? err.message : "app.errors.generic");
         } finally {
             setBusy(false);
         }

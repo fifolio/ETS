@@ -7,45 +7,49 @@ import {
     MAX_URL_LENGTH,
 } from "@/constants/suggestions";
 import { useSuggestionForm } from "@/hooks/use-suggestion-form";
+import { useTranslation } from "@/hooks/use-translation";
 import { describeRemaining } from "@/lib/job-boards/describe-remaining";
+import { LocalizedText } from "@/components/i18n/localized-text";
 
 export function SuggestJobBoardForm() {
+    const { t } = useTranslation();
     const { receipt, version, busy, error, handleSubmit } = useSuggestionForm();
 
     return (
         <form key={version} onSubmit={handleSubmit}>
             <label>
-                Job board name <input name="name" required maxLength={MAX_NAME_LENGTH} />
+                {t("app.settings.suggestBoard.name")} <input name="name" required maxLength={MAX_NAME_LENGTH} />
             </label>
             <br />
             <label>
-                Main address of its job section (for example https://www.indeed.com/jobs){" "}
+                {t("app.settings.suggestBoard.mainUrl")}{" "}
                 <input name="url" type="url" required maxLength={MAX_URL_LENGTH} />
             </label>
             <br />
             <label>
-                A link to one job post on it (helps us a lot){" "}
+                {t("app.settings.suggestBoard.exampleUrl")}{" "}
                 <input name="exampleUrl" type="url" required maxLength={MAX_URL_LENGTH} />
             </label>
             <br />
             <label>
-                Country or region <input name="country" required maxLength={MAX_COUNTRY_LENGTH} />
+                {t("app.settings.suggestBoard.country")} <input name="country" required maxLength={MAX_COUNTRY_LENGTH} />
             </label>
             <br />
             <label>
-                Anything else we should know (optional){" "}
+                {t("app.settings.suggestBoard.notes")}{" "}
                 <textarea name="notes" maxLength={MAX_NOTES_LENGTH} rows={3} />
             </label>
             <br />
             <button type="submit" disabled={busy}>
-                Send suggestion
+                {t("app.settings.suggestBoard.submit")}
             </button>
             {receipt && (
                 <p>
-                    Thank you! We will review it. {describeRemaining(receipt.remaining_today)}
+                    {t("app.settings.suggestBoard.thanks")}{" "}
+                    <LocalizedText message={describeRemaining(receipt.remaining_today)} />
                 </p>
             )}
-            {error && <p role="alert">{error}</p>}
+            {error && <p role="alert"><LocalizedText message={error} /></p>}
         </form>
     );
 }

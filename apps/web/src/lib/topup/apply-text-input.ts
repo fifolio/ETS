@@ -6,12 +6,18 @@ import type { AmountInputResult, TopupLimits } from "@/types/topup";
 export function applyTextInput(text: string, limits: TopupLimits): AmountInputResult {
     const cents = parseAmountText(text);
     if (cents === null) {
-        return { cents: null, error: "Enter an amount in dollars, for example 5 or 5.25." };
+        return {
+            cents: null,
+            error: { key: "app.topup.invalidAmount" },
+        };
     }
     if (cents < limits.minCents || cents > limits.maxCents) {
         return {
             cents: null,
-            error: `Choose an amount between ${formatUsd(limits.minCents)} and ${formatUsd(limits.maxCents)}.`,
+            error: {
+                key: "app.topup.amountOutOfRange",
+                params: { min: formatUsd(limits.minCents), max: formatUsd(limits.maxCents) },
+            },
         };
     }
     return { cents: snapCents(cents, limits), error: "" };

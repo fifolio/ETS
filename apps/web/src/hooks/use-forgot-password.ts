@@ -17,7 +17,7 @@ export function useForgotPassword() {
             await requestPasswordReset(email);
             setSent(true);
         } catch (err) {
-            setError(err instanceof Error ? err.message : "Could not send the email.");
+            setError(err instanceof Error ? err.message : "app.errors.sendEmail");
         } finally {
             setBusy(false);
         }

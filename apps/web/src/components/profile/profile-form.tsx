@@ -8,6 +8,7 @@ import { SENIORITY_LEVELS } from "@/constants/seniority-levels";
 import { WORK_ARRANGEMENTS } from "@/constants/work-arrangements";
 import { useFormSubmit } from "@/hooks/use-form-submit";
 import { useJobCatalog } from "@/hooks/use-job-catalog";
+import { useTranslation } from "@/hooks/use-translation";
 import { buildJobSelection } from "@/lib/catalog/build-job-selection";
 import { parseProfileForm } from "@/lib/profile/parse-profile-form";
 import { readProfilePrefs } from "@/lib/profile/read-profile-prefs";
@@ -18,6 +19,7 @@ import { useOnboardingStore } from "@/stores/onboarding/onboarding-store";
 import { JobPicker } from "./job-picker";
 
 export function ProfileForm() {
+    const { t } = useTranslation();
     const user = useAuthStore((state) => state.user);
     const refresh = useAuthStore((state) => state.refresh);
     const loadOnboarding = useOnboardingStore((state) => state.load);
@@ -40,7 +42,7 @@ export function ProfileForm() {
             catalog.jobId,
         );
         if (!selection) {
-            throw new Error("Choose your industry and role.");
+            throw new Error(t("profile.chooseIndustryAndRole"));
         }
         setSaved(false);
         await saveProfile(user.prefs, { ...parseProfileForm(data), ...selection });
@@ -63,22 +65,22 @@ export function ProfileForm() {
                 onIndustryChange={catalog.selectIndustry}
                 onJobChange={catalog.selectJob}
             />
-            {catalog.error && <p role="alert">{catalog.error}</p>}
+            {catalog.error && <p role="alert">{t(catalog.error)}</p>}
             <br />
             <label>
-                Seniority{" "}
+                {t("profile.field.seniority")}{" "}
                 <select name="seniority" required defaultValue={current.seniority}>
-                    <option value="">Choose...</option>
+                    <option value="">{t("profile.choose")}</option>
                     {SENIORITY_LEVELS.map(({ value, label }) => (
                         <option key={value} value={value}>
-                            {label}
+                            {t(label)}
                         </option>
                     ))}
                 </select>
             </label>
             <br />
             <label>
-                Years of experience{" "}
+                {t("profile.field.yearsOfExperience")}{" "}
                 <input
                     name="yearsOfExperience"
                     type="number"
@@ -91,12 +93,12 @@ export function ProfileForm() {
             </label>
             <br />
             <label>
-                Current location (city, country){" "}
+                {t("profile.field.currentLocation")}{" "}
                 <input name="currentLocation" required defaultValue={current.currentLocation} />
             </label>
             <br />
             <label>
-                Desired locations (separate several with commas){" "}
+                {t("profile.field.desiredLocations")}{" "}
                 <textarea
                     name="desiredLocations"
                     required
@@ -106,25 +108,25 @@ export function ProfileForm() {
             <br />
             <CheckboxGroup
                 name="workArrangements"
-                legend="Work arrangement (choose at least one)"
+                legend={t("profile.field.workArrangements")}
                 options={WORK_ARRANGEMENTS}
                 selected={current.workArrangements}
             />
             <CheckboxGroup
                 name="employmentTypes"
-                legend="Employment type (choose at least one)"
+                legend={t("profile.field.employmentTypes")}
                 options={EMPLOYMENT_TYPES}
                 selected={current.employmentTypes}
             />
             <label>
                 <input name="willingToRelocate" type="checkbox" defaultChecked={current.willingToRelocate} />{" "}
-                I am willing to relocate
+                {t("profile.willingToRelocate")}
             </label>
             <br />
             <button type="submit" disabled={busy}>
-                Save
+                {t("profile.save")}
             </button>
-            {saved && <p>Saved.</p>}
+            {saved && <p>{t("profile.saved")}</p>}
             {error && <p role="alert">{error}</p>}
         </form>
     );

@@ -16,7 +16,7 @@ export const useExtensionsStore = create<ExtensionsStore>()((set, get) => ({
         } catch (err) {
             set({
                 loaded: true,
-                error: err instanceof Error ? err.message : "Could not load your extensions.",
+                error: err instanceof Error ? err.message : "app.errors.loadExtensions",
             });
         }
     },

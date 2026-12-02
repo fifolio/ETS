@@ -1,3 +1,5 @@
-export function describeCredits(monthly: number): string {
-  return `${monthly} credits per month`;
+import type { MessageDescriptor } from "@/types/i18n";
+
+export function describeCredits(monthly: number): MessageDescriptor {
+  return { key: "app.plan.monthlyCredits", params: { count: monthly } };
 }

@@ -2,9 +2,11 @@
 
 import { useFormSubmit } from "@/hooks/use-form-submit";
 import { useRedirectIfLoggedIn } from "@/hooks/use-redirect-if-logged-in";
+import { useTranslation } from "@/hooks/use-translation";
 import { useAuthStore } from "@/stores/auth/auth-store";
 
 export function LoginForm() {
+    const { t } = useTranslation();
     const logIn = useAuthStore((state) => state.logIn);
     useRedirectIfLoggedIn();
 
@@ -15,15 +17,16 @@ export function LoginForm() {
     return (
         <form onSubmit={handleSubmit}>
             <label>
-                Email <input name="email" type="email" required autoComplete="email" />
+                {t("auth.field.email")} <input name="email" type="email" required autoComplete="email" />
             </label>
             <br />
             <label>
-                Password <input name="password" type="password" required autoComplete="current-password" />
+                {t("auth.field.password")}{" "}
+                <input name="password" type="password" required autoComplete="current-password" />
             </label>
             <br />
             <button type="submit" disabled={busy}>
-                Log in
+                {t("auth.login.submit")}
             </button>
             {error && <p role="alert">{error}</p>}
         </form>

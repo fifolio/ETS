@@ -4,13 +4,16 @@ import { useRouter } from "next/navigation";
 
 import { usePlans } from "@/hooks/use-plans";
 import { useSubscriptionStatus } from "@/hooks/use-subscription-status";
+import { useTranslation } from "@/hooks/use-translation";
 import { readSubscription } from "@/lib/account/read-subscription";
 import { useAuthStore } from "@/stores/auth/auth-store";
 
 import { PlanList } from "./plan-list";
 import { SubscriptionDetails } from "./subscription-details";
+import { LocalizedText } from "../i18n/localized-text";
 
 export function SubscriptionSection() {
+  const { t } = useTranslation();
   const router = useRouter();
   const user = useAuthStore((state) => state.user);
   const { plans, paymentsEnabled, error, loaded } = usePlans();
@@ -24,12 +27,12 @@ export function SubscriptionSection() {
 
   return (
     <section>
-      <h2>Subscription</h2>
-      <p>Your plan: {currentName}</p>
+      <h2>{t("app.settings.subscription.title")}</h2>
+      <p>{t("app.settings.subscription.yourPlan")} {currentName}</p>
       {status && <SubscriptionDetails status={status} />}
-      {statusError && <p role="alert">{statusError}</p>}
-      {error && <p role="alert">{error}</p>}
-      {!loaded && !error && <p>Loading...</p>}
+      {statusError && <p role="alert"><LocalizedText message={statusError} /></p>}
+      {error && <p role="alert"><LocalizedText message={error} /></p>}
+      {!loaded && !error && <p>{t("common.loading")}</p>}
       {loaded && (
         <PlanList
           plans={plans}

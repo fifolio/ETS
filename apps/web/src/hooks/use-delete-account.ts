@@ -19,7 +19,7 @@ export function useDeleteAccount() {
             signOutLocally();
             router.push("/");
         } catch (err) {
-            setError(err instanceof Error ? err.message : "Could not delete your account.");
+            setError(err instanceof Error ? err.message : "app.errors.deleteAccount");
             setBusy(false);
         }
     }

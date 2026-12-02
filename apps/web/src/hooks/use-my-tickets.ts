@@ -17,7 +17,7 @@ export function useMyTickets(version: number) {
           setError("");
         }
       })
-      .catch((err) => current && setError(err instanceof Error ? err.message : "Could not load your requests."));
+      .catch((err) => current && setError(err instanceof Error ? err.message : "app.help.loadRequestsFailed"));
     return () => {
       current = false;
     };

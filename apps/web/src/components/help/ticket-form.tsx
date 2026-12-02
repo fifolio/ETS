@@ -1,6 +1,7 @@
 "use client";
 
 import { useHelpForm } from "@/hooks/use-help-form";
+import { useTranslation } from "@/hooks/use-translation";
 import { getCategories } from "@/lib/help/get-categories";
 import type { TicketFormProps } from "@/types/help";
 
@@ -8,8 +9,10 @@ import { HelpSelect } from "./help-select";
 import { HoneypotField } from "./honeypot-field";
 import { ScreenshotField } from "./screenshot-field";
 import { TicketReceiptView } from "./ticket-receipt-view";
+import { LocalizedText } from "../i18n/localized-text";
 
 export function TicketForm({ options, onCreated }: TicketFormProps) {
+  const { t } = useTranslation();
   const form = useHelpForm(options, onCreated);
   const { values, loggedIn } = form;
   const { limits } = options;
@@ -21,20 +24,20 @@ export function TicketForm({ options, onCreated }: TicketFormProps) {
     <form onSubmit={form.submit}>
       <p>
         <HelpSelect
-          label="What do you need?"
+          label="app.help.ticket.need"
           value={values.type}
           options={options.types}
-          placeholder="Choose..."
+          placeholder="app.help.ticket.choose"
           onChange={(value) => form.setField("type", value)}
         />
       </p>
       {values.type && (
         <p>
           <HelpSelect
-            label="What is it about?"
+            label="app.help.ticket.about"
             value={values.category}
             options={getCategories(options, values.type)}
-            placeholder="Choose..."
+            placeholder="app.help.ticket.choose"
             onChange={(value) => form.setField("category", value)}
           />
         </p>
@@ -42,7 +45,7 @@ export function TicketForm({ options, onCreated }: TicketFormProps) {
       {values.type === "problem" && (
         <p>
           <HelpSelect
-            label="How urgent is it?"
+            label="app.help.ticket.urgency"
             value={values.urgency}
             options={options.urgencies}
             onChange={(value) => form.setField("urgency", value)}
@@ -51,7 +54,7 @@ export function TicketForm({ options, onCreated }: TicketFormProps) {
       )}
       <p>
         <label>
-          Subject{" "}
+          {t("app.help.ticket.subject")}{" "}
           <input
             value={values.subject}
             maxLength={limits.subject_max}
@@ -62,7 +65,7 @@ export function TicketForm({ options, onCreated }: TicketFormProps) {
       </p>
       <p>
         <label>
-          Describe it in detail
+          {t("app.help.ticket.describe")}
           <br />
           <textarea
             rows={8}
@@ -75,13 +78,15 @@ export function TicketForm({ options, onCreated }: TicketFormProps) {
         </label>
         <br />
         <small>
-          {values.message.length} / {limits.message_max}. Tell us what you did, what you expected, and what
-          happened. For a payment, include the date and the amount.
+          {t("app.help.ticket.descriptionHint", {
+            current: values.message.length,
+            max: limits.message_max,
+          })}
         </small>
       </p>
       <p>
         <label>
-          Reply-to email{" "}
+          {t("app.help.ticket.replyEmail")}{" "}
           <input
             type="email"
             value={values.contactEmail}
@@ -91,16 +96,14 @@ export function TicketForm({ options, onCreated }: TicketFormProps) {
         </label>
         <br />
         <small>
-          {loggedIn
-            ? "Filled in with your account email. Change it if you want our answer elsewhere."
-            : "Required: we answer by email, because you aren't logged in."}
+          {t(loggedIn ? "app.help.ticket.loggedInEmailHint" : "app.help.ticket.emailRequiredHint")}
         </small>
       </p>
       <ScreenshotField limits={limits} file={form.screenshot} error={form.screenshotError} onPick={form.pickScreenshot} />
       <HoneypotField value={values.website} onChange={(value) => form.setField("website", value)} />
-      {form.error && <p role="alert">{form.error}</p>}
+      {form.error && <p role="alert"><LocalizedText message={form.error} /></p>}
       <button type="submit" disabled={form.busy}>
-        {form.busy ? "Sending..." : "Send request"}
+        {t(form.busy ? "app.help.ticket.sending" : "app.help.ticket.send")}
       </button>
     </form>
   );

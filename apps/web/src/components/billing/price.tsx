@@ -2,6 +2,7 @@
 
 import { useUserCurrency } from "@/hooks/use-user-currency";
 import { describePrice } from "@/lib/currency/describe-price";
+import { LocalizedText } from "@/components/i18n/localized-text";
 import type { PriceProps } from "@/types/currency-display";
 
 export function Price({ amountUsd, suffix = "" }: PriceProps) {
@@ -10,9 +11,9 @@ export function Price({ amountUsd, suffix = "" }: PriceProps) {
 
   return (
     <span>
-      {main}
+      <LocalizedText message={main} />
       {amountUsd > 0 ? suffix : ""}
-      {note && ` (${note})`}
+      {note && <> (<LocalizedText message={note} />)</>}
     </span>
   );
 }

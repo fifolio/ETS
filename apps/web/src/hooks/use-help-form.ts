@@ -5,6 +5,7 @@ import { checkScreenshot } from "@/lib/help/check-screenshot";
 import { validateTicketForm } from "@/lib/help/validate-ticket-form";
 import { submitHelpTicket } from "@/services/help/submit-help-ticket";
 import { useAuthStore } from "@/stores/auth/auth-store";
+import type { UserMessage } from "@/types/i18n";
 import type { HelpOptions, TicketFormField, TicketFormValues, TicketReceipt } from "@/types/help";
 
 const EMPTY: TicketFormValues = {
@@ -23,8 +24,8 @@ export function useHelpForm(options: HelpOptions, onCreated: () => void) {
   const accountEmail = user?.email ?? "";
   const [values, setValues] = useState<TicketFormValues>({ ...EMPTY, contactEmail: accountEmail });
   const [screenshot, setScreenshot] = useState<File | null>(null);
-  const [screenshotError, setScreenshotError] = useState("");
-  const [error, setError] = useState("");
+  const [screenshotError, setScreenshotError] = useState<UserMessage | "">("");
+  const [error, setError] = useState<UserMessage | "">("");
   const [busy, setBusy] = useState(false);
   const [receipt, setReceipt] = useState<TicketReceipt | null>(null);
 
@@ -40,7 +41,7 @@ export function useHelpForm(options: HelpOptions, onCreated: () => void) {
       return;
     }
     const problem = checkScreenshot({ name: file.name, type: file.type, size: file.size }, options.limits);
-    setScreenshotError(problem);
+    setScreenshotError(problem ?? "");
     setScreenshot(problem ? null : file);
   }
 
@@ -60,7 +61,7 @@ export function useHelpForm(options: HelpOptions, onCreated: () => void) {
       setReceipt(await submitHelpTicket(buildTicketFormData(values, screenshot), loggedIn));
       onCreated();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not send your request. Please try again.");
+      setError(err instanceof Error ? err.message : "app.help.defaultError");
     } finally {
       setBusy(false);
     }

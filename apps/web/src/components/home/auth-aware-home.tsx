@@ -6,12 +6,14 @@ import { AccountDetails } from "@/components/dashboard/account-details";
 import { CvSection } from "@/components/cv/cv-section";
 import { ProfileForm } from "@/components/profile/profile-form";
 import { useAuthStore } from "@/stores/auth/auth-store";
+import { useTranslation } from "@/hooks/use-translation";
 
 interface AuthAwareHomeProps {
     publicContent: ReactNode;
 }
 
 export function AuthAwareHome({ publicContent }: AuthAwareHomeProps) {
+    const { t } = useTranslation();
     const user = useAuthStore((state) => state.user);
     const loading = useAuthStore((state) => state.loading);
 
@@ -21,7 +23,7 @@ export function AuthAwareHome({ publicContent }: AuthAwareHomeProps) {
 
     return (
         <main>
-            <h1>Dashboard</h1>
+            <h1>{t("dashboard.title")}</h1>
             <AccountDetails />
             <ProfileForm />
             <CvSection />

@@ -11,7 +11,7 @@ export const useOnboardingStore = create<OnboardingStore>()((set) => ({
         try {
             set({ status: await getOnboardingStatus(), error: "" });
         } catch (err) {
-            set({ error: err instanceof Error ? err.message : "Could not reach the server." });
+            set({ error: err instanceof Error ? err.message : "app.errors.couldNotReachServer" });
         }
     },
     clear: () => set({ status: null, error: "" }),

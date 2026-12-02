@@ -2,25 +2,26 @@
 
 import Link from "next/link";
 
+import { useTranslation } from "@/hooks/use-translation";
 import { useVerifyEmail } from "@/hooks/use-verify-email";
 
 export function VerifyEmailStatus() {
+    const { t } = useTranslation();
     const status = useVerifyEmail();
 
     if (status === "working") {
-        return <p>Verifying...</p>;
+        return <p>{t("auth.verify.working")}</p>;
     }
     if (status === "done") {
         return (
             <p>
-                Your email is verified. <Link href="/setup">Continue</Link>
+                {t("auth.verify.done")} <Link href="/setup">{t("auth.verify.continue")}</Link>
             </p>
         );
     }
     return (
         <p role="alert">
-            This link is invalid or expired, or you are not logged in. Log in, then request a new email
-            from your <Link href="/profile">profile</Link>.
+            {t("auth.verify.failed")} <Link href="/profile">{t("auth.verify.profileLink")}</Link>
         </p>
     );
 }

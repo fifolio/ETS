@@ -2,26 +2,29 @@
 
 import { useState } from "react";
 
+import { useTranslation } from "@/hooks/use-translation";
 import { sendVerificationEmail } from "@/services/auth/send-verification-email";
+import { LocalizedText } from "@/components/i18n/localized-text";
 
 export function ResendVerificationButton() {
+    const { t } = useTranslation();
     const [message, setMessage] = useState("");
 
     async function handleClick() {
         try {
             await sendVerificationEmail();
-            setMessage("Verification email sent. Check your inbox.");
+            setMessage("app.settings.resendVerification.sent");
         } catch (err) {
-            setMessage(err instanceof Error ? err.message : "Could not send the email.");
+            setMessage(err instanceof Error ? err.message : "app.settings.resendVerification.failed");
         }
     }
 
     return (
         <>
             <button type="button" onClick={handleClick}>
-                Send verification email
+                {t("app.settings.resendVerification.button")}
             </button>
-            {message && <p>{message}</p>}
+            {message && <p><LocalizedText message={message} /></p>}
         </>
     );
 }

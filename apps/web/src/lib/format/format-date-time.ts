@@ -1,14 +1,13 @@
 export function formatDateTime(
     value: string | null,
-    emptyText = "Unknown",
     timeZone?: string,
-): string {
+): string | null {
     if (!value) {
-        return emptyText;
+        return null;
     }
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) {
-        return "Unknown";
+        return null;
     }
     return new Intl.DateTimeFormat("en-US", {
         dateStyle: "medium",

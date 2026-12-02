@@ -1,10 +1,11 @@
+import type { MessageKey } from "@/types/i18n";
 import type { OnboardingStepName } from "@/types/onboarding/onboarding";
 
-export const ONBOARDING_STEP_LABELS: Record<OnboardingStepName, string> = {
-    verify: "Verify your email",
-    cv: "Upload your CV",
-    profile: "Let us learn more about you and tell us what you are looking for",
-    extension: "Install the extension and log in",
+export const ONBOARDING_STEP_LABELS: Record<OnboardingStepName, MessageKey> = {
+    verify: "onboarding.steps.verify",
+    cv: "onboarding.steps.cv",
+    profile: "onboarding.steps.profile",
+    extension: "onboarding.steps.extension",
 };
 
 // Pages a logged-in user can open before the setup is finished.

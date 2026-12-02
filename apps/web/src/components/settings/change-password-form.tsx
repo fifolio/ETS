@@ -3,11 +3,14 @@
 import { useState } from "react";
 
 import { useFormSubmit } from "@/hooks/use-form-submit";
+import { useTranslation } from "@/hooks/use-translation";
 import { validateResetPassword } from "@/lib/account/validate-new-password";
 import { changePassword } from "@/services/auth/change-password";
 import { reportAccountEvent } from "@/services/notifications/report-account-event";
+import { LocalizedText } from "@/components/i18n/localized-text";
 
 export function ChangePasswordForm() {
+    const { t } = useTranslation();
     const [version, setVersion] = useState(0);
     const [done, setDone] = useState(false);
 
@@ -19,7 +22,7 @@ export function ChangePasswordForm() {
 
         const problem = validateResetPassword(newPassword, confirmation);
         if (problem) {
-            throw new Error(problem);
+            throw new Error(t(problem.key, problem.params));
         }
         await changePassword(oldPassword, newPassword);
         await reportAccountEvent("password_changed");
@@ -30,25 +33,25 @@ export function ChangePasswordForm() {
     return (
         <form key={version} onSubmit={handleSubmit}>
             <label>
-                Current password{" "}
+                {t("app.settings.password.current")}{" "}
                 <input name="oldPassword" type="password" required autoComplete="current-password" />
             </label>
             <br />
             <label>
-                New password{" "}
+                {t("app.settings.password.new")}{" "}
                 <input name="newPassword" type="password" required minLength={8} autoComplete="new-password" />
             </label>
             <br />
             <label>
-                Repeat the new password{" "}
+                {t("app.settings.password.repeat")}{" "}
                 <input name="confirmPassword" type="password" required autoComplete="new-password" />
             </label>
             <br />
             <button type="submit" disabled={busy}>
-                Change password
+                {t("app.settings.password.change")}
             </button>
-            {done && <p>Your password was changed.</p>}
-            {error && <p role="alert">{error}</p>}
+            {done && <p>{t("app.settings.password.changed")}</p>}
+            {error && <p role="alert"><LocalizedText message={error} /></p>}
         </form>
     );
 }

@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 
+import { useTranslation } from "@/hooks/use-translation";
 import { cancelSubscription } from "@/services/billing/cancel-subscription";
 import { getManageUrl } from "@/services/billing/get-manage-url";
 
 export function useSubscriptionActions(canManage: boolean) {
+  const { t } = useTranslation();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [manageUrl, setManageUrl] = useState<string | null>(null);
@@ -22,7 +24,7 @@ export function useSubscriptionActions(canManage: boolean) {
       })
       .catch((err: unknown) => {
         if (!cancelled) {
-          setError(err instanceof Error ? err.message : "Could not open the billing page.");
+          setError(err instanceof Error ? err.message : "app.settings.subscription.manageFailed");
         }
       });
 
@@ -33,7 +35,7 @@ export function useSubscriptionActions(canManage: boolean) {
 
   async function cancel() {
     if (!window.confirm(
-      "Cancel your subscription now? Your paid access and unused plan credits will end immediately. There is no prorated refund, and you can purchase the plan again right away."
+      t("app.settings.subscription.cancelConfirm")
     )) {
       return;
     }
@@ -44,7 +46,7 @@ export function useSubscriptionActions(canManage: boolean) {
       window.history.replaceState(window.history.state, "", window.location.pathname);
       window.location.reload();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not cancel the subscription.");
+      setError(err instanceof Error ? err.message : "app.settings.subscription.cancelFailed");
     } finally {
       setBusy(false);
     }

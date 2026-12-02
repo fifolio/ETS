@@ -1,15 +1,19 @@
+"use client";
+
 import Link from "next/link";
 
 import { LoginForm } from "@/components/auth/login-form";
+import { useTranslation } from "@/hooks/use-translation";
 
 export default function LoginPage() {
+  const { t } = useTranslation();
   return (
     <main>
-      <h1>Log in</h1>
+      <h1>{t("auth.login.submit")}</h1>
       <LoginForm />
-      <p><a href="/forgot-password">Forgot your password?</a></p>
+      <p><a href="/forgot-password">{t("app.auth.forgotPassword")}</a></p>
       <p>
-        No account yet? <Link href="/signup">Sign up</Link>
+        {t("app.auth.noAccount")} <Link href="/signup">{t("app.navigation.signUp")}</Link>
       </p>
     </main>
   );
