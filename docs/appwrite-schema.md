@@ -341,12 +341,37 @@ Stores job roles and their hourly market rates in USD.
 | name | Varchar(100) | Yes | Job title |
 | industryId | Varchar(64) | Yes | Related industry's row ID |
 | hourlyRateUsd | Float | Yes | Hourly market rate in USD (minimum 0) |
+| nameFr | Varchar(255) | Yes | French job title |
+| nameEs | Varchar(255) | Yes | Spanish job title |
+| nameDe | Varchar(255) | Yes | German job title |
+| namePt | Varchar(255) | Yes | Portuguese job title |
+| nameIt | Varchar(255) | Yes | Italian job title |
+| nameNl | Varchar(255) | Yes | Dutch job title |
+| nameTr | Varchar(255) | Yes | Turkish job title |
+| nameRu | Varchar(255) | Yes | Russian job title |
+| nameUk | Varchar(255) | Yes | Ukrainian job title |
+| namePl | Varchar(255) | Yes | Polish job title |
+| nameHi | Varchar(255) | Yes | Hindi job title |
+| nameBn | Varchar(255) | Yes | Bengali job title |
+| nameUr | Varchar(255) | Yes | Urdu job title |
+| nameFa | Varchar(255) | Yes | Persian job title |
+| nameHe | Varchar(255) | Yes | Hebrew job title |
+| nameId | Varchar(255) | Yes | Indonesian job title |
+| nameVi | Varchar(255) | Yes | Vietnamese job title |
+| nameTh | Varchar(255) | Yes | Thai job title |
+| nameZh | Varchar(255) | Yes | Chinese job title |
+| nameJa | Varchar(255) | Yes | Japanese job title |
+| nameKo | Varchar(255) | Yes | Korean job title |
+| nameAr | Varchar(255) | Yes | Arabic job title |
 
 - Unique composite index on `industryId` and `name`.
 - Public read access.
 - No public write access.
 - Row security disabled.
 - Each job belongs to an industry through its `industryId` value.
+- The public `GET /industries/{industry_id}/jobs` response includes a `localized_names` object
+  containing only populated language labels. The web app selects the active language and falls
+  back to `name` when that translation is empty.
 
 Anyone can read this table; only the admin (the Appwrite console or the server) can write.
 
@@ -400,6 +425,8 @@ Set these in the root `.env` file (see `.env.example` for the empty template):
 | `APPWRITE_DATABASE_ID` | `ets` |
 | `APPWRITE_CVS_TABLE_ID` | `cvs` |
 | `APPWRITE_EVALUATIONS_TABLE_ID` | `evaluations` |
+| `APPWRITE_INDUSTRIES_TABLE_ID` | `industries` |
+| `APPWRITE_JOBS_TABLE_ID` | `jobs` |
 | `APPWRITE_TESTIMONIALS_TABLE_ID` | `testimonials` |
 | `APPWRITE_EXTENSIONS_TABLE_ID` | `extensions` |
 | `APPWRITE_SUGGESTIONS_TABLE_ID` | `job_board_suggestions` |

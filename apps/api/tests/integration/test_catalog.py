@@ -25,7 +25,14 @@ def test_the_jobs_of_an_industry_are_public_and_include_their_rates(monkeypatch)
 
     def fake_jobs(industry_id):
         asked.append(industry_id)
-        return [PublicJob(id="job-1", name="Financial Analyst", hourly_rate_usd=45.0)]
+        return [
+            PublicJob(
+                id="job-1",
+                name="Financial Analyst",
+                localized_names={"fr": "Analyste financier", "de": "Finanzanalyst"},
+                hourly_rate_usd=45.0,
+            )
+        ]
 
     monkeypatch.setattr("app.routers.catalog.industry_jobs.list_industry_jobs", fake_jobs)
 
@@ -35,9 +42,31 @@ def test_the_jobs_of_an_industry_are_public_and_include_their_rates(monkeypatch)
     assert response.json()[0] == {
         "id": "job-1",
         "name": "Financial Analyst",
+        "localized_names": {"fr": "Analyste financier", "de": "Finanzanalyst"},
         "hourly_rate_usd": 45.0,
     }
     assert asked == ["accounting-finance"]
+
+
+def test_jobs_without_localized_names_omit_the_empty_map(monkeypatch):
+    monkeypatch.setattr(
+        "app.routers.catalog.industry_jobs.list_industry_jobs",
+        lambda industry_id: [
+            PublicJob(id="job-1", name="Financial Analyst", hourly_rate_usd=45.0)
+        ],
+    )
+
+    response = client.get("/industries/accounting-finance/jobs")
+
+    assert response.status_code == 200
+    assert response.json() == [
+        {
+            "id": "job-1",
+            "name": "Financial Analyst",
+            "localized_names": {},
+            "hourly_rate_usd": 45.0,
+        }
+    ]
 
 
 def test_an_industry_without_jobs_returns_an_empty_list(monkeypatch):

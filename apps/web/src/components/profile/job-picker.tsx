@@ -1,4 +1,5 @@
 import { useTranslation } from "@/hooks/use-translation";
+import { describeCatalogName } from "@/lib/catalog/describe-catalog-name";
 import type { JobPickerProps } from "@/types/catalog";
 
 export function JobPicker({
@@ -9,7 +10,7 @@ export function JobPicker({
     onIndustryChange,
     onJobChange,
 }: JobPickerProps) {
-    const { t } = useTranslation();
+    const { t, language } = useTranslation();
     return (
         <>
             <label>
@@ -22,7 +23,7 @@ export function JobPicker({
                     <option value="">{t("profile.choose")}</option>
                     {industries.map((industry) => (
                         <option key={industry.id} value={industry.id}>
-                            {industry.name}
+                            {describeCatalogName("industry", industry.id, industry.name, t, language)}
                         </option>
                     ))}
                 </select>
@@ -41,7 +42,14 @@ export function JobPicker({
                     </option>
                     {jobs.map((job) => (
                         <option key={job.id} value={job.id}>
-                            {job.name}
+                            {describeCatalogName(
+                                "role",
+                                job.id,
+                                job.name,
+                                t,
+                                language,
+                                job.localized_names,
+                            )}
                         </option>
                     ))}
                 </select>

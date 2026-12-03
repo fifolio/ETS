@@ -11,8 +11,12 @@ router = APIRouter(tags=["catalog"])
 @router.get(
     "/industries/{industry_id}/jobs",
     response_model=list[PublicJob],
+    response_model_exclude_none=True,
     summary="The jobs of one industry, with their hourly rates",
-    description="Public. An unknown industry returns an empty list.",
+    description=(
+        "Public. Includes available localized display names. "
+        "An unknown industry returns an empty list."
+    ),
 )
 def industry_jobs(
     industry_id: Annotated[str, Path(min_length=1, max_length=64)], response: Response

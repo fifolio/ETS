@@ -6,6 +6,7 @@ export interface Industry {
 export interface Job {
     id: string;
     name: string;
+    localized_names?: Partial<Record<string, string>>;
     hourly_rate_usd: number;
 }
 
