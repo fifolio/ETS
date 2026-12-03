@@ -4,6 +4,7 @@ from pydantic import BaseModel
 class HelpOptionOut(BaseModel):
     value: str
     label: str
+    label_key: str | None = None
 
 
 class HelpTypeOut(HelpOptionOut):

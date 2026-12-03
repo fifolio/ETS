@@ -5,10 +5,12 @@ from dataclasses import dataclass
 class HelpCategoryDef:
     value: str
     label: str
+    label_key: str
 
 
 @dataclass(frozen=True)
 class HelpTypeDef:
     value: str
     label: str
+    label_key: str
     categories: tuple[HelpCategoryDef, ...]

@@ -23,8 +23,9 @@ Unknown values are replaced by the defaults (light, English).
 
 ## The web app
 
-The theme is applied by setting the page's `color-scheme`. The web app's text is still English
-only; the chosen language is used by the extension. 
+The theme is applied by setting the page's `color-scheme`. The web app loads the message dictionary
+for the selected language and falls back to English for missing translations. The browser extension
+currently remains English-only.
 
 ## What the AI receives
 

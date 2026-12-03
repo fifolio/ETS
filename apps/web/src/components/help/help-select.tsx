@@ -10,7 +10,7 @@ export function HelpSelect({ label, value, options, placeholder, onChange }: Hel
         {placeholder && <option value="">{t(placeholder)}</option>}
         {options.map((option) => (
           <option key={option.value} value={option.value}>
-            {option.label}
+            {option.label_key ? t(option.label_key) : option.label}
           </option>
         ))}
       </select>

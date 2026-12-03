@@ -19,7 +19,7 @@ def validate_ticket_draft(draft: TicketDraft, account_email: str | None) -> Vali
         raise HelpTicketRefusedError("Choose what kind of help you need.")
     if draft.category not in HELP_CATEGORIES[draft.help_type]:
         raise HelpTicketRefusedError("Choose what your request is about.")
-    if draft.urgency not in {value for value, _ in URGENCIES}:
+    if draft.urgency not in {value for value, _, _ in URGENCIES}:
         raise HelpTicketRefusedError("Choose how urgent it is.")
 
     subject = clean_ticket_text(draft.subject)

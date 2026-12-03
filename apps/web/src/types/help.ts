@@ -1,6 +1,7 @@
 export interface HelpOption {
   value: string;
   label: string;
+  label_key?: MessageKey | null;
 }
 
 export interface HelpTypeOption extends HelpOption {

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { LANGUAGES } from "@/i18n/languages";
 import { en } from "@/i18n/messages/en";
 import { fr } from "@/i18n/messages/fr";
 import { describeLanguage } from "@/lib/language/describe-language";
@@ -10,27 +11,26 @@ const englishTranslate: TranslateFunction = (key, params) => translate(key, para
 const frenchTranslate: TranslateFunction = (key, params) => translate(key, params, "fr", fr, en);
 
 describe("describeLanguage", () => {
-    it("shows a translated language by its name", () => {
-        const english = { code: "en", name: "English", native_name: "English", direction: "ltr", translated: true };
-
-        expect(describeLanguage(english, frenchTranslate)).toBe("English");
-    });
-
-    it("shows an untranslated language's native name with a localized status", () => {
-        const arabic = { code: "ar", name: "Arabic", native_name: "العربية", direction: "rtl", translated: false };
-
-        expect(describeLanguage(arabic, frenchTranslate)).toBe("العربية — bientôt disponible");
-    });
-
-    it("doesn't mark a language that has a web dictionary when the API flag is stale", () => {
-        const french = { code: "fr", name: "French", native_name: "Français", direction: "ltr", translated: false };
-
-        expect(describeLanguage(french, frenchTranslate)).toBe("Français");
+    it("shows every language with a web dictionary by its native name", () => {
+        for (const [code, language] of Object.entries(LANGUAGES)) {
+            expect(
+                describeLanguage(
+                    {
+                        code,
+                        name: language.nativeName,
+                        native_name: language.nativeName,
+                        direction: "ltr",
+                        translated: false,
+                    },
+                    frenchTranslate,
+                ),
+            ).toBe(language.nativeName);
+        }
     });
 
     it("uses the current language for the coming-soon label", () => {
-        const spanish = { code: "es", name: "Spanish", native_name: "Español", direction: "ltr", translated: false };
+        const unknown = { code: "xx", name: "Unknown", native_name: "Unknown", direction: "ltr", translated: false };
 
-        expect(describeLanguage(spanish, englishTranslate)).toBe("Español — coming soon");
+        expect(describeLanguage(unknown, englishTranslate)).toBe("Unknown — coming soon");
     });
 });

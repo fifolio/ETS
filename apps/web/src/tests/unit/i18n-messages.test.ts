@@ -47,10 +47,8 @@ describe.each(translated)("the %s dictionary", (code) => {
     const messages = await LANGUAGES[code].load();
 
     for (const [key, text] of Object.entries(messages)) {
-      const allowed = new Set(englishCounterparts(key).flatMap(extractPlaceholders));
-      for (const name of extractPlaceholders(text)) {
-        expect(allowed.has(name), `${code}: ${key} uses {${name}}`).toBe(true);
-      }
+      const expected = [...new Set(englishCounterparts(key).flatMap(extractPlaceholders))].sort();
+      expect(extractPlaceholders(text), `${code}: ${key}`).toEqual(expected);
     }
   });
 });

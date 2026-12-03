@@ -17,11 +17,18 @@ def get_help_options() -> HelpOptionsOut:
             HelpTypeOut(
                 value=item.value,
                 label=item.label,
-                categories=[HelpOptionOut(value=c.value, label=c.label) for c in item.categories],
+                label_key=item.label_key,
+                categories=[
+                    HelpOptionOut(value=c.value, label=c.label, label_key=c.label_key)
+                    for c in item.categories
+                ],
             )
             for item in HELP_TYPES
         ],
-        urgencies=[HelpOptionOut(value=value, label=label) for value, label in URGENCIES],
+        urgencies=[
+            HelpOptionOut(value=value, label=label, label_key=label_key)
+            for value, label, label_key in URGENCIES
+        ],
         limits=HelpLimitsOut(
             subject_min=SUBJECT_MIN,
             subject_max=SUBJECT_MAX,
