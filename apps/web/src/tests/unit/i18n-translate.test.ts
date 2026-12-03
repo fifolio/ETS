@@ -1,5 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 
+import { ar } from "@/i18n/messages/ar";
+import { he } from "@/i18n/messages/he";
+import { pl } from "@/i18n/messages/pl";
+import { ru } from "@/i18n/messages/ru";
+import { uk } from "@/i18n/messages/uk";
 import { getPluralCategory } from "@/lib/i18n/get-plural-category";
 import { interpolate } from "@/lib/i18n/interpolate";
 import { translate } from "@/lib/i18n/translate";
@@ -89,6 +94,35 @@ describe("translate", () => {
     expect(translate("items", { count: 2 }, "ar", AR, EN)).toBe("عنصران");
     expect(translate("items", { count: 3 }, "ar", AR, EN)).toBe("3 عناصر");
     expect(translate("items", { count: 11 }, "ar", AR, EN)).toBe("11 عنصرًا");
+  });
+
+  it("uses Arabic forms in app messages", () => {
+    expect([1, 2, 3, 11].map((count) =>
+      translate("app.notifications.timeAgo.hours", { count }, "ar", ar, EN),
+    )).toEqual(["منذ ساعة واحدة", "منذ ساعتين", "منذ 3 ساعات", "منذ 11 ساعة"]);
+  });
+
+  it.each([
+    ["pl", pl, ["1 godzina", "2 godziny", "5 godzin", "21 godzin"]],
+    ["ru", ru, ["1 час", "2 часа", "5 часов", "21 час"]],
+    ["uk", uk, ["1 година", "2 години", "5 годин", "21 година"]],
+  ] as const)("uses %s plural forms for duration", (language, messages, expected) => {
+    expect([1, 2, 5, 21].map((count) =>
+      translate("app.duration.hours", { count }, language, messages, EN),
+    )).toEqual(expected);
+  });
+
+  it("uses Hebrew dual forms", () => {
+    expect(translate("app.duration.hours", { count: 2 }, "he", he, EN)).toBe("שעתיים");
+    expect(translate("app.notifications.timeAgo.hours", { count: 2 }, "he", he, EN)).toBe("לפני שעתיים");
+  });
+
+  it("uses language-specific forms for job board counts", () => {
+    expect(translate("app.jobBoards.many", { count: 2 }, "ar", ar, EN)).toBe("منصتا توظيف");
+    expect(translate("app.jobBoards.many", { count: 2 }, "pl", pl, EN)).toBe("2 portale pracy");
+    expect(translate("app.jobBoards.many", { count: 5 }, "ru", ru, EN)).toBe("5 сайтов вакансий");
+    expect(translate("app.jobBoards.many", { count: 2 }, "uk", uk, EN)).toBe("2 сайти вакансій");
+    expect(translate("app.jobBoards.many", { count: 2 }, "he", he, EN)).toBe("שני לוחות דרושים");
   });
 
   it("falls back to _other when the category has no form", () => {

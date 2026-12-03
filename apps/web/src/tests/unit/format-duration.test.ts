@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
 
+import { ar } from "@/i18n/messages/ar";
+import { en } from "@/i18n/messages/en";
+import { translate } from "@/lib/i18n/translate";
 import { formatDuration } from "@/lib/time-saved/format-duration";
+import type { TranslateFunction } from "@/types/i18n";
 import { englishTranslate } from "./helpers/translation";
+
+const arabicTranslate: TranslateFunction = (key, params) =>
+  translate(key, params, "ar", ar, en);
 
 describe("formatDuration", () => {
   it.each([
@@ -21,5 +28,15 @@ describe("formatDuration", () => {
 
   it("never goes below zero", () => {
     expect(formatDuration(-5, englishTranslate)).toBe("0 minutes");
+  });
+
+  it.each([
+    [60, "ساعة واحدة"],
+    [120, "ساعتان"],
+    [180, "3 ساعات"],
+    [660, "11 ساعة"],
+    [2, "دقيقتان"],
+  ])("formats %s minutes with Arabic plural forms", (minutes, text) => {
+    expect(formatDuration(minutes, arabicTranslate)).toBe(text);
   });
 });
