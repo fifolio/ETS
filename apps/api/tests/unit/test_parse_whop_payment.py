@@ -33,13 +33,13 @@ def test_a_payment_without_our_metadata_is_not_ours():
 
 
 def test_a_payment_can_use_its_membership_owner_when_metadata_is_missing():
-    notice = parse_whop_payment({**DATA, "metadata": {}}, "sandbox", ("user-2", "nextmove"))
+    notice = parse_whop_payment({**DATA, "metadata": {}}, "sandbox", ("user-2", "careershift"))
 
-    assert (notice.user_id, notice.sku) == ("user-2", "nextmove")
+    assert (notice.user_id, notice.sku) == ("user-2", "careershift")
 
 
 def test_payment_metadata_takes_precedence_over_its_membership_owner():
-    notice = parse_whop_payment(DATA, "sandbox", ("user-2", "nextmove"))
+    notice = parse_whop_payment(DATA, "sandbox", ("user-2", "careershift"))
 
     assert (notice.user_id, notice.sku) == ("user-1", "topup")
 

@@ -4,7 +4,7 @@ from pydantic import BaseModel
 class SubscriptionRow(BaseModel):
     """Shape of a row in the subscriptions table (the row ID is the user ID)."""
 
-    plan: str = "explore"
+    plan: str = "students"
     status: str = "active"
     cancelAtPeriodEnd: bool = False
     providerSubscriptionId: str | None = None

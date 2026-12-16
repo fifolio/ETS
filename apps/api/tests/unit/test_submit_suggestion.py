@@ -9,7 +9,7 @@ from app.schemas.job_board_suggestion_request import JobBoardSuggestionRequest
 from app.types.job_board import JobBoard
 
 NOW = datetime(2026, 11, 13, 12, 0, tzinfo=UTC)
-LINKEDIN = JobBoard("linkedin", "LinkedIn", "https://www.linkedin.com/jobs", "explore")
+LINKEDIN = JobBoard("linkedin", "LinkedIn", "https://www.linkedin.com/jobs", "students")
 REQUEST = JobBoardSuggestionRequest(name="Wellfound", url="https://wellfound.com/jobs")
 
 

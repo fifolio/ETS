@@ -91,7 +91,7 @@ def test_the_candidates_preferences_are_sent_to_the_model_with_the_cv(
         True,
         {"role": "Data Scientist", "currentLocation": "Tunis"},
         [],
-        "explore",
+        "students",
     )
     app.dependency_overrides[get_current_user] = lambda: user
     monkeypatch.setattr(

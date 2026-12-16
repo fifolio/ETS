@@ -7,7 +7,7 @@ from app.types.subscription_record import SubscriptionRecord
 def build_subscription_status(plan_id: str, record: SubscriptionRecord | None) -> SubscriptionOut:
     """What Settings shows. The plan comes from the user's label (what access uses)."""
     plan = find_plan(plan_id) or PLANS[0]
-    paid = plan.id != "explore"
+    paid = plan.id != "students"
     has_membership = bool(record and record.membership_id)
     cancelling = bool(record and record.cancel_at_period_end)
     period_end = record.period_end if record and paid else None

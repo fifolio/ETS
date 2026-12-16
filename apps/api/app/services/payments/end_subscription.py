@@ -10,20 +10,20 @@ from app.types.subscription_record import SubscriptionRecord
 
 
 def end_subscription(record: SubscriptionRecord, now: datetime) -> str:
-    """A paid plan ended: back to Explore. The welcome bonus and purchased credits are kept.
+    """A paid plan ended: back to Students. The welcome bonus and purchased credits are kept.
 
     The row is updated last: until then a retry finds the subscription again and repeats
     steps that are safe to repeat.
     """
-    if record.plan == "explore":
+    if record.plan == "students":
         return "ignored"
     key = f"end:{record.membership_id or record.user_id}"
-    apply_plan_credits(record.user_id, "explore", key)  # the leftover expires, Explore's 15 arrive
-    set_user_plan(record.user_id, "explore")
+    apply_plan_credits(record.user_id, "students", key)  # the leftover expires, Students's 15 arrive
+    set_user_plan(record.user_id, "students")
     update_subscription_row(
         record.user_id,
         {
-            "plan": "explore",
+            "plan": "students",
             "status": "active",
             "providerSubscriptionId": None,
             "cancelAtPeriodEnd": False,

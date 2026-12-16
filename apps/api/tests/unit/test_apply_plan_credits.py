@@ -19,19 +19,19 @@ def install(monkeypatch, grant_result=True):
 def test_expires_the_leftover_then_grants_the_plans_monthly_allowance(monkeypatch):
     calls = install(monkeypatch)
 
-    assert module.apply_plan_credits("user-1", "nextmove", "2026-12-01") is True
+    assert module.apply_plan_credits("user-1", "careershift", "2026-12-01") is True
 
-    base = "plan-credits:user-1:nextmove:2026-12-01"
+    base = "plan-credits:user-1:careershift:2026-12-01"
     assert calls == [
         ("expire", "user-1", f"{base}:expire"),
-        ("grant", ("user-1", "subscription", 150, "Next Move monthly credits", f"{base}:grant")),
+        ("grant", ("user-1", "subscription", 150, "Career Shift monthly credits", f"{base}:grant")),
     ]
 
 
 def test_it_never_grants_the_welcome_bonus(monkeypatch):
     calls = install(monkeypatch)
 
-    for plan in ("explore", "nextmove", "urgent"):
+    for plan in ("students", "careershift", "urgent"):
         module.apply_plan_credits("user-1", plan, "p1")
 
     assert {call[1][1] for call in calls if call[0] == "grant"} == {"subscription"}
@@ -40,7 +40,7 @@ def test_it_never_grants_the_welcome_bonus(monkeypatch):
 def test_a_period_that_was_already_applied_reports_false(monkeypatch):
     install(monkeypatch, grant_result=False)
 
-    assert module.apply_plan_credits("user-1", "nextmove", "p1") is False
+    assert module.apply_plan_credits("user-1", "careershift", "p1") is False
 
 
 def test_an_unknown_plan_is_refused_before_anything_changes(monkeypatch):

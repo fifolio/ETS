@@ -9,7 +9,7 @@ from app.types.screenshot import ScreenshotUpload
 from app.types.ticket_draft import TicketDraft
 
 NOW = datetime(2026, 12, 1, tzinfo=UTC)
-USER = AuthenticatedUser("user-1", "Jane Doe", "jane@example.com", True, {}, [], "nextmove")
+USER = AuthenticatedUser("user-1", "Jane Doe", "jane@example.com", True, {}, [], "careershift")
 PNG = b"\x89PNG\r\n\x1a\n" + b"0" * 20
 
 
@@ -69,7 +69,7 @@ def test_a_logged_in_user_gets_a_ticket_with_their_account_context_and_a_notific
     row = row_of(env)
     assert (row["userId"], row["plan"], row["urgency"], row["userAgent"]) == (
         "user-1",
-        "nextmove",
+        "careershift",
         "high",
         "Mozilla/5.0",
     )

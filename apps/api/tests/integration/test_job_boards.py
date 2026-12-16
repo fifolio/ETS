@@ -8,8 +8,8 @@ from app.types.user_job_boards import UserJobBoards
 
 client = TestClient(app)
 
-LINKEDIN = JobBoard("linkedin", "LinkedIn", "https://www.linkedin.com/jobs", "explore")
-INDEED = JobBoard("indeed", "Indeed", "https://www.indeed.com", "nextmove")
+LINKEDIN = JobBoard("linkedin", "LinkedIn", "https://www.linkedin.com/jobs", "students")
+INDEED = JobBoard("indeed", "Indeed", "https://www.indeed.com", "careershift")
 
 
 def test_the_list_of_job_boards_is_public_cached_and_shows_each_tier(monkeypatch):
@@ -21,8 +21,8 @@ def test_the_list_of_job_boards_is_public_cached_and_shows_each_tier(monkeypatch
 
     assert response.status_code == 200
     assert [(board["id"], board["plan"], board["plan_name"]) for board in response.json()] == [
-        ("linkedin", "explore", "Explore"),
-        ("indeed", "nextmove", "Next Move"),
+        ("linkedin", "students", "Students"),
+        ("indeed", "careershift", "Career Shift"),
     ]
     assert "max-age=60" in response.headers["cache-control"]
 
@@ -34,7 +34,7 @@ def test_an_empty_list_when_no_board_is_configured(monkeypatch):
 
 
 def test_the_users_boards_come_with_their_plan(monkeypatch, logged_in):
-    result = UserJobBoards(boards=[LINKEDIN], plan="explore")
+    result = UserJobBoards(boards=[LINKEDIN], plan="students")
     monkeypatch.setattr("app.routers.job_boards.mine.get_user_job_boards", lambda user: result)
 
     response = client.get("/job-boards/mine")
@@ -42,7 +42,7 @@ def test_the_users_boards_come_with_their_plan(monkeypatch, logged_in):
     assert response.status_code == 200
     body = response.json()
     assert [board["id"] for board in body["boards"]] == ["linkedin"]
-    assert body["plan"] == "explore"
+    assert body["plan"] == "students"
 
 
 def test_an_unverified_user_cannot_read_their_boards(logged_in):

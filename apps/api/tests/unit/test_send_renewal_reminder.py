@@ -24,7 +24,7 @@ def test_a_renewing_plan_gets_a_renewing_reminder_and_is_marked(monkeypatch):
 
     module.send_renewal_reminder(make_subscription(), NOW)
 
-    assert calls[0][1] == "subscription_renewing" and calls[0][2]["plan"] == "nextmove"
+    assert calls[0][1] == "subscription_renewing" and calls[0][2]["plan"] == "careershift"
     assert calls[1] == ("row", {"renewalReminderSentAt": NOW.isoformat()})
 
 
@@ -47,7 +47,7 @@ def test_the_user_gets_an_in_app_reminder_with_the_plan_and_date(monkeypatch):
         (
             "user-1",
             "subscription_renewing",
-            {"plan": "Next Move", "date": "Dec 31, 2026"},
+            {"plan": "Career Shift", "date": "Dec 31, 2026"},
             "reminder:user-1:2026-12-31",
         )
     ]

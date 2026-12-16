@@ -7,9 +7,9 @@ def test_our_record_of_the_checkout_wins():
 
 
 def test_a_record_without_an_amount_falls_back_to_the_catalog():
-    notice = make_notice(sku="plan_nextmove", paid_cents=700)
+    notice = make_notice(sku="plan_careershift", paid_cents=700)
 
-    assert get_expected_cents(notice, make_record(sku="plan_nextmove", amount_cents=0)) == 700
+    assert get_expected_cents(notice, make_record(sku="plan_careershift", amount_cents=0)) == 700
 
 
 def test_a_plan_without_a_record_costs_its_catalog_price():

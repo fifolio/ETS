@@ -6,10 +6,10 @@ from app.services.account.read_subscription import read_subscription
 @pytest.mark.parametrize(
     ("labels", "expected"),
     [
-        ([], "explore"),
-        (["nextmove"], "nextmove"),
-        (["nextmove", "urgent"], "urgent"),
-        (["admin", "cvdone"], "explore"),
+        ([], "students"),
+        (["careershift"], "careershift"),
+        (["careershift", "urgent"], "urgent"),
+        (["admin", "cvdone"], "students"),
     ],
 )
 def test_the_plan_is_the_highest_plan_label(labels, expected):

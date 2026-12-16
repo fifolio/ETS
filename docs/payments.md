@@ -1,12 +1,12 @@
 # Payments
 
-Payments run through Whop. Plans are labels on the Appwrite user (`nextmove`, `urgent`; no label
-is Explore), and credits are in `credit_balances`. Only verified Whop webhook events change
+Payments run through Whop. Plans are labels on the Appwrite user (`careershift`, `urgent`; no label
+is Students), and credits are in `credit_balances`. Only verified Whop webhook events change
 either (see the webhook, added in the next step). Starting a checkout never does.
 
 ## Products
 
-- Next Move (plan ID `WHOP_<ENV>_PLAN_NEXTMOVE`)
+- Career Shift (plan ID `WHOP_<ENV>_PLAN_CAREERSHIFT`)
 - Urgent (`WHOP_<ENV>_PLAN_URGENT`)
 - Top-ups: an inline one-time variant priced from the amount, under the product
   `WHOP_<ENV>_PRODUCT_TOPUP`.
@@ -21,7 +21,7 @@ row in `payments` records its `environment`.
 
 ## Flow
 
-1. The web app opens `/subscribe?product=nextmove|urgent|topup`.
+1. The web app opens `/subscribe?product=careershift|urgent|topup`.
 2. `POST /subscription/checkout` builds the order on the server (price and top-up tier come
    from the catalog and the user's plan), creates a Whop checkout, and records a pending payment.
 3. The page mounts Whop Elements' `CheckoutElement`, passing the server-created checkout
@@ -31,11 +31,11 @@ row in `payments` records its `environment`.
 
 ## Changing a plan by hand
 
-    uv run --project apps/api python scripts/set_user_plan.py <user-id> <explore|nextmove|urgent>
+    uv run --project apps/api python scripts/set_user_plan.py <user-id> <students|careershift|urgent>
 
 ## Trying the provider
 
-    uv run --project apps/api python scripts/whop_smoke_test.py plan_nextmove
+    uv run --project apps/api python scripts/whop_smoke_test.py plan_careershift
 
 ## Adding another provider
 
@@ -65,15 +65,15 @@ Events to subscribe to: `payment.succeeded`, `payment.failed`, `membership.updat
 - A renewal payment has no checkout metadata: it is matched through the membership ID stored on
   the subscription row (`providerSubscriptionId`). It resets the monthly credits.
 - Only the user's current membership counts. A replaced membership's events are ignored.
-- `membership.updated` with `canceled` or `expired` sends the user back to Explore: the monthly
-  credits become Explore's, and the welcome bonus and purchased credits are kept.
+- `membership.updated` with `canceled` or `expired` sends the user back to Students: the monthly
+  credits become Students's, and the welcome bonus and purchased credits are kept.
 - A full refund of a top-up takes back its unspent credits (the history says how many were
   already used). A full refund of a plan payment ends the subscription. Partial refunds of a plan
   change nothing.
 - An upgrade immediately cancels the replaced membership (needs the `membership:cancel`
   permission on the Whop key).
 - `POST /internal/subscription-maintenance` (same token as the cleanup, dry run by default)
-  resets Explore's monthly credits every 30 days, ends paid plans 7 days after their period end
+  resets Students's monthly credits every 30 days, ends paid plans 7 days after their period end
   when no renewal arrived, and sends renewal reminders 24 hours before a period ends. Run it
   every 6 hours once deployed.
 - `send_notification` is the one place a real notifier plugs in.

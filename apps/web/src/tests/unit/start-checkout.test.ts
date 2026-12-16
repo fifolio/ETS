@@ -24,11 +24,11 @@ describe("startCheckout", () => {
     it("asks the API for a checkout of the product and returns the session", async () => {
         apiFetch.mockResolvedValue(new Response(JSON.stringify(session), { status: 200 }));
 
-        expect(await startCheckout("nextmove")).toEqual(session);
+        expect(await startCheckout("careershift")).toEqual(session);
 
         const [path, init] = apiFetch.mock.calls[0];
         expect(path).toBe("/subscription/checkout");
-        expect(JSON.parse(init.body)).toEqual({ product: "nextmove" });
+        expect(JSON.parse(init.body)).toEqual({ product: "careershift" });
     });
 
     it("throws the API's message when payments aren't available", async () => {
@@ -44,7 +44,7 @@ describe("startCheckout", () => {
             new Response(JSON.stringify({ detail: "You are already on this plan." }), { status: 400 }),
         );
 
-        await expect(startCheckout("nextmove")).rejects.toThrow("already on this plan");
+        await expect(startCheckout("careershift")).rejects.toThrow("already on this plan");
     });
 
     it("sends the amount for a top-up", async () => {

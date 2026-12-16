@@ -8,7 +8,7 @@ from app.types.checkout_order import CheckoutOrder
 def test_it_cannot_start_a_checkout():
     with pytest.raises(PaymentsUnavailableError):
         DisabledProvider().create_checkout(
-            CheckoutOrder("user-1", "jane@example.com", "plan_nextmove", 700)
+            CheckoutOrder("user-1", "jane@example.com", "plan_careershift", 700)
         )
 
 

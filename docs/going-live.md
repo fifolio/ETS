@@ -7,12 +7,12 @@ Do this only after `docs/payments-testing.md` passes in the sandbox.
    rows whose `environment` is `sandbox`.
 2. **Whop production account.** Complete the business and identity verification and add a
    payout method. Check that Whop pays out to your country before launching.
-3. **Create the same products in production:** Next Move ($7 monthly), Urgent ($14 monthly),
+3. **Create the same products in production:** Career Shift ($7 monthly), Urgent ($14 monthly),
    both in USD, and a product named ETS Credits. Copy their IDs.
 4. **Create a production API key** that can create and read checkouts, read and cancel
    memberships, and manage webhooks.
 5. **Set the production values** (never reuse the sandbox ones; the names are different on
-   purpose): `WHOP_PRODUCTION_API_KEY`, `WHOP_PRODUCTION_PLAN_NEXTMOVE`,
+   purpose): `WHOP_PRODUCTION_API_KEY`, `WHOP_PRODUCTION_PLAN_CAREERSHIFT`,
    `WHOP_PRODUCTION_PLAN_URGENT`, `WHOP_PRODUCTION_PRODUCT_TOPUP`. Then
    `PAYMENT_PROVIDER=whop`, `WHOP_ENVIRONMENT=production`,
    `PAYMENT_SUCCESS_URL=https://<your domain>/settings?payment_result=success`, a long random
@@ -27,7 +27,7 @@ Do this only after `docs/payments-testing.md` passes in the sandbox.
    with the production values. Open the printed checkouts but don't pay.
 8. **A real-money test with your own card:** buy the $3 top-up, check the credits, refund it in
    the Whop dashboard, check they come back (the processing fee is not returned: about $0.38).
-   Then buy Next Move, cancel it in Settings, refund it, and check you are back on Explore.
+   Then buy Career Shift, cancel it in Settings, refund it, and check you are back on Students.
 9. **Turn on maintenance:** set the repository variable `API_URL` and the secret
    `CLEANUP_TOKEN` in GitHub. Run the workflow once by hand (dry run).
 10. **Watch it:** Whop emails you when webhook deliveries fail. Check the API logs for

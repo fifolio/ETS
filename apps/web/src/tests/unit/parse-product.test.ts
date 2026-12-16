@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { parseProduct } from "@/lib/checkout/parse-product";
 
 describe("parseProduct", () => {
-    it.each(["nextmove", "urgent", "topup"])("accepts %s", (value) => {
+    it.each(["careershift", "urgent", "topup"])("accepts %s", (value) => {
         expect(parseProduct(value)).toBe(value);
     });
 

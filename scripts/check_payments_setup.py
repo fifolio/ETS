@@ -31,7 +31,7 @@ def main() -> None:
     def value(environment: str, name: str) -> str:
         return getattr(settings, f"whop_{environment}_{name}")
 
-    needed = ("api_key", "webhook_secret", "plan_nextmove", "plan_urgent", "product_topup")
+    needed = ("api_key", "webhook_secret", "plan_careershift", "plan_urgent", "product_topup")
     for name in needed:
         report(bool(value(env, name)), f"{env}: {name} is set", f"set WHOP_{env.upper()}_{name.upper()}")
     for name in needed:
@@ -55,7 +55,7 @@ def main() -> None:
 
     if "--live" in sys.argv:
         print(f"\nCreating one unpaid checkout per product in the {env} environment...")
-        for sku, cents in (("plan_nextmove", 700), ("plan_urgent", 1400), ("topup", 300)):
+        for sku, cents in (("plan_careershift", 700), ("plan_urgent", 1400), ("topup", 300)):
             credits = credits_for_cents(cents) if sku == "topup" else 0
             try:
                 session = WhopProvider().create_checkout(

@@ -81,7 +81,7 @@ def store(monkeypatch):
     return s
 
 
-def test_a_new_explore_user_gets_15_monthly_and_25_welcome_credits(store):
+def test_a_new_students_user_gets_15_monthly_and_25_welcome_credits(store):
     ensure_credit_account(USER, NOW)
 
     assert store.as_tuple() == (15, 25, 0)
@@ -89,7 +89,7 @@ def test_a_new_explore_user_gets_15_monthly_and_25_welcome_credits(store):
 
 def test_a_new_next_move_user_gets_150_monthly_and_25_welcome_credits(store):
     ensure_credit_account(USER, NOW)
-    apply_plan_credits(USER, "nextmove", "p1")
+    apply_plan_credits(USER, "careershift", "p1")
 
     assert store.as_tuple() == (150, 25, 0)
 
@@ -101,9 +101,9 @@ def test_a_new_urgent_user_gets_300_monthly_and_25_welcome_credits(store):
     assert store.as_tuple() == (300, 25, 0)
 
 
-def test_upgrading_from_explore_does_not_grant_another_welcome_bonus(store):
+def test_upgrading_from_students_does_not_grant_another_welcome_bonus(store):
     ensure_credit_account(USER, NOW)
-    apply_plan_credits(USER, "nextmove", "p1")
+    apply_plan_credits(USER, "careershift", "p1")
 
     welcome_rows = [row for row in store.ledger if row[2] == "Welcome bonus"]
     assert len(welcome_rows) == 1 and store.balances["promotional"] == 25
@@ -111,7 +111,7 @@ def test_upgrading_from_explore_does_not_grant_another_welcome_bonus(store):
 
 def test_upgrading_to_urgent_replaces_the_monthly_credits_instead_of_stacking(store):
     ensure_credit_account(USER, NOW)
-    apply_plan_credits(USER, "nextmove", "p1")
+    apply_plan_credits(USER, "careershift", "p1")
     for _ in range(10):
         reserve_credits(USER)
 
@@ -122,28 +122,28 @@ def test_upgrading_to_urgent_replaces_the_monthly_credits_instead_of_stacking(st
 
 def test_a_payment_notification_repeated_for_the_same_period_changes_nothing(store):
     ensure_credit_account(USER, NOW)
-    assert apply_plan_credits(USER, "nextmove", "p1") is True
+    assert apply_plan_credits(USER, "careershift", "p1") is True
     balances, rows = store.as_tuple(), len(store.ledger)
 
-    assert apply_plan_credits(USER, "nextmove", "p1") is False
+    assert apply_plan_credits(USER, "careershift", "p1") is False
     assert store.as_tuple() == balances and len(store.ledger) == rows
 
 
 def test_renewal_resets_the_monthly_credits_without_rolling_them_over(store):
     ensure_credit_account(USER, NOW)
-    apply_plan_credits(USER, "nextmove", "p1")
+    apply_plan_credits(USER, "careershift", "p1")
     for _ in range(110):
         reserve_credits(USER)
     assert store.balances["subscription"] == 40
 
-    apply_plan_credits(USER, "nextmove", "p2")
+    apply_plan_credits(USER, "careershift", "p2")
 
     assert store.balances["subscription"] == 150
 
 
 def test_a_top_up_adds_purchased_credits_once_and_leaves_the_plan_alone(store):
     ensure_credit_account(USER, NOW)
-    apply_plan_credits(USER, "nextmove", "p1")
+    apply_plan_credits(USER, "careershift", "p1")
 
     assert grant_topup_credits(USER, 500, "pay_1") is True
     assert grant_topup_credits(USER, 500, "pay_1") is False
@@ -169,21 +169,21 @@ def test_credits_are_spent_monthly_first_then_welcome_then_purchased(store):
 
 def test_ending_a_paid_plan_keeps_the_welcome_bonus_and_purchased_credits(store):
     ensure_credit_account(USER, NOW)
-    apply_plan_credits(USER, "nextmove", "p1")
+    apply_plan_credits(USER, "careershift", "p1")
     grant_topup_credits(USER, 500, "pay_1")
 
-    apply_plan_credits(USER, "explore", "end:mem_1")
+    apply_plan_credits(USER, "students", "end:mem_1")
 
     assert store.as_tuple() == (15, 25, 40)
 
 
 def test_the_end_of_a_plan_is_applied_once_however_often_it_is_reported(store):
     ensure_credit_account(USER, NOW)
-    apply_plan_credits(USER, "nextmove", "p1")
-    assert apply_plan_credits(USER, "explore", "end:mem_1") is True
+    apply_plan_credits(USER, "careershift", "p1")
+    assert apply_plan_credits(USER, "students", "end:mem_1") is True
     balances, rows = store.as_tuple(), len(store.ledger)
 
-    assert apply_plan_credits(USER, "explore", "end:mem_1") is False
+    assert apply_plan_credits(USER, "students", "end:mem_1") is False
     assert store.as_tuple() == balances and len(store.ledger) == rows
 
 
@@ -197,13 +197,13 @@ def test_a_refund_takes_back_only_the_unspent_top_up_credits_and_only_once(store
     assert store.as_tuple() == (0, 0, 0)
 
 
-def test_explores_monthly_reset_replaces_the_credits_instead_of_stacking(store):
+def test_studentss_monthly_reset_replaces_the_credits_instead_of_stacking(store):
     ensure_credit_account(USER, NOW)
     for _ in range(5):
         reserve_credits(USER)
     assert store.balances["subscription"] == 10
 
-    apply_plan_credits(USER, "explore", "explore:2027-01-15")
+    apply_plan_credits(USER, "students", "students:2027-01-15")
 
     assert store.as_tuple() == (15, 25, 0)
 
@@ -214,7 +214,7 @@ def test_a_returning_email_gets_no_welcome_bonus_and_no_credits_until_its_next_p
     ensure_credit_account(USER, NOW)
 
     assert store.balances is None and store.ledger == []
-    apply_plan_credits(USER, "explore", "explore:2027-01-20")
+    apply_plan_credits(USER, "students", "students:2027-01-20")
     assert store.as_tuple() == (15, 0, 0)
 
 

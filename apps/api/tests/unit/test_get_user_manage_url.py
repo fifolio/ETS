@@ -7,7 +7,7 @@ from app.types.authenticated_user import AuthenticatedUser
 from tests.conftest import make_subscription
 
 
-def make_user(plan="nextmove"):
+def make_user(plan="careershift"):
     return AuthenticatedUser("user-1", "Jane Doe", "jane@example.com", True, {}, [], plan)
 
 
@@ -41,7 +41,7 @@ def test_a_user_without_a_paid_subscription_gets_a_404(monkeypatch):
     install(monkeypatch, None, FakeProvider())
 
     with pytest.raises(SubscriptionActionError) as error:
-        module.get_user_manage_url(make_user("explore"))
+        module.get_user_manage_url(make_user("students"))
 
     assert error.value.status_code == 404
 

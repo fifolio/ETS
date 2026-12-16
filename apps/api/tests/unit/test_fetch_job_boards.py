@@ -3,7 +3,7 @@ from types import SimpleNamespace
 import app.services.job_boards.fetch_job_boards as module
 
 
-def row(row_id, name, url, tier="explore", active=True):
+def row(row_id, name, url, tier="students", active=True):
     data = SimpleNamespace(name=name, url=url, minPlan=tier, isActive=active)
     return SimpleNamespace(id=row_id, data=data)
 
@@ -13,7 +13,7 @@ def install(monkeypatch, rows):
 
 
 def test_maps_the_rows_to_job_boards(monkeypatch):
-    install(monkeypatch, [row("indeed", "Indeed", "https://www.indeed.com", "nextmove")])
+    install(monkeypatch, [row("indeed", "Indeed", "https://www.indeed.com", "careershift")])
 
     board = module.fetch_job_boards()[0]
 
@@ -21,7 +21,7 @@ def test_maps_the_rows_to_job_boards(monkeypatch):
         "indeed",
         "Indeed",
         "https://www.indeed.com",
-        "nextmove",
+        "careershift",
     )
 
 

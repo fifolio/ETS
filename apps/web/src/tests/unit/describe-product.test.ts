@@ -5,7 +5,7 @@ import { renderEnglishMessage } from "./helpers/translation";
 
 describe("describeProduct", () => {
     it("names the plans", () => {
-        expect(renderEnglishMessage(describeProduct("nextmove"))).toBe("The Next Move plan");
+        expect(renderEnglishMessage(describeProduct("careershift"))).toBe("The Career Shift plan");
         expect(renderEnglishMessage(describeProduct("urgent"))).toBe("The Urgent plan");
     });
 

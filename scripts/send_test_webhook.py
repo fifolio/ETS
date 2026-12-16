@@ -22,7 +22,7 @@ USAGE = """Usage: send_test_webhook.py <kind> <args>
   renewal    <membership-id> <amount-usd> [payment-id]
   membership <membership-id> <status> [cancel_at_period_end true|false] [period-end-iso]
   refund     <payment-id> <amount-usd> [status] [membership-id]
-sku: topup, plan_nextmove, or plan_urgent"""
+sku: topup, plan_careershift, or plan_urgent"""
 
 
 def payment(payment_id, amount, metadata, checkout_id, membership_id):

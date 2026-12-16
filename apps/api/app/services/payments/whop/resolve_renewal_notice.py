@@ -11,6 +11,6 @@ def resolve_renewal_notice(data: dict[str, Any], environment: str) -> PaymentNot
     if not isinstance(membership_id, str) or not membership_id:
         return None
     record = find_subscription_row("providerSubscriptionId", membership_id)
-    if record is None or record.plan == "explore":
+    if record is None or record.plan == "students":
         return None
     return parse_whop_payment(data, environment, owner=(record.user_id, f"plan_{record.plan}"))

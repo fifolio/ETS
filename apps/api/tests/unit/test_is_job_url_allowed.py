@@ -4,12 +4,12 @@ from app.types.job_board import JobBoard
 from app.types.user_job_boards import UserJobBoards
 
 USER = AuthenticatedUser("user-1", "Jane Doe", "jane.doe@example.com", True)
-LINKEDIN = JobBoard("linkedin", "LinkedIn", "https://www.linkedin.com/jobs", "explore")
-INDEED = JobBoard("indeed", "Indeed", "https://www.indeed.com", "nextmove")
+LINKEDIN = JobBoard("linkedin", "LinkedIn", "https://www.linkedin.com/jobs", "students")
+INDEED = JobBoard("indeed", "Indeed", "https://www.indeed.com", "careershift")
 
 
 def install(monkeypatch, boards):
-    result = UserJobBoards(boards=boards, plan="nextmove")
+    result = UserJobBoards(boards=boards, plan="careershift")
     monkeypatch.setattr(module, "get_user_job_boards", lambda user: result)
 
 

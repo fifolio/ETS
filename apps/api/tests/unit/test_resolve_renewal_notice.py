@@ -13,14 +13,14 @@ DATA = {
 
 def test_a_renewal_without_metadata_is_matched_through_its_membership(monkeypatch):
     monkeypatch.setattr(
-        module, "find_subscription_row", lambda column, value: make_subscription(plan="nextmove")
+        module, "find_subscription_row", lambda column, value: make_subscription(plan="careershift")
     )
 
     notice = module.resolve_renewal_notice(DATA, "sandbox")
 
     assert (notice.user_id, notice.sku, notice.paid_cents, notice.membership_id) == (
         "user-1",
-        "plan_nextmove",
+        "plan_careershift",
         700,
         "mem_1",
     )

@@ -5,7 +5,7 @@ import type {
 } from "@/types/account";
 
 export const THEMES: ThemePreference[] = ["light", "dark"];
-export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = ["explore", "nextmove", "urgent"];
+export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = ["students", "careershift", "urgent"];
 
 // Set automatically at sign-up; the user is never asked for these.
 export const DEFAULT_ACCOUNT_PREFS: AccountPrefs = { theme: "light", language: "en" };

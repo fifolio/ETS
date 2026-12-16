@@ -10,8 +10,8 @@ from app.types.authenticated_user import AuthenticatedUser
 
 client = TestClient(app)
 STATUS = SubscriptionOut(
-    plan="nextmove",
-    plan_name="Next Move",
+    plan="careershift",
+    plan_name="Career Shift",
     is_paid=True,
     current_period_end="2026-12-31T00:00:00+00:00",
     cancel_at_period_end=False,

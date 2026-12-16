@@ -17,8 +17,8 @@ from app.services.appwrite.get_tables_db import get_tables_db
 from app.services.appwrite.get_users import get_users
 from app.services.credits.read_credit_balance import get_credit_balance
 from app.services.subscriptions.find_subscription_row import find_subscription_row
-from app.services.subscriptions.list_due_explore_renewals import (
-    list_due_explore_renewals,
+from app.services.subscriptions.list_due_students_renewals import (
+    list_due_students_renewals,
 )
 from app.services.subscriptions.list_expired_paid_subscriptions import (
     list_expired_paid_subscriptions,
@@ -30,7 +30,7 @@ from app.services.subscriptions.update_subscription_row import (
     update_subscription_row,
 )
 
-EXPECTED_COUNTS = {"explore_renewals_due": 1, "expired_due": 1, "reminders_due": 1}
+EXPECTED_COUNTS = {"students_renewals_due": 1, "expired_due": 1, "reminders_due": 1}
 
 
 class LedgerKeyRow(BaseModel):
@@ -44,7 +44,7 @@ def parse_args() -> argparse.Namespace:
             "and optionally apply it."
         )
     )
-    parser.add_argument("--explore-user-id", required=True)
+    parser.add_argument("--students-user-id", required=True)
     parser.add_argument("--expired-user-id", required=True)
     parser.add_argument("--reminder-user-id", required=True)
     parser.add_argument("--api-url", default="http://127.0.0.1:8000")
@@ -70,14 +70,14 @@ def require_test_accounts(user_ids: dict[str, str]) -> None:
             raise ValueError(
                 f"The {role} user has a provider membership attached; refusing to alter it."
             )
-        if role == "explore" and record.plan != "explore":
-            raise ValueError("The Explore test user must already be on Explore.")
+        if role == "students" and record.plan != "students":
+            raise ValueError("The Students test user must already be on Students.")
 
 
 def prepare_accounts(user_ids: dict[str, str], now: datetime) -> None:
     updates = {
-        "explore": {
-            "plan": "explore",
+        "students": {
+            "plan": "students",
             "status": "active",
             "providerSubscriptionId": None,
             "cancelAtPeriodEnd": False,
@@ -86,7 +86,7 @@ def prepare_accounts(user_ids: dict[str, str], now: datetime) -> None:
             "renewalReminderSentAt": None,
         },
         "expired": {
-            "plan": "nextmove",
+            "plan": "careershift",
             "status": "active",
             "providerSubscriptionId": None,
             "cancelAtPeriodEnd": False,
@@ -94,7 +94,7 @@ def prepare_accounts(user_ids: dict[str, str], now: datetime) -> None:
             "renewalReminderSentAt": None,
         },
         "reminder": {
-            "plan": "nextmove",
+            "plan": "careershift",
             "status": "active",
             "providerSubscriptionId": None,
             "cancelAtPeriodEnd": False,
@@ -103,7 +103,7 @@ def prepare_accounts(user_ids: dict[str, str], now: datetime) -> None:
         },
     }
 
-    for role in ("explore", "expired", "reminder"):
+    for role in ("students", "expired", "reminder"):
         user_id = user_ids[role]
         update_subscription_row(user_id, updates[role])
         set_user_plan(user_id, updates[role]["plan"])
@@ -111,10 +111,10 @@ def prepare_accounts(user_ids: dict[str, str], now: datetime) -> None:
 
 def check_idempotency_keys_are_unused(user_ids: dict[str, str], now: datetime) -> None:
     keys = (
-        f"plan-credits:{user_ids['explore']}:explore:explore:{now.date().isoformat()}:expire",
-        f"plan-credits:{user_ids['explore']}:explore:explore:{now.date().isoformat()}:grant",
-        f"plan-credits:{user_ids['expired']}:explore:end:{user_ids['expired']}:expire",
-        f"plan-credits:{user_ids['expired']}:explore:end:{user_ids['expired']}:grant",
+        f"plan-credits:{user_ids['students']}:students:students:{now.date().isoformat()}:expire",
+        f"plan-credits:{user_ids['students']}:students:students:{now.date().isoformat()}:grant",
+        f"plan-credits:{user_ids['expired']}:students:end:{user_ids['expired']}:expire",
+        f"plan-credits:{user_ids['expired']}:students:end:{user_ids['expired']}:grant",
     )
     for key in keys:
         result = get_tables_db().list_rows(
@@ -132,8 +132,8 @@ def check_idempotency_keys_are_unused(user_ids: dict[str, str], now: datetime) -
 
 def check_targets_are_only_due(user_ids: dict[str, str], now: datetime) -> None:
     due_users = {
-        "explore_renewals_due": {
-            record.user_id for record in list_due_explore_renewals(now)
+        "students_renewals_due": {
+            record.user_id for record in list_due_students_renewals(now)
         },
         "expired_due": {
             record.user_id for record in list_expired_paid_subscriptions(now)
@@ -141,7 +141,7 @@ def check_targets_are_only_due(user_ids: dict[str, str], now: datetime) -> None:
         "reminders_due": {record.user_id for record in list_renewal_reminders(now)},
     }
     expected_users = {
-        "explore_renewals_due": {user_ids["explore"]},
+        "students_renewals_due": {user_ids["students"]},
         "expired_due": {user_ids["expired"]},
         "reminders_due": {user_ids["reminder"]},
     }
@@ -176,24 +176,24 @@ def check_expected_counts(result: dict[str, Any]) -> None:
 
 
 def verify_results(user_ids: dict[str, str]) -> None:
-    explore = find_subscription_row("$id", user_ids["explore"])
+    students = find_subscription_row("$id", user_ids["students"])
     expired = find_subscription_row("$id", user_ids["expired"])
     reminder = find_subscription_row("$id", user_ids["reminder"])
-    explore_balance = get_credit_balance(user_ids["explore"])
+    students_balance = get_credit_balance(user_ids["students"])
     expired_balance = get_credit_balance(user_ids["expired"])
 
-    if explore is None or explore.credits_renewed_at is None:
-        raise RuntimeError("Explore renewal did not update its subscription row.")
-    if explore_balance is None or explore_balance.subscription != 15:
-        raise RuntimeError("Explore test account does not have 15 monthly credits.")
+    if students is None or students.credits_renewed_at is None:
+        raise RuntimeError("Students renewal did not update its subscription row.")
+    if students_balance is None or students_balance.subscription != 15:
+        raise RuntimeError("Students test account does not have 15 monthly credits.")
     if (
         expired is None
-        or expired.plan != "explore"
+        or expired.plan != "students"
         or expired.membership_id is not None
     ):
-        raise RuntimeError("Expired paid test account did not return to Explore.")
+        raise RuntimeError("Expired paid test account did not return to Students.")
     if expired_balance is None or expired_balance.subscription != 15:
-        raise RuntimeError("Expired test account does not have 15 Explore credits.")
+        raise RuntimeError("Expired test account does not have 15 Students credits.")
     if reminder is None or reminder.reminder_sent_at is None:
         raise RuntimeError("Renewal reminder timestamp was not saved.")
 
@@ -204,7 +204,7 @@ def main() -> None:
         raise ValueError("CLEANUP_TOKEN must be configured in the API environment.")
 
     user_ids = {
-        "explore": args.explore_user_id,
+        "students": args.students_user_id,
         "expired": args.expired_user_id,
         "reminder": args.reminder_user_id,
     }
@@ -230,7 +230,7 @@ def main() -> None:
     applied_result = call_maintenance(api_url, settings.cleanup_token, dry_run=False)
     check_expected_counts(applied_result)
     if any(
-        applied_result.get(key) != 1 for key in ("explore_renewed", "ended", "reminded")
+        applied_result.get(key) != 1 for key in ("students_renewed", "ended", "reminded")
     ):
         raise RuntimeError(
             f"Maintenance did not process each test row: {applied_result}"

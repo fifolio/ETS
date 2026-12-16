@@ -1,7 +1,7 @@
 from app.services.suggestions.find_covering_board import find_covering_board
 from app.types.job_board import JobBoard
 
-LINKEDIN = JobBoard("linkedin", "LinkedIn", "https://www.linkedin.com/jobs", "explore")
+LINKEDIN = JobBoard("linkedin", "LinkedIn", "https://www.linkedin.com/jobs", "students")
 
 
 def test_an_address_under_a_supported_board_is_covered():

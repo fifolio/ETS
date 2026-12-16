@@ -1,4 +1,4 @@
-export type CheckoutProduct = "nextmove" | "urgent" | "topup";
+export type CheckoutProduct = "careershift" | "urgent" | "topup";
 
 export interface CheckoutSession {
     provider: string;

@@ -11,8 +11,8 @@ client = TestClient(app)
 
 def status(**overrides):
     values = {
-        "plan": "explore",
-        "plan_name": "Explore",
+        "plan": "students",
+        "plan_name": "Students",
         "is_paid": False,
         "current_period_end": None,
         "cancel_at_period_end": False,
@@ -53,7 +53,7 @@ def test_a_subscription_that_is_still_renewing_must_be_cancelled_first(monkeypat
     deleted = []
     monkeypatch.setattr("app.routers.account.delete_user_account", deleted.append)
     renewing = status(
-        plan="nextmove", plan_name="Next Move", is_paid=True, can_manage=True, can_cancel=True
+        plan="careershift", plan_name="Career Shift", is_paid=True, can_manage=True, can_cancel=True
     )
     monkeypatch.setattr("app.routers.account.get_subscription_status", lambda user: renewing)
 
@@ -70,8 +70,8 @@ def test_a_subscription_that_is_already_cancelled_no_longer_blocks_the_deletion(
     deleted = []
     monkeypatch.setattr("app.routers.account.delete_user_account", deleted.append)
     cancelled = status(
-        plan="nextmove",
-        plan_name="Next Move",
+        plan="careershift",
+        plan_name="Career Shift",
         is_paid=True,
         can_manage=True,
         cancel_at_period_end=True,

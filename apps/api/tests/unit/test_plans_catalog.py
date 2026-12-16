@@ -4,7 +4,7 @@ from app.constants.plans import PLANS
 EXPLORE, NEXT_MOVE, URGENT = PLANS
 
 
-def test_explore_is_free_with_15_monthly_credits():
+def test_students_is_free_with_15_monthly_credits():
     assert (EXPLORE.price_usd_per_month, EXPLORE.subscription_credits) == (0.0, 15)
 
 

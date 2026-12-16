@@ -27,7 +27,7 @@ def install(monkeypatch, record):
 
 
 @pytest.mark.parametrize("status", ["canceled", "expired"])
-def test_a_membership_that_ended_sends_the_user_back_to_explore(monkeypatch, status):
+def test_a_membership_that_ended_sends_the_user_back_to_students(monkeypatch, status):
     calls = install(monkeypatch, make_subscription())
 
     assert module.apply_membership_update(notice(status), NOW) == "ended"

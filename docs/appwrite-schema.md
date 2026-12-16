@@ -141,12 +141,12 @@ Indexes:
 
 ### Table `subscriptions`
 
-Stores one subscription row per user. Use the user's Appwrite account ID as the row ID. The API creates these rows, including for Explore users so their monthly credits can be renewed; never add rows by hand.
+Stores one subscription row per user. Use the user's Appwrite account ID as the row ID. The API creates these rows, including for Students users so their monthly credits can be renewed; never add rows by hand.
 
 | Column | Type | Required | Notes |
 |---|---|---|---|
 | `userId` | Varchar, size 64 | Yes | Appwrite account ID |
-| `plan` | Enum: `explore`, `nextmove`, `urgent` | Yes | |
+| `plan` | Enum: `students`, `careershift`, `urgent` | Yes | |
 | `status` | Enum: `active`, `expired` | Yes | |
 | `cancelAtPeriodEnd` | Boolean | No | Default `false` |
 | `providerSubscriptionId` | Varchar, size 64 | No | Whop membership ID |
@@ -164,7 +164,7 @@ Indexes:
 | `providerSubscriptionId_key` | Key | `providerSubscriptionId` |
 | `plan_creditsRenewedAt` | Key | `plan`, `creditsRenewedAt` |
 
-The indexes support subscription lookups, the expiry job, and monthly Explore credit renewals.
+The indexes support subscription lookups, the expiry job, and monthly Students credit renewals.
 
 ### Table `credit_balances`
 
@@ -394,13 +394,13 @@ ETS uses Appwrite user labels to identify each user's subscription plan:
 
 | Plan | Appwrite user label |
 |---|---|
-| Explore | `explore` |
-| Next Move | `nextmove` |
+| Students | `students` |
+| Career Shift | `careershift` |
 | Urgent | `urgent` |
 
 The API reads these labels to determine the user's subscription tier and manage plan-specific access and limits.
 
-A user with no subscription label defaults to the Free (`explore`) plan.
+A user with no subscription label defaults to the Free (`students`) plan.
 
 After feedback is successfully sent, the API sets the `feedbackdone` user label to prevent another submission.
 

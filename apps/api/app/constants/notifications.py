@@ -43,7 +43,7 @@ NOTIFICATION_KINDS: dict[str, NotificationKind] = {
     "subscription_renewing": NotificationKind("info", "Your {plan} plan renews on {date}."),
     "subscription_ending": NotificationKind("warning", "Your {plan} plan ends on {date}."),
     "subscription_ended": NotificationKind(
-        "warning", "Your {plan} plan has ended. You are back on Explore."
+        "warning", "Your {plan} plan has ended. You are back on Students."
     ),
     # account
     "cv_uploaded": NotificationKind("success", "Your CV was uploaded."),

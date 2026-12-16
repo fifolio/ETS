@@ -19,16 +19,16 @@ def install(monkeypatch):
     return calls
 
 
-def test_a_paid_plan_goes_back_to_explore_with_explores_monthly_credits(monkeypatch):
+def test_a_paid_plan_goes_back_to_students_with_studentss_monthly_credits(monkeypatch):
     calls = install(monkeypatch)
 
     assert module.end_subscription(make_subscription(), NOW) == "ended"
 
-    assert calls[0] == ("credits", ("user-1", "explore", "end:mem_1"))
-    assert calls[1] == ("label", "user-1", "explore")
+    assert calls[0] == ("credits", ("user-1", "students", "end:mem_1"))
+    assert calls[1] == ("label", "user-1", "students")
     row = calls[2][1]
     assert (row["plan"], row["providerSubscriptionId"], row["currentPeriodEnd"]) == (
-        "explore",
+        "students",
         None,
         None,
     )
@@ -43,11 +43,11 @@ def test_the_row_is_updated_last_so_a_failed_attempt_can_be_repeated(monkeypatch
     assert [call[0] for call in calls] == ["credits", "label", "row", "notify"]
 
 
-def test_an_explore_account_has_nothing_to_end(monkeypatch):
+def test_an_students_account_has_nothing_to_end(monkeypatch):
     calls = install(monkeypatch)
 
     assert (
-        module.end_subscription(make_subscription(plan="explore", membership_id=None), NOW)
+        module.end_subscription(make_subscription(plan="students", membership_id=None), NOW)
         == "ignored"
     )
     assert calls == []
@@ -60,4 +60,4 @@ def test_the_user_is_told_the_plan_ended(monkeypatch):
 
     module.end_subscription(make_subscription(), NOW)
 
-    assert sent == [("user-1", "subscription_ended", {"plan": "Next Move"}, "end-notice:mem_1")]
+    assert sent == [("user-1", "subscription_ended", {"plan": "Career Shift"}, "end-notice:mem_1")]

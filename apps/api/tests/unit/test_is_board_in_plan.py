@@ -7,17 +7,17 @@ from app.types.job_board import JobBoard
 @pytest.mark.parametrize(
     ("board_plan", "user_plan", "expected"),
     [
-        ("explore", "explore", True),
-        ("explore", "nextmove", True),
-        ("explore", "urgent", True),
-        ("nextmove", "explore", False),
-        ("nextmove", "nextmove", True),
-        ("nextmove", "urgent", True),
-        ("urgent", "explore", False),
-        ("urgent", "nextmove", False),
+        ("students", "students", True),
+        ("students", "careershift", True),
+        ("students", "urgent", True),
+        ("careershift", "students", False),
+        ("careershift", "careershift", True),
+        ("careershift", "urgent", True),
+        ("urgent", "students", False),
+        ("urgent", "careershift", False),
         ("urgent", "urgent", True),
-        ("platinum", "nextmove", False),
-        ("explore", "platinum", True),
+        ("platinum", "careershift", False),
+        ("students", "platinum", True),
     ],
 )
 def test_a_board_is_included_from_its_tier_upwards(board_plan, user_plan, expected):

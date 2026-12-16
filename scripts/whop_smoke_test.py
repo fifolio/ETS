@@ -10,7 +10,7 @@ from app.types.checkout_order import CheckoutOrder
 
 
 def main() -> None:
-    sku = sys.argv[1] if len(sys.argv) > 1 else "plan_nextmove"
+    sku = sys.argv[1] if len(sys.argv) > 1 else "plan_careershift"
     cents = int(sys.argv[2]) if len(sys.argv) > 2 else 0
     credits = credits_for_cents(cents) if sku == "topup" else 0
     order = CheckoutOrder("smoke-test-user", "smoke@example.com", sku, cents, credits)

@@ -10,15 +10,15 @@ each board belongs to a plan, and a user gets every board at or below their plan
 |---|---|
 | name | Shown to users |
 | url | The main URL the extension may read, for example `https://www.linkedin.com/jobs` |
-| minPlan | The lowest plan that includes the board: `explore`, `nextmove`, or `urgent`. Missing or unknown means `urgent` |
+| minPlan | The lowest plan that includes the board: `students`, `careershift`, or `urgent`. Missing or unknown means `urgent` |
 | isActive | Uncheck to hide a board without deleting it |
 
 The Row ID is a stable slug (for example `indeed`).
 
 ## Current setup
 
-- LinkedIn: explore (everyone)
-- Indeed and Glassdoor: nextmove (Next Move and Urgent)
+- LinkedIn: students (everyone)
+- Indeed and Glassdoor: careershift (Career Shift and Urgent)
 - every other board: urgent
 
 ## Managing boards

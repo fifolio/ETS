@@ -6,7 +6,7 @@ def validate_upgrade(current: str, target: str) -> str | None:
     if target not in SUBSCRIPTION_PLANS:
         return "Unknown plan."
     if target == DEFAULT_SUBSCRIPTION:
-        return "Explore is the free plan."
+        return "Students is the free plan."
     current_rank = SUBSCRIPTION_PLANS.index(current) if current in SUBSCRIPTION_PLANS else 0
     target_rank = SUBSCRIPTION_PLANS.index(target)
     if target_rank == current_rank:

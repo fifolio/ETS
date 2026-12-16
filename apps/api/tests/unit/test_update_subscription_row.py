@@ -13,6 +13,6 @@ def test_updates_the_row_whose_id_is_the_user_id(monkeypatch):
     tables = FakeTables()
     monkeypatch.setattr(module, "get_tables_db", lambda: tables)
 
-    module.update_subscription_row("user-1", {"plan": "nextmove"})
+    module.update_subscription_row("user-1", {"plan": "careershift"})
 
-    assert (tables.calls[0]["row_id"], tables.calls[0]["data"]) == ("user-1", {"plan": "nextmove"})
+    assert (tables.calls[0]["row_id"], tables.calls[0]["data"]) == ("user-1", {"plan": "careershift"})

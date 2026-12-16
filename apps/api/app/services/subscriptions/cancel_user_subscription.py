@@ -25,7 +25,7 @@ def cancel_user_subscription(user: AuthenticatedUser) -> SubscriptionOut:
     current_record = find_subscription_row("$id", user.id)
     if current_record and current_record.membership_id == record.membership_id:
         end_subscription(current_record, datetime.now(UTC))
-        result = build_subscription_status("explore", None)
+        result = build_subscription_status("students", None)
         when = (
             format_notification_date(record.period_end)
             if record.period_end
@@ -40,4 +40,4 @@ def cancel_user_subscription(user: AuthenticatedUser) -> SubscriptionOut:
         return result
     if current_record and current_record.membership_id:
         return build_subscription_status(current_record.plan, current_record)
-    return build_subscription_status("explore", None)
+    return build_subscription_status("students", None)

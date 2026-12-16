@@ -19,15 +19,15 @@ def test_sets_the_plan_label_and_keeps_the_other_labels(monkeypatch):
     users = FakeUsers(["cvdone", "feedbackdone"])
     monkeypatch.setattr(module, "get_users", lambda: users)
 
-    module.set_user_plan("user-1", "nextmove")
+    module.set_user_plan("user-1", "careershift")
 
-    assert users.updates == [("user-1", ["cvdone", "feedbackdone", "nextmove"])]
+    assert users.updates == [("user-1", ["cvdone", "feedbackdone", "careershift"])]
 
 
-def test_going_back_to_explore_removes_the_plan_label(monkeypatch):
+def test_going_back_to_students_removes_the_plan_label(monkeypatch):
     users = FakeUsers(["urgent", "cvdone"])
     monkeypatch.setattr(module, "get_users", lambda: users)
 
-    module.set_user_plan("user-1", "explore")
+    module.set_user_plan("user-1", "students")
 
     assert users.updates == [("user-1", ["cvdone"])]

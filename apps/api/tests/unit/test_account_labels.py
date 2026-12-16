@@ -21,18 +21,18 @@ def test_adding_a_label_keeps_the_existing_ones(monkeypatch):
     users = FakeUsers()
     monkeypatch.setattr(add_user_label_module, "get_users", lambda: users)
 
-    add_user_label("user-1", ["nextmove"], "cvdone")
+    add_user_label("user-1", ["careershift"], "cvdone")
 
-    assert users.calls == [("user-1", ["cvdone", "nextmove"])]
+    assert users.calls == [("user-1", ["cvdone", "careershift"])]
 
 
 def test_mark_cv_done_adds_the_label_once(monkeypatch):
     calls = []
     monkeypatch.setattr(mark_cv_done_module, "add_user_label", lambda *args: calls.append(args))
 
-    mark_cv_done(make_user(["nextmove"]))
+    mark_cv_done(make_user(["careershift"]))
 
-    assert calls == [("user-1", ["nextmove"], "cvdone")]
+    assert calls == [("user-1", ["careershift"], "cvdone")]
 
 
 def test_mark_cv_done_does_nothing_when_the_label_exists(monkeypatch):

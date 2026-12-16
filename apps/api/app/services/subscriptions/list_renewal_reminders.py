@@ -17,4 +17,4 @@ def list_renewal_reminders(now: datetime) -> list[SubscriptionRecord]:
             Query.less_than("currentPeriodEnd", soon.isoformat()),
         ]
     )
-    return [r for r in records if r.plan != "explore" and r.reminder_sent_at is None]
+    return [r for r in records if r.plan != "students" and r.reminder_sent_at is None]

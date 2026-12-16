@@ -7,7 +7,7 @@ from app.types.authenticated_user import AuthenticatedUser
 from tests.conftest import make_subscription
 
 
-def make_user(plan="nextmove"):
+def make_user(plan="careershift"):
     return AuthenticatedUser("user-1", "Jane Doe", "jane@example.com", True, {}, [], plan)
 
 
@@ -32,7 +32,7 @@ def install(monkeypatch, record, provider):
     return ended
 
 
-def test_cancels_with_the_provider_ends_the_plan_and_returns_explore(monkeypatch):
+def test_cancels_with_the_provider_ends_the_plan_and_returns_students(monkeypatch):
     provider = FakeProvider()
     ended = install(monkeypatch, make_subscription(), provider)
 
@@ -40,7 +40,7 @@ def test_cancels_with_the_provider_ends_the_plan_and_returns_explore(monkeypatch
 
     assert provider.cancelled == ["mem_1"]
     assert ended[0].user_id == "user-1"
-    assert (status.plan, status.is_paid, status.can_cancel) == ("explore", False, False)
+    assert (status.plan, status.is_paid, status.can_cancel) == ("students", False, False)
 
 
 def test_a_user_without_a_paid_subscription_is_refused(monkeypatch):
@@ -48,7 +48,7 @@ def test_a_user_without_a_paid_subscription_is_refused(monkeypatch):
     install(monkeypatch, None, provider)
 
     with pytest.raises(SubscriptionActionError) as error:
-        module.cancel_user_subscription(make_user("explore"))
+        module.cancel_user_subscription(make_user("students"))
 
     assert error.value.status_code == 400 and provider.cancelled == []
 
@@ -71,12 +71,12 @@ def test_a_provider_failure_is_raised_and_the_row_is_not_marked(monkeypatch):
     assert ended == []
 
 
-def test_an_explore_user_with_a_leftover_membership_id_is_refused(monkeypatch):
+def test_an_students_user_with_a_leftover_membership_id_is_refused(monkeypatch):
     provider = FakeProvider()
     install(monkeypatch, make_subscription(), provider)
 
     with pytest.raises(SubscriptionActionError):
-        module.cancel_user_subscription(make_user("explore"))
+        module.cancel_user_subscription(make_user("students"))
     assert provider.cancelled == []
 
 
@@ -88,5 +88,5 @@ def test_the_user_is_told_when_the_cancellation_takes_effect(monkeypatch):
     module.cancel_user_subscription(make_user())
 
     assert sent == [
-        ("user-1", "subscription_cancelled", {"plan": "Next Move", "date": "Dec 31, 2026"})
+        ("user-1", "subscription_cancelled", {"plan": "Career Shift", "date": "Dec 31, 2026"})
     ]

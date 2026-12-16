@@ -30,7 +30,7 @@ def apply_payment(notice: PaymentNotice, now: datetime) -> str:
         unknown = PaymentVerdict("unknown_user", "failed", verdict.expected_cents)
         return reject_payment(rows.row, notice, unknown, now)
 
-    ensure_credit_account(notice.user_id, now)  # the welcome bonus and Explore credits come first
+    ensure_credit_account(notice.user_id, now)  # the welcome bonus and Students credits come first
     if notice.sku == TOPUP_SKU:
         credits = credits_for_cents(verdict.expected_cents)
         grant_topup_credits(notice.user_id, verdict.expected_cents, notice.payment_id)

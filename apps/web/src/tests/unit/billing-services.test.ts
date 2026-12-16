@@ -20,9 +20,9 @@ beforeEach(() => {
 
 describe("getSubscriptionStatus", () => {
   it("asks the API for the subscription", async () => {
-    apiFetch.mockResolvedValue(json({ plan: "explore" }));
+    apiFetch.mockResolvedValue(json({ plan: "students" }));
 
-    expect(await getSubscriptionStatus()).toEqual({ plan: "explore" });
+    expect(await getSubscriptionStatus()).toEqual({ plan: "students" });
     expect(apiFetch).toHaveBeenCalledWith("/subscription");
   });
 

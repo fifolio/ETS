@@ -2,9 +2,9 @@ from app.services.plans.find_plan import find_plan
 
 
 def test_finds_a_plan_by_its_id():
-    plan = find_plan("nextmove")
+    plan = find_plan("careershift")
 
-    assert plan.name == "Next Move"
+    assert plan.name == "Career Shift"
 
 
 def test_an_unknown_plan_is_none():

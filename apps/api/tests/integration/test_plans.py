@@ -7,8 +7,8 @@ from app.types.job_board import JobBoard
 client = TestClient(app)
 
 BOARDS = [
-    JobBoard("linkedin", "LinkedIn", "https://www.linkedin.com/jobs", "explore"),
-    JobBoard("indeed", "Indeed", "https://www.indeed.com", "nextmove"),
+    JobBoard("linkedin", "LinkedIn", "https://www.linkedin.com/jobs", "students"),
+    JobBoard("indeed", "Indeed", "https://www.indeed.com", "careershift"),
 ]
 
 
@@ -20,7 +20,7 @@ def test_the_plans_are_public_with_their_job_board_counts(monkeypatch):
 
     assert response.status_code == 200
     body = response.json()
-    assert [plan["id"] for plan in body["plans"]] == ["explore", "nextmove", "urgent"]
+    assert [plan["id"] for plan in body["plans"]] == ["students", "careershift", "urgent"]
     assert [plan["job_board_count"] for plan in body["plans"]] == [1, 2, 2]
     assert body["payments_enabled"] is False
 
@@ -33,8 +33,8 @@ def test_each_plan_shows_its_price_and_credits_and_the_top_up_rules_come_from_th
     body = client.get("/plans").json()
 
     assert [(p["id"], p["price_usd_per_month"], p["monthly_credits"]) for p in body["plans"]] == [
-        ("explore", 0.0, 15),
-        ("nextmove", 7.0, 150),
+        ("students", 0.0, 15),
+        ("careershift", 7.0, 150),
         ("urgent", 14.0, 300),
     ]
     assert body["topup"] == {

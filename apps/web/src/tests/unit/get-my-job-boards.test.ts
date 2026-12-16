@@ -12,7 +12,7 @@ beforeEach(() => {
 
 describe("getMyJobBoards", () => {
     it("asks the API for the user's active job boards", async () => {
-        const body = { boards: [], plan: "nextmove" };
+        const body = { boards: [], plan: "careershift" };
         apiFetch.mockResolvedValue(new Response(JSON.stringify(body), { status: 200 }));
 
         expect(await getMyJobBoards()).toEqual(body);

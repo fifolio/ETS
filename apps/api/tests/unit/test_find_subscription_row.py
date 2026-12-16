@@ -15,7 +15,7 @@ class FakeTables:
 
 def row(**overrides):
     data = {
-        "plan": "nextmove",
+        "plan": "careershift",
         "status": "active",
         "cancelAtPeriodEnd": True,
         "providerSubscriptionId": "mem_1",
@@ -34,7 +34,7 @@ def test_maps_the_row_and_asks_for_the_column_and_value(monkeypatch):
 
     assert (record.user_id, record.plan, record.membership_id, record.cancel_at_period_end) == (
         "user-1",
-        "nextmove",
+        "careershift",
         "mem_1",
         True,
     )
@@ -42,9 +42,9 @@ def test_maps_the_row_and_asks_for_the_column_and_value(monkeypatch):
     assert "providerSubscriptionId" in " ".join(tables.queries)
 
 
-def test_an_explore_row_has_no_membership_and_no_dates(monkeypatch):
-    explore = row(plan="explore", providerSubscriptionId=None, currentPeriodEnd=None)
-    monkeypatch.setattr(module, "get_tables_db", lambda: FakeTables([explore]))
+def test_an_students_row_has_no_membership_and_no_dates(monkeypatch):
+    students = row(plan="students", providerSubscriptionId=None, currentPeriodEnd=None)
+    monkeypatch.setattr(module, "get_tables_db", lambda: FakeTables([students]))
 
     record = module.find_subscription_row("$id", "user-1")
 

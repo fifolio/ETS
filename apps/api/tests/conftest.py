@@ -86,7 +86,7 @@ def make_record(**overrides):
 def make_subscription(**overrides):
     values = {
         "user_id": "user-1",
-        "plan": "nextmove",
+        "plan": "careershift",
         "status": "active",
         "membership_id": "mem_1",
         "cancel_at_period_end": False,

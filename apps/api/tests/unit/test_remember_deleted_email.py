@@ -25,7 +25,7 @@ def test_an_account_that_never_got_credits_is_not_remembered(monkeypatch):
 
 def test_the_hash_and_the_date_the_credits_would_have_come_are_saved(monkeypatch):
     saved = install(
-        monkeypatch, record=make_subscription(plan="explore", membership_id=None, period_end=None)
+        monkeypatch, record=make_subscription(plan="students", membership_id=None, period_end=None)
     )
 
     module.remember_deleted_email("user-1", NOW)

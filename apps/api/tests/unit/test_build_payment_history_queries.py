@@ -29,7 +29,7 @@ def test_a_status_filter_matches_that_status_only():
 def test_the_plan_filter_matches_the_paid_plans():
     queries = build_payment_history_queries("user-1", 1, "all", "plan")
 
-    assert Query.equal("sku", ["plan_nextmove", "plan_urgent"]) in queries
+    assert Query.equal("sku", ["plan_careershift", "plan_urgent"]) in queries
 
 
 def test_the_top_up_filter_matches_top_ups():

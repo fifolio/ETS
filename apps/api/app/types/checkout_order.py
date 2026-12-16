@@ -5,6 +5,6 @@ from dataclasses import dataclass
 class CheckoutOrder:
     user_id: str
     email: str
-    sku: str  # plan_nextmove, plan_urgent, or topup
+    sku: str  # plan_careershift, plan_urgent, or topup
     amount_cents: int  # what the server says it costs
     credits: int = 0  # the credits this purchase adds (monthly allowance, or the top-up)

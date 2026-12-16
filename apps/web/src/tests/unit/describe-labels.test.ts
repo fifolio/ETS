@@ -18,7 +18,7 @@ describe("describeCreditKind", () => {
 
 describe("describePaymentProduct", () => {
   it.each([
-    ["plan_nextmove", "Next Move plan"],
+    ["plan_careershift", "Career Shift plan"],
     ["plan_urgent", "Urgent plan"],
     ["topup", "Credit top-up"],
     ["other", "other"],

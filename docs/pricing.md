@@ -5,8 +5,8 @@ The web app reads the plans and the top-up rules from `GET /plans`. It never has
 
 | Plan | Price | Monthly credits |
 |---|---|---|
-| Explore | free | 15 |
-| Next Move | $7 / month | 150 |
+| Students | free | 15 |
+| Career Shift | $7 / month | 150 |
 | Urgent | $14 / month | 300 |
 
 Every account gets a one-time welcome bonus of 25 credits, whatever the plan. It is never

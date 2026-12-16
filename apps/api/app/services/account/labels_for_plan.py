@@ -5,7 +5,8 @@ def labels_for_plan(current_labels: list[str], plan: str) -> list[str]:
     """The user's labels after switching to `plan`: other labels are kept, plan labels replaced."""
     if plan not in SUBSCRIPTION_PLANS:
         raise ValueError(f"Unknown plan: {plan}")
-    labels = {label for label in current_labels if label not in PLAN_LABELS}
+    legacy_plan_labels = {"explore", "nextmove", *PLAN_LABELS}
+    labels = {label for label in current_labels if label not in legacy_plan_labels}
     if plan in PLAN_LABELS:
         labels.add(plan)
     return sorted(labels)

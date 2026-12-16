@@ -5,7 +5,7 @@ from app.services.plans.validate_upgrade import validate_upgrade
 
 @pytest.mark.parametrize(
     ("current", "target"),
-    [("explore", "nextmove"), ("explore", "urgent"), ("nextmove", "urgent")],
+    [("students", "careershift"), ("students", "urgent"), ("careershift", "urgent")],
 )
 def test_moving_up_is_allowed(current, target):
     assert validate_upgrade(current, target) is None
@@ -14,10 +14,10 @@ def test_moving_up_is_allowed(current, target):
 @pytest.mark.parametrize(
     ("current", "target", "message"),
     [
-        ("nextmove", "nextmove", "already"),
-        ("urgent", "nextmove", "above"),
-        ("urgent", "explore", "free"),
-        ("explore", "platinum", "Unknown"),
+        ("careershift", "careershift", "already"),
+        ("urgent", "careershift", "above"),
+        ("urgent", "students", "free"),
+        ("students", "platinum", "Unknown"),
     ],
 )
 def test_everything_else_is_refused_with_a_reason(current, target, message):

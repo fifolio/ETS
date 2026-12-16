@@ -21,8 +21,8 @@ describe("getJobBoards", () => {
             id: "linkedin",
             name: "LinkedIn",
             url: "https://www.linkedin.com/jobs",
-            plan: "nextmove",
-            plan_name: "Next Move",
+            plan: "careershift",
+            plan_name: "Career Shift",
         }];
         fetchMock.mockResolvedValue(new Response(JSON.stringify(list), { status: 200 }));
 

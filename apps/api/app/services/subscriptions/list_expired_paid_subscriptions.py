@@ -13,4 +13,4 @@ def list_expired_paid_subscriptions(now: datetime) -> list[SubscriptionRecord]:
     records = list_subscription_records(
         [Query.equal("status", "active"), Query.less_than("currentPeriodEnd", cutoff.isoformat())]
     )
-    return [record for record in records if record.plan != "explore"]
+    return [record for record in records if record.plan != "students"]

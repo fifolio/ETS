@@ -10,7 +10,7 @@ def verdict(notice, template=None):
 
 
 def test_a_plan_paid_at_the_catalog_price_is_ok():
-    assert verdict(make_notice(sku="plan_nextmove", paid_cents=700)) == ("ok", "completed", 700)
+    assert verdict(make_notice(sku="plan_careershift", paid_cents=700)) == ("ok", "completed", 700)
 
 
 def test_a_top_up_paid_as_recorded_is_ok():

@@ -6,15 +6,15 @@ import type { AppUser } from "@/types/auth/auth";
 const makeUser = (labels: string[]) => ({ labels }) as unknown as AppUser;
 
 describe("readSubscription", () => {
-    it("is explore when the user has no plan label", () => {
-        expect(readSubscription(makeUser([]))).toBe("explore");
+    it("is students when the user has no plan label", () => {
+        expect(readSubscription(makeUser([]))).toBe("students");
     });
 
     it("reads a plan label", () => {
-        expect(readSubscription(makeUser(["cvdone", "nextmove"]))).toBe("nextmove");
+        expect(readSubscription(makeUser(["cvdone", "careershift"]))).toBe("careershift");
     });
 
     it("uses the highest plan when there are several", () => {
-        expect(readSubscription(makeUser(["nextmove", "urgent"]))).toBe("urgent");
+        expect(readSubscription(makeUser(["careershift", "urgent"]))).toBe("urgent");
     });
 });

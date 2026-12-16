@@ -7,7 +7,7 @@ from app.exceptions.payment_provider_error import PaymentProviderError
 from app.types.checkout_order import CheckoutOrder
 from app.types.whop_settings import WhopSettings
 
-PLAN_ORDER = CheckoutOrder("user-1", "jane@example.com", "plan_nextmove", 700, 150)
+PLAN_ORDER = CheckoutOrder("user-1", "jane@example.com", "plan_careershift", 700, 150)
 TOPUP_ORDER = CheckoutOrder("user-1", "jane@example.com", "topup", 525, 42)
 REDIRECT = "http://localhost:3000/settings?payment_result=success"
 
@@ -33,14 +33,14 @@ def install(monkeypatch, plan_ids=None, topup_product="prod_topup"):
 
 
 def test_a_plan_checkout_uses_the_existing_plan_and_puts_the_buyer_in_the_metadata(monkeypatch):
-    sent = install(monkeypatch, {"plan_nextmove": "plan_1"})
+    sent = install(monkeypatch, {"plan_careershift": "plan_1"})
 
     session = module.WhopProvider().create_checkout(PLAN_ORDER)
 
     assert sent == [
         {
             "variant_id": "plan_1",
-            "metadata": {"ets_user_id": "user-1", "ets_sku": "plan_nextmove"},
+            "metadata": {"ets_user_id": "user-1", "ets_sku": "plan_careershift"},
             "redirect_url": REDIRECT,
         }
     ]
@@ -75,7 +75,7 @@ def test_a_top_up_without_a_configured_product_leaves_the_product_out(monkeypatc
 
 
 def test_a_plan_without_a_plan_id_is_a_configuration_error(monkeypatch):
-    install(monkeypatch, {"plan_nextmove": ""})
+    install(monkeypatch, {"plan_careershift": ""})
 
     with pytest.raises(ConfigurationError):
         module.WhopProvider().create_checkout(PLAN_ORDER)

@@ -5,8 +5,8 @@ import type { SubscriptionStatus } from "@/types/billing";
 import { renderEnglishMessage } from "./helpers/translation";
 
 const paid: SubscriptionStatus = {
-  plan: "nextmove",
-  plan_name: "Next Move",
+  plan: "careershift",
+  plan_name: "Career Shift",
   is_paid: true,
   current_period_end: "2026-12-31T00:00:00+00:00",
   cancel_at_period_end: false,

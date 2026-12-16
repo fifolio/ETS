@@ -58,7 +58,7 @@ def activate_plan(notice: PaymentNotice, plan_id: str, now: datetime) -> None:
             {"plan": plan.name, "credits": plan.subscription_credits},
             f"payment:{notice.payment_id}",
         )
-        previous_plan = current.plan if current is not None else "explore"
+        previous_plan = current.plan if current is not None else "students"
         try:
             boards = list_active_job_boards()
             previous_ids = {board.id for board in select_boards_for_plan(boards, previous_plan)}

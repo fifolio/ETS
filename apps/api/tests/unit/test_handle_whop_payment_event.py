@@ -32,7 +32,7 @@ def test_a_paid_payment_of_ours_is_applied(monkeypatch):
 
 
 def test_a_renewal_without_metadata_is_applied_through_its_membership(monkeypatch):
-    calls = install(monkeypatch, renewal=make_notice(sku="plan_nextmove"))
+    calls = install(monkeypatch, renewal=make_notice(sku="plan_careershift"))
 
     assert module.handle_whop_payment_event("payment.succeeded", DATA, "sandbox", NOW) == "applied"
     assert calls == [("apply", "pay_1")]

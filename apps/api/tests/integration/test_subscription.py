@@ -43,7 +43,7 @@ def test_checkout_returns_the_session_the_price_and_the_credits(monkeypatch, log
     provider = FakeProvider()
     recorded = install(monkeypatch, provider)
 
-    response = client.post(URL, json={"product": "nextmove"})
+    response = client.post(URL, json={"product": "careershift"})
 
     assert response.status_code == 200
     assert response.json() == {

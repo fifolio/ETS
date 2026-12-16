@@ -37,7 +37,7 @@ def test_a_missing_balance_row_shows_zeros(monkeypatch):
 
 
 def test_shows_when_the_monthly_credits_renew(monkeypatch):
-    record = make_subscription(plan="explore", membership_id=None, period_end=None)
+    record = make_subscription(plan="students", membership_id=None, period_end=None)
     install(monkeypatch, None, record)
 
     result = module.read_user_credits("user-1")

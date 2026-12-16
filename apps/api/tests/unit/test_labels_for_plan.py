@@ -6,10 +6,10 @@ from app.services.account.labels_for_plan import labels_for_plan
 @pytest.mark.parametrize(
     ("current", "plan", "expected"),
     [
-        (["cvdone"], "nextmove", ["cvdone", "nextmove"]),
-        (["nextmove", "cvdone"], "urgent", ["cvdone", "urgent"]),
-        (["urgent", "keepaccount"], "explore", ["keepaccount"]),
-        ([], "explore", []),
+        (["cvdone"], "careershift", ["cvdone", "careershift"]),
+        (["careershift", "cvdone"], "urgent", ["cvdone", "urgent"]),
+        (["urgent", "keepaccount"], "students", ["keepaccount"]),
+        ([], "students", []),
     ],
 )
 def test_switches_the_plan_label_and_keeps_every_other_label(current, plan, expected):

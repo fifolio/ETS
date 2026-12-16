@@ -16,10 +16,10 @@ def calls(monkeypatch):
     def fake(now, dry_run):
         recorded.append(dry_run)
         return MaintenanceResult(
-            explore_renewals_due=1,
+            students_renewals_due=1,
             expired_due=0,
             reminders_due=0,
-            explore_renewed=0 if dry_run else 1,
+            students_renewed=0 if dry_run else 1,
             ended=0,
             reminded=0,
             failed=0,
@@ -51,4 +51,4 @@ def test_dry_run_false_really_runs_it(monkeypatch, calls):
 
     response = client.post(f"{URL}?dry_run=false", headers={"X-Cleanup-Token": "secret"})
 
-    assert response.json()["explore_renewed"] == 1 and calls == [False]
+    assert response.json()["students_renewed"] == 1 and calls == [False]

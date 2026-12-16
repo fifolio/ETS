@@ -82,7 +82,7 @@ def test_a_refund_of_an_unknown_payment_is_ignored(monkeypatch):
 
 
 def test_a_full_refund_of_a_plan_payment_ends_the_subscription(monkeypatch):
-    row = make_record(sku="plan_nextmove", payment_id="pay_1", amount_cents=700, applied=True)
+    row = make_record(sku="plan_careershift", payment_id="pay_1", amount_cents=700, applied=True)
     calls = install(monkeypatch, row)
 
     module.apply_refund(refund(700), NOW)
@@ -110,7 +110,7 @@ def test_a_top_up_refund_tells_the_user_how_many_credits_were_removed(monkeypatc
 
 
 def test_a_full_refund_of_a_plan_tells_the_user_the_subscription_ended(monkeypatch):
-    row = make_record(sku="plan_nextmove", payment_id="pay_1", amount_cents=700, applied=True)
+    row = make_record(sku="plan_careershift", payment_id="pay_1", amount_cents=700, applied=True)
     install(monkeypatch, row)
     sent = []
     monkeypatch.setattr(module, "notify_user", lambda *args: sent.append(args))

@@ -30,7 +30,7 @@ def test_a_user_with_a_subscription_row_gets_nothing_new(monkeypatch):
     module.ensure_credit_account("user-1", NOW)
 
 
-def test_a_new_user_gets_the_welcome_bonus_and_the_explore_credits_once_and_then_the_row(
+def test_a_new_user_gets_the_welcome_bonus_and_the_students_credits_once_and_then_the_row(
     monkeypatch,
 ):
     calls = install(monkeypatch, has_row=False)
@@ -39,8 +39,8 @@ def test_a_new_user_gets_the_welcome_bonus_and_the_explore_credits_once_and_then
 
     assert calls == [
         ("grant", ("user-1", "promotional", 25, "Welcome bonus", "welcome:user-1")),
-        ("grant", ("user-1", "subscription", 15, "Explore credits", "explore-init:user-1")),
-        ("row", ("user-1", "explore", NOW)),
+        ("grant", ("user-1", "subscription", 15, "Students credits", "students-init:user-1")),
+        ("row", ("user-1", "students", NOW)),
     ]
 
 
@@ -60,10 +60,10 @@ def test_a_returning_email_before_its_next_period_gets_no_credits_and_the_renewa
 
     module.ensure_credit_account("user-1", NOW)
 
-    assert calls == [("row", ("user-1", "explore", NOW, datetime(2026, 12, 21, tzinfo=UTC)))]
+    assert calls == [("row", ("user-1", "students", NOW, datetime(2026, 12, 21, tzinfo=UTC)))]
 
 
-def test_a_returning_email_whose_next_period_has_come_gets_the_explore_credits_but_no_welcome_bonus(
+def test_a_returning_email_whose_next_period_has_come_gets_the_students_credits_but_no_welcome_bonus(
     monkeypatch,
 ):
     returning = DeletedEmailRecord("h", datetime(2026, 11, 1, tzinfo=UTC), 1)
@@ -72,8 +72,8 @@ def test_a_returning_email_whose_next_period_has_come_gets_the_explore_credits_b
     module.ensure_credit_account("user-1", NOW)
 
     assert calls == [
-        ("grant", ("user-1", "subscription", 15, "Explore credits", "explore-init:user-1")),
-        ("row", ("user-1", "explore", NOW)),
+        ("grant", ("user-1", "subscription", 15, "Students credits", "students-init:user-1")),
+        ("row", ("user-1", "students", NOW)),
     ]
 
 

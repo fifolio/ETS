@@ -7,8 +7,8 @@ const indeed = {
     id: "indeed",
     name: "Indeed",
     url: "https://www.indeed.com",
-    plan: "nextmove",
-    plan_name: "Next Move",
+    plan: "careershift",
+    plan_name: "Career Shift",
 };
 
 describe("describeBoardAccess", () => {
@@ -17,7 +17,7 @@ describe("describeBoardAccess", () => {
     });
 
     it("names the plan that includes the board when the user's plan doesn't", () => {
-        expect(renderEnglishMessage(describeBoardAccess(indeed, false))).toBe("Next Move");
+        expect(renderEnglishMessage(describeBoardAccess(indeed, false))).toBe("Career Shift");
     });
 
     it("works for the top plan too", () => {

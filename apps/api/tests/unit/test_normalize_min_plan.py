@@ -6,8 +6,8 @@ from app.services.job_boards.normalize_min_plan import normalize_min_plan
 @pytest.mark.parametrize(
     ("value", "expected"),
     [
-        ("explore", "explore"),
-        ("nextmove", "nextmove"),
+        ("students", "students"),
+        ("careershift", "careershift"),
         ("urgent", "urgent"),
         ("platinum", "urgent"),
         ("", "urgent"),
