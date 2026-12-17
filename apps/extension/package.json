@@ -1,0 +1,39 @@
+{
+  "name": "ets-extension",
+  "displayName": "ETS: Employment Targeting System",
+  "version": "0.1.0",
+  "description": "Know in seconds if a job post is worth your time.",
+  "private": true,
+  "manifest": {
+    "permissions": ["storage"],
+    "host_permissions": [
+      "http://localhost:8000/*",
+      "https://*.app.github.dev/*",
+      "https://*.cloud.appwrite.io/*"
+    ]
+  },
+  "scripts": {
+    "dev": "plasmo dev",
+    "build": "plasmo build",
+    "package": "plasmo package",
+    "typecheck": "tsc --noEmit"
+  },
+  "overrides": {
+    "@mischnic/json-sourcemap": "0.1.0"
+  },
+  "dependencies": {
+    "@plasmohq/storage": "^1.15.0",
+    "plasmo": "^0.90.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^26.6.12",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3"
+  }
+}
