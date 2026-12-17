@@ -10,7 +10,8 @@
       "http://localhost:8000/*",
       "https://*.app.github.dev/*",
       "https://*.cloud.appwrite.io/*"
-    ]
+    ],
+    "action": { "default_title": "ETS" }
   },
   "scripts": {
     "dev": "plasmo dev",

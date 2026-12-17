@@ -1,8 +1,8 @@
 import type { MessageDictionary } from "~types/i18n"
 
 export const en = {
-    "ext.popup.title": "ETS: Employment Targeting System",
-    "ext.popup.comingSoon": "Log in arrives in the next step.",
+    "ext.dialog.title": "ETS: Employment Targeting System",
+    "ext.dialog.comingSoon": "Log in arrives in the next step.",
     "ext.init.openDashboard": "Open your ETS dashboard",
     "ext.verdict.notJob": "Open a job post to evaluate",
     "ext.verdict.clickToEvaluate": "Click to evaluate",
@@ -18,5 +18,6 @@ export const en = {
     "ext.verdict.loggedOut": "Log in to ETS",
     "ext.verdict.reloadNeeded": "Reload this page to continue",
     "ext.verdict.error": "Something went wrong. Try again",
-    "ext.reasoning.button": "Why?"
+    "ext.reasoning.button": "Why?",
+    "ext.dialog.close": "Close",
 } as const satisfies MessageDictionary
