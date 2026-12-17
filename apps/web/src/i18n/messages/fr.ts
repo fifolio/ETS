@@ -556,4 +556,12 @@ export const fr = {
   "app.notifications.timeAgo.minutes": "il y a {count} min",
   "app.notifications.timeAgo.hours": "il y a {count} h",
   "app.notifications.timeAgo.days": "il y a {count} j",
+  "app.settings.autoEvaluate.title": "Mode d'évaluation",
+  "app.settings.autoEvaluate.description": "Choisissez comment l'extension ETS lance une évaluation lorsque vous ouvrez une offre d'emploi. Cela s'applique à tous les navigateurs sur lesquels vous utilisez l'extension.",
+  "app.settings.autoEvaluate.manual.title": "Manuel (recommandé)",
+  "app.settings.autoEvaluate.manual.description": "L'extension attend votre action. Ouvrez une offre d'emploi, puis cliquez sur « Click to evaluate » lorsque vous souhaitez obtenir un verdict. Seules les offres qui vous intéressent vraiment utilisent un crédit, ce qui vous permet de faire durer vos crédits plus longtemps.",
+  "app.settings.autoEvaluate.auto.title": "Automatique",
+  "app.settings.autoEvaluate.auto.description": "L'extension évalue chaque offre d'emploi que vous ouvrez après un court compte à rebours que vous pouvez annuler. C'est plus rapide lorsque vous consultez plusieurs offres à la suite, mais chaque nouvelle offre utilise un crédit, vos crédits s'épuisent donc plus vite.",
+  "app.settings.autoEvaluate.note": "Dans les deux modes, ouvrir une page d'offre que vous avez déjà évaluée est gratuit et affiche votre verdict enregistré.",
+
 } as const satisfies MessageDictionary;

@@ -556,4 +556,12 @@ export const hi = {
   "app.notifications.timeAgo.minutes": "{count} मि. पहले",
   "app.notifications.timeAgo.hours": "{count} घं. पहले",
   "app.notifications.timeAgo.days": "{count} दि. पहले",
+  "app.settings.autoEvaluate.title": "मूल्यांकन मोड",
+  "app.settings.autoEvaluate.description": "चुनें कि जब आप कोई जॉब पोस्ट खोलते हैं, तो ETS एक्सटेंशन मूल्यांकन कैसे शुरू करता है। यह हर उस ब्राउज़र पर लागू होता है जहाँ आप इस एक्सटेंशन का उपयोग करते हैं।",
+  "app.settings.autoEvaluate.manual.title": "मैनुअल (अनुशंसित)",
+  "app.settings.autoEvaluate.manual.description": "एक्सटेंशन आपका इंतज़ार करता है। एक जॉब पोस्ट खोलें, फिर जब आप परिणाम जानना चाहें तो \"Click to evaluate\" पर क्लिक करें। केवल उन नौकरियों के लिए क्रेडिट खर्च होता है जिनमें आप वास्तव में रुचि रखते हैं, जिससे आपके क्रेडिट लंबे समय तक चलते हैं।",
+  "app.settings.autoEvaluate.auto.title": "स्वचालित",
+  "app.settings.autoEvaluate.auto.description": "एक्सटेंशन एक छोटे काउंटडाउन (जिसे आप रद्द कर सकते हैं) के बाद आपके द्वारा खोली गई हर जॉब पोस्ट का मूल्यांकन करता है। जब आप लगातार कई नौकरियों की समीक्षा करते हैं तो यह तेज़ होता है, लेकिन हर नई जॉब पोस्ट एक क्रेडिट का उपयोग करती है, जिससे आपके क्रेडिट जल्दी खत्म हो जाते हैं।",
+  "app.settings.autoEvaluate.note": "दोनों मोड में, जिस जॉब पेज का आप पहले ही मूल्यांकन कर चुके हैं उसे खोलना निःशुल्क है और यह आपका सहेजा गया परिणाम दिखाता है।",
+
 } as const satisfies MessageDictionary;

@@ -576,4 +576,12 @@ export const pl = {
   "app.notifications.timeAgo.minutes": "{count} min temu",
   "app.notifications.timeAgo.hours": "{count} godz. temu",
   "app.notifications.timeAgo.days": "{count} dn. temu",
+  "app.settings.autoEvaluate.title": "Tryb oceny",
+  "app.settings.autoEvaluate.description": "Wybierz, w jaki sposób rozszerzenie ETS rozpoczyna ocenę po otwarciu oferty pracy. Ustawienie to dotyczy każdej przeglądarki, w której korzystasz z rozszerzenia.",
+  "app.settings.autoEvaluate.manual.title": "Ręczny (zalecany)",
+  "app.settings.autoEvaluate.manual.description": "Rozszerzenie czeka na Twoje działanie. Otwórz ofertę pracy, a następnie kliknij „Click to evaluate”, gdy zechcesz uzyskać ocenę. Kredyty są zużywane tylko na oferty, na których naprawdę Ci zależy, dzięki czemu wystarczają na dłużej.",
+  "app.settings.autoEvaluate.auto.title": "Automatyczny",
+  "app.settings.autoEvaluate.auto.description": "Rozszerzenie ocenia każdą otwartą ofertę pracy po krótkim odliczaniu, które możesz anulować. Jest to szybsze przy przeglądaniu wielu ofert z rzędu, ale każda nowa oferta zużywa kredyt, więc szybciej się one wyczerpują.",
+  "app.settings.autoEvaluate.note": "W obu trybach otwarcie już ocenionej strony oferty pracy jest bezpłatne i wyświetla zapisaną ocenę.",
+
 } as const satisfies MessageDictionary;

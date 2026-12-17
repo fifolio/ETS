@@ -556,4 +556,12 @@ export const de = {
   "app.notifications.timeAgo.minutes": "vor {count} Min.",
   "app.notifications.timeAgo.hours": "vor {count} Std.",
   "app.notifications.timeAgo.days": "vor {count} T.",
+  "app.settings.autoEvaluate.title": "Bewertungsmodus",
+  "app.settings.autoEvaluate.description": "Wählen Sie aus, wie die ETS-Erweiterung eine Bewertung startet, wenn Sie eine Stellenanzeige öffnen. Dies gilt für jeden Browser, in dem Sie die Erweiterung verwenden.",
+  "app.settings.autoEvaluate.manual.title": "Manuell (empfohlen)",
+  "app.settings.autoEvaluate.manual.description": "Die Erweiterung wartet auf Sie. Öffnen Sie eine Stellenanzeige und klicken Sie auf „Click to evaluate“, wenn Sie ein Ergebnis erhalten möchten. Nur die Stellen, die Sie wirklich interessieren, verbrauchen ein Guthaben, sodass Ihr Guthaben länger reicht.",
+  "app.settings.autoEvaluate.auto.title": "Automatisch",
+  "app.settings.autoEvaluate.auto.description": "Die Erweiterung bewertet jede Stellenanzeige, die Sie öffnen, nach einem kurzen Countdown, den Sie abbrechen können. Das ist schneller, wenn Sie viele Stellen hintereinander prüfen, aber jede neue Stellenanzeige verbraucht ein Guthaben, sodass Ihr Guthaben schneller aufgebraucht ist.",
+  "app.settings.autoEvaluate.note": "In beiden Modi ist das Öffnen einer bereits bewerteten Stellenseite kostenlos und zeigt Ihr gespeichertes Ergebnis an.",
+
 } as const satisfies MessageDictionary;

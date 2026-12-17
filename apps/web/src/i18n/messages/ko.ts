@@ -556,4 +556,12 @@ export const ko = {
   "app.notifications.timeAgo.minutes": "{count}분 전",
   "app.notifications.timeAgo.hours": "{count}시간 전",
   "app.notifications.timeAgo.days": "{count}일 전",
+  "app.settings.autoEvaluate.title": "평가 모드",
+  "app.settings.autoEvaluate.description": "채용 공고를 열 때 ETS 확장 프로그램이 평가를 시작하는 방식을 선택하세요. 이 설정은 확장 프로그램을 사용하는 모든 브라우저에 적용됩니다.",
+  "app.settings.autoEvaluate.manual.title": "수동 (권장)",
+  "app.settings.autoEvaluate.manual.description": "확장 프로그램이 사용자의 작업을 기다립니다. 채용 공고를 연 다음, 결과를 확인하고 싶을 때 \"Click to evaluate\"를 클릭하세요. 정말 관심 있는 공고에만 크레딧이 사용되므로 크레딧을 더 오래 사용할 수 있습니다.",
+  "app.settings.autoEvaluate.auto.title": "자동",
+  "app.settings.autoEvaluate.auto.description": "취소할 수 있는 짧은 카운트다운 후, 여는 모든 채용 공고를 확장 프로그램이 자동으로 평가합니다. 여러 공고를 연속으로 검토할 때 더 빠르지만, 새로운 공고마다 크레딧이 차감되므로 크레딧이 더 빨리 소진됩니다.",
+  "app.settings.autoEvaluate.note": "두 모드 모두 이미 평가한 채용 공고 페이지를 다시 여는 것은 무료이며 저장된 평가 결과가 표시됩니다.",
+
 } as const satisfies MessageDictionary;

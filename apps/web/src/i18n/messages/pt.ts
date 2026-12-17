@@ -556,4 +556,12 @@ export const pt = {
   "app.notifications.timeAgo.minutes": "há {count} min",
   "app.notifications.timeAgo.hours": "há {count} h",
   "app.notifications.timeAgo.days": "há {count} d",
+  "app.settings.autoEvaluate.title": "Modo de avaliação",
+  "app.settings.autoEvaluate.description": "Escolha como a extensão ETS inicia uma avaliação quando você abre uma vaga. Isso se aplica a todos os navegadores em que você usa a extensão.",
+  "app.settings.autoEvaluate.manual.title": "Manual (recomendado)",
+  "app.settings.autoEvaluate.manual.description": "A extensão aguarda a sua ação. Abra uma vaga e clique em \"Click to evaluate\" quando quiser um parecer. Apenas as vagas que realmente interessam consomem um crédito, fazendo com que seus créditos durem mais.",
+  "app.settings.autoEvaluate.auto.title": "Automático",
+  "app.settings.autoEvaluate.auto.description": "A extensão avalia cada vaga que você abre após uma curta contagem regressiva que pode ser cancelada. É mais rápido ao revisar várias vagas seguidas, mas cada nova vaga consome um crédito, então seus créditos acabam mais rápido.",
+  "app.settings.autoEvaluate.note": "Em ambos os modos, abrir a página de uma vaga que você já avaliou é gratuito e mostra o parecer salvo.",
+
 } as const satisfies MessageDictionary;

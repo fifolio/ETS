@@ -4,6 +4,10 @@ Users choose a theme (light or dark) and a language in Settings. Both are saved 
 account preferences (`theme`, `language`). Users can edit their own preferences, so the API
 never trusts them as they are.
 
+## Account preference fields
+
+- `autoEvaluate` (boolean, default `false`): `true` makes the extension evaluate every job page it opens after a short, cancellable countdown. Anything other than the boolean `true` means manual. Set in Settings under Extensions. Automatic mode spends one credit per new job page.
+
 ## Languages
 
 The list lives in `apps/api/app/constants/languages.py` and is public at `GET /languages`.
@@ -18,6 +22,7 @@ see English (the fallback). When a translation ships, flip the flag for that lan
 - `language`: what the user chose
 - `effective_language`: what to display, which is the choice when it is translated and English otherwise
 - `direction`: ltr or rtl, for the effective language
+- `auto_evaluate`: boolean, defaults to `false`
 
 Unknown values are replaced by the defaults (light, English).
 

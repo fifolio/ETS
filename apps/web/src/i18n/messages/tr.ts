@@ -556,4 +556,12 @@ export const tr = {
   "app.notifications.timeAgo.minutes": "{count} dk önce",
   "app.notifications.timeAgo.hours": "{count} sa önce",
   "app.notifications.timeAgo.days": "{count} g önce",
+  "app.settings.autoEvaluate.title": "Değerlendirme modu",
+  "app.settings.autoEvaluate.description": "Bir iş ilanını açtığınızda ETS uzantısının değerlendirmeyi nasıl başlatacağını seçin. Bu ayar, uzantıyı kullandığınız tüm tarayıcılarda geçerlidir.",
+  "app.settings.autoEvaluate.manual.title": "Manuel (önerilen)",
+  "app.settings.autoEvaluate.manual.description": "Uzantı sizin işleminizi bekler. Bir iş ilanını açın ve sonuç almak istediğinizde \"Click to evaluate\" seçeneğine tıklayın. Yalnızca gerçekten ilgilendiğiniz ilanlar kredi kullanır, böylece kredileriniz daha uzun süre dayanır.",
+  "app.settings.autoEvaluate.auto.title": "Otomatik",
+  "app.settings.autoEvaluate.auto.description": "Uzantı, açtığınız her iş ilanını iptal edebileceğiniz kısa bir geri sayımın ardından değerlendirir. Art arda çok sayıda ilanı incelerken daha hızlıdır ancak her yeni ilan bir kredi kullandığından kredileriniz daha çabuk tükenir.",
+  "app.settings.autoEvaluate.note": "Her iki modda da daha önce değerlendirdiğiniz bir iş ilanı sayfasını açmak ücretsizdir ve kaydedilmiş sonucunuzu gösterir.",
+
 } as const satisfies MessageDictionary;

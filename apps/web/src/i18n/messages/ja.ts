@@ -556,4 +556,12 @@ export const ja = {
   "app.notifications.timeAgo.minutes": "{count}分前",
   "app.notifications.timeAgo.hours": "{count}時間前",
   "app.notifications.timeAgo.days": "{count}日前",
+  "app.settings.autoEvaluate.title": "評価モード",
+  "app.settings.autoEvaluate.description": "求人ページを開いたときに、ETS拡張機能がどのように評価を開始するかを選択します。この設定は拡張機能を使用しているすべてのブラウザに適用されます。",
+  "app.settings.autoEvaluate.manual.title": "手動（推奨）",
+  "app.settings.autoEvaluate.manual.description": "拡張機能はあなたの操作を待ちます。求人ページを開き、結果を知りたいときに「Click to evaluate」をクリックしてください。本当に気になる求人だけにクレジットを使用するため、クレジットが長持ちします。",
+  "app.settings.autoEvaluate.auto.title": "自動",
+  "app.settings.autoEvaluate.auto.description": "開いたすべての求人ページを、キャンセル可能な短いカウントダウンの後に自動で評価します。多数の求人を連続して確認する際はスピーディーですが、新しい求人を開くたびにクレジットを消費するため、クレジットが早くなくなります。",
+  "app.settings.autoEvaluate.note": "どちらのモードでも、すでに評価済みの求人ページを開くのは無料で、保存された評価結果が表示されます。",
+
 } as const satisfies MessageDictionary;

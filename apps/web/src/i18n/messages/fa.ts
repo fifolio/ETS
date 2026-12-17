@@ -556,4 +556,12 @@ export const fa = {
   "app.notifications.timeAgo.minutes": "{count} دقیقه پیش",
   "app.notifications.timeAgo.hours": "{count} ساعت پیش",
   "app.notifications.timeAgo.days": "{count} روز پیش",
+  "app.settings.autoEvaluate.title": "حالت ارزیابی",
+  "app.settings.autoEvaluate.description": "نحوه شروع ارزیابی توسط افزونه ETS را هنگام باز کردن آگهی شغلی انتخاب کنید. این تنظیم در تمام مرورگرهایی که از افزونه استفاده می‌کنید اعمال می‌شود.",
+  "app.settings.autoEvaluate.manual.title": "دستی (پیشنهادی)",
+  "app.settings.autoEvaluate.manual.description": "افزونه منتظر شما می‌ماند. یک آگهی شغلی را باز کنید و وقتی نتیجه ارزیابی را می‌خواهید، روی «Click to evaluate» کلیک کنید. فقط آگهی‌هایی که واقعاً برایتان مهم هستند اعتبار مصرف می‌کنند، بنابراین اعتبار شما مدت بیشتری دوام می‌آورد.",
+  "app.settings.autoEvaluate.auto.title": "خودکار",
+  "app.settings.autoEvaluate.auto.description": "افزونه پس از یک شمارش معکوس کوتاه که می‌توانید آن را لغو کنید، هر آگهی شغلی بازشده را ارزیابی می‌کند. وقتی چندین آگهی را پشت سر هم بررسی می‌کنید این روش سریع‌تر است، اما هر آگهی جدید اعتبار مصرف می‌کند و اعتبار شما زودتر تمام می‌شود.",
+  "app.settings.autoEvaluate.note": "در هر دو حالت، باز کردن صفحه آگهی‌ای که قبلاً ارزیابی کرده‌اید رایگان است و نتیجه ذخیره‌شده شما را نمایش می‌دهد.",
+
 } as const satisfies MessageDictionary;

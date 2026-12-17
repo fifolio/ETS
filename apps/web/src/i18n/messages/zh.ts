@@ -556,4 +556,12 @@ export const zh = {
   "app.notifications.timeAgo.minutes": "{count} 分钟前",
   "app.notifications.timeAgo.hours": "{count} 小时前",
   "app.notifications.timeAgo.days": "{count} 天前",
+  "app.settings.autoEvaluate.title": "评估模式",
+  "app.settings.autoEvaluate.description": "选择当你打开职位发布页面时，ETS 扩展程序如何开始评估。此设置适用于你使用该扩展程序的所有浏览器。",
+  "app.settings.autoEvaluate.manual.title": "手动（推荐）",
+  "app.settings.autoEvaluate.manual.description": "扩展程序会等待你的操作。打开职位发布页面后，在需要查看评估结果时点击“Click to evaluate”。只有你真正关心的职位才会消耗点数，因此你的点数可以使用更久。",
+  "app.settings.autoEvaluate.auto.title": "自动",
+  "app.settings.autoEvaluate.auto.description": "每次打开职位发布页面后，扩展程序会在短暂倒计时结束后自动评估，期间你可以随时取消。连续浏览大量职位时这种方式更快，但每个新职位都会消耗点数，因此点数会更快用完。",
+  "app.settings.autoEvaluate.note": "在这两种模式下，重新打开已评估过的职位页面均免费，并将显示你已保存的评估结果。",
+
 } as const satisfies MessageDictionary;

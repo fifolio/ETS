@@ -9,6 +9,8 @@ import { useExtensionsStore } from "@/stores/extension/extensions-store";
 import { LocalizedText } from "../i18n/localized-text";
 import { ExtensionsTable } from "./extensions-table";
 
+import { AutoEvaluateSection } from "./auto-evaluate-section";
+
 export function ExtensionsSection() {
     const { t } = useTranslation();
     const items = useExtensionsStore((state) => state.items);
@@ -35,6 +37,7 @@ export function ExtensionsSection() {
     return (
         <section>
             <h2>{t("app.settings.extensions.title")}</h2>
+            <AutoEvaluateSection />
             {error && <p role="alert"><LocalizedText message={error} /></p>}
             {!loaded && !error && <p>{t("common.loading")}</p>}
             {loaded && !error && items.length === 0 && <p>{t("app.settings.extensions.empty")}</p>}

@@ -556,4 +556,12 @@ export const id = {
   "app.notifications.timeAgo.minutes": "{count} mnt lalu",
   "app.notifications.timeAgo.hours": "{count} j lalu",
   "app.notifications.timeAgo.days": "{count} hr lalu",
+  "app.settings.autoEvaluate.title": "Mode evaluasi",
+  "app.settings.autoEvaluate.description": "Pilih cara ekstensi ETS memulai evaluasi saat Anda membuka lowongan pekerjaan. Ini berlaku untuk setiap browser tempat Anda menggunakan ekstensi ini.",
+  "app.settings.autoEvaluate.manual.title": "Manual (direkomendasikan)",
+  "app.settings.autoEvaluate.manual.description": "Ekstensi akan menunggu Anda. Buka lowongan pekerjaan, lalu klik \"Click to evaluate\" saat Anda menginginkan hasil penilaian. Hanya lowongan yang benar-benar Anda minati yang menggunakan kredit, sehingga kredit Anda bertahan lebih lama.",
+  "app.settings.autoEvaluate.auto.title": "Otomatis",
+  "app.settings.autoEvaluate.auto.description": "Ekstensi mengevaluasi setiap lowongan pekerjaan yang Anda buka setelah hitung mundur singkat yang dapat Anda batalkan. Ini lebih cepat saat Anda meninjau banyak lowongan secara berurutan, tetapi setiap lowongan baru menggunakan satu kredit, sehingga kredit Anda akan lebih cepat habis.",
+  "app.settings.autoEvaluate.note": "Di kedua mode, membuka halaman lowongan yang sudah Anda evaluasi gratis dan akan menampilkan hasil penilaian yang tersimpan.",
+
 } as const satisfies MessageDictionary;

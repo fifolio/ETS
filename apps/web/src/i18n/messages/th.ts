@@ -556,4 +556,12 @@ export const th = {
   "app.notifications.timeAgo.minutes": "{count} นาทีที่แล้ว",
   "app.notifications.timeAgo.hours": "{count} ชม. ที่แล้ว",
   "app.notifications.timeAgo.days": "{count} วันที่แล้ว",
+  "app.settings.autoEvaluate.title": "โหมดการประเมิน",
+  "app.settings.autoEvaluate.description": "เลือกว่าต้องการให้ส่วนขยาย ETS เริ่มการประเมินอย่างไรเมื่อคุณเปิดประกาศงาน การตั้งค่านี้จะมีผลกับทุกเบราว์เซอร์ที่คุณใช้ส่วนขยายนี้",
+  "app.settings.autoEvaluate.manual.title": "ด้วยตนเอง (แนะนำ)",
+  "app.settings.autoEvaluate.manual.description": "ส่วนขยายจะรอคำสั่งจากคุณ เปิดประกาศงาน จากนั้นคลิก \"Click to evaluate\" เมื่อต้องการทราบผลการประเมิน จะใช้เครดิตเฉพาะงานที่คุณสนใจจริงๆ เท่านั้น ทำให้เครดิตของคุณใช้งานได้นานขึ้น",
+  "app.settings.autoEvaluate.auto.title": "อัตโนมัติ",
+  "app.settings.autoEvaluate.auto.description": "ส่วนขยายจะประเมินทุกประกาศงานที่คุณเปิดหลังจากนับถอยหลังสั้นๆ ซึ่งคุณสามารถยกเลิกได้ วิธีนี้เร็วกว่าเมื่อคุณตรวจดูงานจำนวนมากติดต่อกัน แต่ทุกประกาศงานใหม่จะใช้เครดิตหนึ่งเครดิต จึงอาจทำให้เครดิตของคุณหมดเร็วขึ้น",
+  "app.settings.autoEvaluate.note": "ในทั้งสองโหมด การเปิดหน้างานที่คุณประเมินไปแล้วจะไม่เสียเครดิตและจะแสดงผลการประเมินที่บันทึกไว้",
+
 } as const satisfies MessageDictionary;

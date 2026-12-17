@@ -556,4 +556,12 @@ export const ur = {
   "app.notifications.timeAgo.minutes": "{count} منٹ پہلے",
   "app.notifications.timeAgo.hours": "{count} گھنٹے پہلے",
   "app.notifications.timeAgo.days": "{count} دن پہلے",
+  "app.settings.autoEvaluate.title": "تشخیص کا موڈ",
+  "app.settings.autoEvaluate.description": "منتخب کریں کہ جب آپ کوئی جاب پوسٹ کھولتے ہیں تو ETS ایکسٹینشن تشخیص کیسے شروع کرتی ہے۔ یہ ترتیب ہر اس براؤزر پر لاگو ہوتی ہے جہاں آپ ایکسٹینشن استعمال کرتے ہیں۔",
+  "app.settings.autoEvaluate.manual.title": "مینوئل (تجویز کردہ)",
+  "app.settings.autoEvaluate.manual.description": "ایکسٹینشن آپ کے عمل کا انتظار کرتی ہے۔ کوئی جاب پوسٹ کھولیں، اور جب آپ نتیجہ حاصل کرنا چاہیں تو \"Click to evaluate\" پر کلک کریں۔ صرف وہی ملازمتیں کریڈٹ استعمال کرتی ہیں جن میں آپ واقعی دلچسپی رکھتے ہیں، اس لیے آپ کے کریڈٹس زیادہ دیر تک چلتے ہیں۔",
+  "app.settings.autoEvaluate.auto.title": "خودکار",
+  "app.settings.autoEvaluate.auto.description": "ایکسٹینشن ایک مختصر کاؤنٹ ڈاؤن کے بعد آپ کی کھولی ہوئی ہر جاب پوسٹ کی تشخیص کرتی ہے جسے آپ منسوخ کر سکتے ہیں۔ جب آپ ایک ساتھ بہت سی ملازمتوں کا جائزہ لے رہے ہوں تو یہ تیز تر ہے، لیکن ہر نئی جاب پوسٹ ایک کریڈٹ استعمال کرتی ہے، اس لیے آپ کے کریڈٹس جلد ختم ہو جاتے ہیں۔",
+  "app.settings.autoEvaluate.note": "دونوں موڈز میں، جس جاب پیج کی آپ پہلے ہی تشخیص کر چکے ہیں اسے کھولنا مفت ہے اور یہ آپ کا محفوظ کردہ نتیجہ دکھاتا ہے۔",
+
 } as const satisfies MessageDictionary;

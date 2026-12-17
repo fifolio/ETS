@@ -556,4 +556,12 @@ export const bn = {
   "app.notifications.timeAgo.minutes": "{count} মি. আগে",
   "app.notifications.timeAgo.hours": "{count} ঘ. আগে",
   "app.notifications.timeAgo.days": "{count} দি. আগে",
+  "app.settings.autoEvaluate.title": "মূল্যায়ন মোড",
+  "app.settings.autoEvaluate.description": "আপনি কোনো জব পোস্ট ওপেন করলে ETS এক্সটেনশন কীভাবে মূল্যায়ন শুরু করবে তা বেছে নিন। আপনি যে ব্রাউজারেই এক্সটেনশনটি ব্যবহার করুন না কেন, এটি সবখানে প্রযোজ্য হবে।",
+  "app.settings.autoEvaluate.manual.title": "ম্যানুয়াল (প্রস্তাবিত)",
+  "app.settings.autoEvaluate.manual.description": "এক্সটেনশনটি আপনার জন্য অপেক্ষা করবে। একটি জব পোস্ট ওপেন করুন, তারপর ফলাফল দেখতে চাইলে \"Click to evaluate\"-এ ক্লিক করুন। কেবল আপনার সত্যিকারের পছন্দের জবগুলোর ক্ষেত্রেই ক্রেডিট খরচ হবে, ফলে আপনার ক্রেডিট বেশি দিন টিকবে।",
+  "app.settings.autoEvaluate.auto.title": "স্বয়ংক্রিয়",
+  "app.settings.autoEvaluate.auto.description": "আপনি যে জব পোস্টই ওপেন করবেন, একটি ছোট কাউন্টডাউন শেষে এক্সটেনশনটি তা মূল্যায়ন করবে—তবে আপনি চাইলে এটি বাতিল করতে পারেন। পরপর অনেকগুলো জব রিভিউ করার সময় এটি দ্রুততর, কিন্তু প্রতিটি নতুন জব পোস্টের জন্য ক্রেডিট খরচ হয়, তাই আপনার ক্রেডিট দ্রুত শেষ হয়ে যাবে।",
+  "app.settings.autoEvaluate.note": "উভয় মোডেই, আপনি আগে মূল্যায়ন করেছেন এমন কোনো জব পেজ ওপেন করলে তা বিনামূল্যে হবে এবং আপনার সংরক্ষিত ফলাফল দেখাবে।",
+
 } as const satisfies MessageDictionary;

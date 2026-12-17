@@ -6,7 +6,8 @@ def labels_for_plan(current_labels: list[str], plan: str) -> list[str]:
     if plan not in SUBSCRIPTION_PLANS:
         raise ValueError(f"Unknown plan: {plan}")
     legacy_plan_labels = {"explore", "nextmove", *PLAN_LABELS}
-    labels = {label for label in current_labels if label not in legacy_plan_labels}
+    labels = [label for label in current_labels if label not in legacy_plan_labels]
+    labels = list(dict.fromkeys(labels))
     if plan in PLAN_LABELS:
-        labels.add(plan)
-    return sorted(labels)
+        labels.append(plan)
+    return labels

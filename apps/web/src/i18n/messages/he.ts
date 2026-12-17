@@ -572,4 +572,12 @@ export const he = {
   "app.notifications.timeAgo.days": "לפני {count} ימים",
   "app.notifications.timeAgo.days_one": "לפני יום",
   "app.notifications.timeAgo.days_two": "לפני יומיים",
+  "app.settings.autoEvaluate.title": "מצב הערכה",
+  "app.settings.autoEvaluate.description": "בחר כיצד התוסף של ETS מתחיל הערכה בעת פתיחת מודעת דרושים. הגדרה זו חלה על כל דפדפן שבו אתה משתמש בתוסף.",
+  "app.settings.autoEvaluate.manual.title": "ידני (מומלץ)",
+  "app.settings.autoEvaluate.manual.description": "התוסף ממתין לך. פתח מודעת דרושים, ולאחר מכן לחץ על \"Click to evaluate\" כאשר תרצה לקבל חוות דעת. רק המשרות שבאמת חשובות לך צורכות קרדיט, כך שהקרדיטים שלך מספיקים לזמן ארוך יותר.",
+  "app.settings.autoEvaluate.auto.title": "אוטומטי",
+  "app.settings.autoEvaluate.auto.description": "התוסף מעריך כל מודעת דרושים שאתה פותח לאחר ספירה לאחור קצרה שניתן לבטל. זה מהיר יותר כשאתה בודק הרבה משרות ברצף, אך כל מודעה חדשה צורכת קרדיט, כך שהקרדיטים שלך נגמרים מהר יותר.",
+  "app.settings.autoEvaluate.note": "בשני המצבים, פתיחת דף משרה שכבר הערכת היא בחינם ומציגה את חוות הדעת השמורה שלך.",
+
 } as const satisfies MessageDictionary;

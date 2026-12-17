@@ -556,4 +556,12 @@ export const vi = {
   "app.notifications.timeAgo.minutes": "{count} phút trước",
   "app.notifications.timeAgo.hours": "{count} giờ trước",
   "app.notifications.timeAgo.days": "{count} ngày trước",
+  "app.settings.autoEvaluate.title": "Chế độ đánh giá",
+  "app.settings.autoEvaluate.description": "Chọn cách tiện ích mở rộng ETS bắt đầu đánh giá khi bạn mở một tin tuyển dụng. Cài đặt này áp dụng cho mọi trình duyệt bạn sử dụng tiện ích mở rộng.",
+  "app.settings.autoEvaluate.manual.title": "Thủ công (khuyên dùng)",
+  "app.settings.autoEvaluate.manual.description": "Tiện ích mở rộng sẽ chờ thao tác của bạn. Hãy mở một tin tuyển dụng, sau đó nhấp vào \"Click to evaluate\" khi bạn muốn xem kết quả. Chỉ những công việc bạn thực sự quan tâm mới tốn tín dụng, giúp tín dụng của bạn dùng được lâu hơn.",
+  "app.settings.autoEvaluate.auto.title": "Tự động",
+  "app.settings.autoEvaluate.auto.description": "Tiện ích mở rộng sẽ đánh giá mọi tin tuyển dụng bạn mở sau một khoảng đếm ngược ngắn mà bạn có thể hủy. Cách này nhanh hơn khi bạn xem xét nhiều công việc liên tiếp, nhưng mỗi tin tuyển dụng mới sẽ tốn một tín dụng, vì vậy tín dụng của bạn sẽ hết nhanh hơn.",
+  "app.settings.autoEvaluate.note": "Ở cả hai chế độ, việc mở lại trang tin tuyển dụng mà bạn đã đánh giá là miễn phí và sẽ hiển thị kết quả đã lưu của bạn.",
+
 } as const satisfies MessageDictionary;

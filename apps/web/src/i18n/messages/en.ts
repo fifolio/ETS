@@ -556,4 +556,11 @@ export const en = {
   "app.notifications.timeAgo.minutes": "{count} min ago",
   "app.notifications.timeAgo.hours": "{count} h ago",
   "app.notifications.timeAgo.days": "{count} d ago",
+  "app.settings.autoEvaluate.title": "Evaluation mode",
+  "app.settings.autoEvaluate.description": "Choose how the ETS extension starts an evaluation when you open a job post. This applies to every browser where you use the extension.",
+  "app.settings.autoEvaluate.manual.title": "Manual (recommended)",
+  "app.settings.autoEvaluate.manual.description": "The extension waits for you. Open a job post, then click \"Click to evaluate\" when you want a verdict. Only the jobs you really care about use a credit, so your credits last longer.",
+  "app.settings.autoEvaluate.auto.title": "Automatic",
+  "app.settings.autoEvaluate.auto.description": "The extension evaluates every job post you open after a short countdown that you can cancel. It is faster when you review many jobs in a row, but every new job post uses a credit, so your credits run out sooner.",
+  "app.settings.autoEvaluate.note": "In both modes, opening a job page you already evaluated is free and shows your saved verdict.",
 } as const satisfies MessageDictionary;

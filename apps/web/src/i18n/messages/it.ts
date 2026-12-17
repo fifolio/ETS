@@ -556,4 +556,12 @@ export const it = {
   "app.notifications.timeAgo.minutes": "{count} min fa",
   "app.notifications.timeAgo.hours": "{count} h fa",
   "app.notifications.timeAgo.days": "{count} g fa",
+  "app.settings.autoEvaluate.title": "Modalità di valutazione",
+  "app.settings.autoEvaluate.description": "Scegli come l'estensione ETS avvia una valutazione quando apri un annuncio di lavoro. Questa impostazione si applica a tutti i browser in cui utilizzi l'estensione.",
+  "app.settings.autoEvaluate.manual.title": "Manuale (consigliata)",
+  "app.settings.autoEvaluate.manual.description": "L'estensione attende la tua azione. Apri un annuncio di lavoro, poi fai clic su \"Click to evaluate\" quando desideri ottenere un esito. Solo gli annunci che ti interessano davvero consumano un credito, così i tuoi crediti durano più a lungo.",
+  "app.settings.autoEvaluate.auto.title": "Automatica",
+  "app.settings.autoEvaluate.auto.description": "L'estensione valuta ogni annuncio di lavoro che apri dopo un breve conto alla rovescia che puoi annullare. È più veloce quando esamini molti annunci di seguito, ma ogni nuovo annuncio consuma un credito, quindi i tuoi crediti si esauriscono prima.",
+  "app.settings.autoEvaluate.note": "In entrambe le modalità, aprire una pagina di un annuncio già valutato è gratuito e mostra l'esito salvato.",
+
 } as const satisfies MessageDictionary;

@@ -15,6 +15,7 @@ def test_empty_preferences_give_the_defaults():
         "direction": "ltr",
         "currency": "usd",
         "currency_symbol": "$",
+        "auto_evaluate": False,
     }
 
 
@@ -44,6 +45,7 @@ def test_a_translated_right_to_left_language_gives_its_direction(monkeypatch):
         "direction": "rtl",
         "currency": "usd",
         "currency_symbol": "$",
+        "auto_evaluate": False,
     }
 
 

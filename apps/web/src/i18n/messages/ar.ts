@@ -594,4 +594,12 @@ export const ar = {
   "app.notifications.timeAgo.days_few": "منذ {count} أيام",
   "app.notifications.timeAgo.days_many": "منذ {count} يومًا",
   "app.notifications.timeAgo.days_other": "منذ {count} يوم",
+  "app.settings.autoEvaluate.title": "وضع التقييم",
+  "app.settings.autoEvaluate.description": "اختر كيفية بدء إضافة ETS لعملية التقييم عند فتح إعلان وظيفة. يسري هذا على كل متصفح تستخدم فيه الإضافة.",
+  "app.settings.autoEvaluate.manual.title": "يدوي (مُوصى به)",
+  "app.settings.autoEvaluate.manual.description": "تنتظر الإضافة توجيهك. افتح إعلان الوظيفة، ثم انقر على \"انقر للتقييم\" عندما ترغب في الحصول على النتيجة. يستهلك هذا رصيداً للوظائف التي تهمك فعلاً فقط، مما يساعد على استمرار رصيدك لفترة أطول.",
+  "app.settings.autoEvaluate.auto.title": "تلقائي",
+  "app.settings.autoEvaluate.auto.description": "تُقيّم الإضافة كل إعلان وظيفة تفتحه بعد عدّ تنازلي قصير يمكنك إلغاؤه. يُعد هذا أسرع عند مراجعة العديد من الوظائف متتالية، لكن كل إعلان وظيفة جديد يستهلك رصيداً، لذا ينفد رصيدك بشكل أسرع.",
+  "app.settings.autoEvaluate.note": "في كلا الوضعين، يُعد فتح صفحة وظيفة سبق لك تقييمها مجانياً ويعرض النتيجة المحفوظة الخاصة بك.",
+
 } as const satisfies MessageDictionary;

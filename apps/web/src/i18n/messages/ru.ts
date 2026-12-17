@@ -576,4 +576,12 @@ export const ru = {
   "app.notifications.timeAgo.minutes": "{count} мин назад",
   "app.notifications.timeAgo.hours": "{count} ч назад",
   "app.notifications.timeAgo.days": "{count} дн назад",
+  "app.settings.autoEvaluate.title": "Режим оценки",
+  "app.settings.autoEvaluate.description": "Выберите, как расширение ETS запускает оценку при открытии вакансии. Эта настройка применяется во всех браузерах, где вы используете расширение.",
+  "app.settings.autoEvaluate.manual.title": "Вручную (рекомендуется)",
+  "app.settings.autoEvaluate.manual.description": "Расширение ждёт вашего действия. Откройте вакансию и нажмите «Click to evaluate», когда захотите получить оценку. Кредиты тратятся только на действительно интересные вам вакансии, поэтому их хватит надолго.",
+  "app.settings.autoEvaluate.auto.title": "Автоматически",
+  "app.settings.autoEvaluate.auto.description": "Расширение оценивает каждую открытую вами вакансию после короткого обратного отсчёта, который можно отменить. Это быстрее при просмотре множества вакансий подряд, но каждая новая вакансия тратит один кредит, поэтому они закончатся раньше.",
+  "app.settings.autoEvaluate.note": "В обоих режимах повторное открытие уже оценённой страницы вакансии бесплатно и отображает сохранённую оценку.",
+
 } as const satisfies MessageDictionary;

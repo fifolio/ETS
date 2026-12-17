@@ -10,3 +10,10 @@ class PreferencesOut(BaseModel):
     direction: str = Field(description="ltr or rtl, for the effective language")
     currency: str = Field(description="The currency the user chose")
     currency_symbol: str = Field(description="The symbol for the currency the user chose")
+    auto_evaluate: bool = Field(
+        default=False,
+        description=(
+            "True when the extension evaluates each job page by itself. False (the default) "
+            "means the user clicks to evaluate."
+        ),
+    )

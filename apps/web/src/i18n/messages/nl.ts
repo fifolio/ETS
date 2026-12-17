@@ -556,4 +556,12 @@ export const nl = {
   "app.notifications.timeAgo.minutes": "{count} min geleden",
   "app.notifications.timeAgo.hours": "{count} u geleden",
   "app.notifications.timeAgo.days": "{count} d geleden",
+  "app.settings.autoEvaluate.title": "Evaluatiemodus",
+  "app.settings.autoEvaluate.description": "Kies hoe de ETS-extensie een evaluatie start wanneer je een vacature opent. Dit geldt voor elke browser waarin je de extensie gebruikt.",
+  "app.settings.autoEvaluate.manual.title": "Handmatig (aanbevolen)",
+  "app.settings.autoEvaluate.manual.description": "De extensie wacht op jou. Open een vacature en klik op \"Click to evaluate\" wanneer je een oordeel wilt. Alleen de vacatures die je echt interessant vindt kosten een credit, zodat je credits langer meegaan.",
+  "app.settings.autoEvaluate.auto.title": "Automatisch",
+  "app.settings.autoEvaluate.auto.description": "De extensie evalueert elke vacature die je opent na een korte aftelling die je kunt annuleren. Dit is sneller als je veel vacatures achter elkaar bekijkt, maar elke nieuwe vacature kost een credit, waardoor je credits sneller op zijn.",
+  "app.settings.autoEvaluate.note": "In beide modi is het openen van een vacaturepagina die je al hebt geëvalueerd gratis en wordt je opgeslagen oordeel weergegeven.",
+
 } as const satisfies MessageDictionary;

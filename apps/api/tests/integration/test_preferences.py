@@ -18,6 +18,7 @@ def test_a_user_without_saved_preferences_gets_the_defaults(logged_in):
         "direction": "ltr",
         "currency": "usd",
         "currency_symbol": "$",
+        "auto_evaluate": False,
     }
 
 

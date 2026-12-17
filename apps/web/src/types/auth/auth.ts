@@ -12,6 +12,7 @@ export type AppUser = Models.User<
         willingToRelocate?: boolean;
         theme?: string;
         language?: string;
+        autoEvaluate?: boolean;
         industryId?: string;
         industry?: string;
         jobId?: string;
