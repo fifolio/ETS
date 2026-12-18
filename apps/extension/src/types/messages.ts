@@ -3,6 +3,7 @@ export type BackgroundRequest =
   | { type: "auth-state" }
   | { type: "login"; email: string; password: string }
   | { type: "logout" }
+  | { type: "load-preferences" }
 
 export type BackgroundResponse<T> = { ok: true; data: T } | { ok: false; error: string }
 

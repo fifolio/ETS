@@ -37,4 +37,8 @@ export const en = {
     "ext.account.notRegistered": "Your email may not be verified yet. Verify it on the ETS website, then open this dialog again.",
     "ext.account.openDashboard": "Open your dashboard",
     "ext.account.logout": "Log out",
+    "ext.account.mode": "Evaluation mode: {mode}",
+    "ext.account.modeManual": "Manual",
+    "ext.account.modeAuto": "Automatic",
+    "ext.account.openSettings": "Change in settings",
 } as const satisfies MessageDictionary

@@ -7,6 +7,7 @@ import { useEscapeKey } from "~hooks/use-escape-key"
 import { useTranslate } from "~hooks/use-translate"
 import { useAuthStore } from "~stores/auth/auth-store"
 import { useDialogStore } from "~stores/dialog/dialog-store"
+import { usePreferencesStore } from "~stores/preferences/preferences-store"
 
 export const config: PlasmoCSConfig = {
   matches: ["https://*.linkedin.com/*", "https://*.indeed.com/*", "https://*.glassdoor.com/*"]
@@ -17,18 +18,21 @@ export default function EtsDialog() {
   const open = useDialogStore((state) => state.open)
   const close = useDialogStore((state) => state.close)
   const refresh = useAuthStore((state) => state.refresh)
+  const loadPreferences = usePreferencesStore((state) => state.load)
+  const direction = usePreferencesStore((state) => state.direction)
   useDialogCommands()
   useEscapeKey(open, close)
 
   useEffect(() => {
-    if (open) void refresh()
-  }, [open, refresh])
+    if (open) void refresh().then(loadPreferences)
+  }, [open, refresh, loadPreferences])
 
   if (!open) return null
 
   return (
     <div
       onClick={close}
+      dir={direction}
       style={{
         position: "fixed", inset: 0, zIndex: 2147483646,
         background: "rgba(0, 0, 0, 0.4)", display: "grid", placeItems: "center"

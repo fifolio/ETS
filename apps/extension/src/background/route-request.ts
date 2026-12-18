@@ -5,6 +5,8 @@ import { handleApiHealth } from "./handlers/api-health"
 import { handleAuthState } from "./handlers/auth-state"
 import { handleLogin } from "./handlers/login"
 import { handleLogout } from "./handlers/logout"
+import { handleLoadPreferences } from "./handlers/load-preferences"
+
 
 export function routeRequest(request: BackgroundRequest): Promise<BackgroundResponse<unknown>> {
   switch (request.type) {
@@ -14,6 +16,8 @@ export function routeRequest(request: BackgroundRequest): Promise<BackgroundResp
       return handleAuthState()
     case "login":
       return handleLogin(request.email, request.password)
+    case "load-preferences":
+      return handleLoadPreferences()
     case "logout":
       return handleLogout()
     default:

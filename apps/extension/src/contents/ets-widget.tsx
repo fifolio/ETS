@@ -4,9 +4,8 @@ import { useEffect } from "react"
 
 import { DASHBOARD_URL } from "~constants/env"
 import { useTranslate } from "~hooks/use-translate"
-import { sendToBackground } from "~lib/messaging/send-to-background"
+import { usePreferencesStore } from "~stores/preferences/preferences-store"
 import { useWidgetStore } from "~stores/widget/widget-store"
-import type { ApiHealthData } from "~types/messages"
 
 export const config: PlasmoCSConfig = {
   matches: ["https://*.linkedin.com/*", "https://*.indeed.com/*", "https://*.glassdoor.com/*"]
@@ -17,14 +16,14 @@ export default function EtsWidget() {
   const busy = useWidgetStore((state) => state.busy)
   const setBusy = useWidgetStore((state) => state.setBusy)
   const setPhase = useWidgetStore((state) => state.setPhase)
+  const loadPreferences = usePreferencesStore((state) => state.load)
 
   useEffect(() => {
-    void sendToBackground<ApiHealthData>({ type: "api-health" }).then((response) => {
-      console.log("[ETS] API health:", response)
+    void loadPreferences().then(() => {
       setBusy(false)
       setPhase("ready")
     })
-  }, [setBusy, setPhase])
+  }, [loadPreferences, setBusy, setPhase])
 
   return (
     <button

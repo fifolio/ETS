@@ -73,6 +73,21 @@ setup and makes the install appear under Settings, Extensions. Registration is r
 the dialog opens until it succeeds, for example once the user has verified their email. Brave
 reports itself as Chrome to extensions, so it is registered as Chrome.
 
+## Preferences
+
+After login, and each time the dialog opens, the worker reads `GET /preferences` and keeps a copy
+in `chrome.storage.local` (removed on logout), so the last known values work if the API can't be
+reached. The extension uses:
+
+| Value | Rule |
+|---|---|
+| Language | The account language, only if `src/i18n/messages` has a file for it; otherwise English |
+| Direction | Right to left only for `ar`, `fa`, `he` and `ur` when that language is in use |
+| Theme | `dark` or `light` (applied by the design step) |
+| Evaluation mode | `autoEvaluate`: only the boolean `true` means automatic, everything else is manual |
+
+The mode is chosen in the web app under Settings, Extensions. The extension has no settings of its own.
+
 ## Languages
 
 The extension follows the language saved in the user's account and has no language switcher.
