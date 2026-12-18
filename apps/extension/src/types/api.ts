@@ -3,6 +3,7 @@ export interface ApiRequestOptions {
   body?: unknown
   token?: string
   installId?: string
+  sessionSecret?: string
 }
 
 export interface ApiResult<T> {

@@ -10,8 +10,6 @@ Requirements: Node 20 or newer, and the ETS API running (see the root README).
 |---|---|
 | `PLASMO_PUBLIC_API_URL` | The ETS API, for example `http://localhost:8000` |
 | `PLASMO_PUBLIC_WEB_URL` | The web app, for example `http://localhost:3000` |
-| `PLASMO_PUBLIC_APPWRITE_ENDPOINT` | Your Appwrite endpoint |
-| `PLASMO_PUBLIC_APPWRITE_PROJECT_ID` | Your Appwrite project ID |
 
 These values end up inside the built extension, so never put a secret in them.
 
@@ -49,8 +47,7 @@ Imports use the `~` alias, which points to `src`. All types live in `types/`.
 
 ## Login
 
-The extension logs in through the ETS API, not directly through Appwrite, because the background
-worker runs on its own origin and has no `localStorage`.
+The extension logs in through the ETS API.
 
 | Endpoint | Purpose |
 |---|---|
@@ -62,6 +59,19 @@ The token is a normal Appwrite JWT and works as `Authorization: Bearer` on every
 session secret is kept in `chrome.storage.local`. The API needs the `sessions.write` and
 `users.write` scopes on its Appwrite key (see [appwrite-schema.md](appwrite-schema.md)).
 Passwords are never stored or logged.
+
+### What the extension stores
+
+| Where | What |
+|---|---|
+| `chrome.storage.local` | A random install ID (made once), and the session secret, the email and whether the install is registered |
+| Memory of the background worker | The short-lived token, replaced automatically before it expires |
+
+After the first login the worker calls `POST /extensions` with the install ID, the browser name and
+version, the OS and the extension version. This completes the extension step of the web app's
+setup and makes the install appear under Settings, Extensions. Registration is repeated each time
+the dialog opens until it succeeds, for example once the user has verified their email. Brave
+reports itself as Chrome to extensions, so it is registered as Chrome.
 
 ## Languages
 

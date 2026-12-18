@@ -1,4 +1,8 @@
-export type BackgroundRequest = { type: "api-health" }
+export type BackgroundRequest =
+  | { type: "api-health" }
+  | { type: "auth-state" }
+  | { type: "login"; email: string; password: string }
+  | { type: "logout" }
 
 export type BackgroundResponse<T> = { ok: true; data: T } | { ok: false; error: string }
 

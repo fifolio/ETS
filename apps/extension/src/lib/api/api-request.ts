@@ -1,3 +1,4 @@
+import { API_TIMEOUT_MS } from "~constants/api"
 import { API_URL } from "~constants/env"
 import type { ApiRequestOptions, ApiResult } from "~types/api"
 
@@ -6,11 +7,13 @@ export async function apiRequest<T>(path: string, options: ApiRequestOptions = {
   if (options.body !== undefined) headers["Content-Type"] = "application/json"
   if (options.token) headers.Authorization = `Bearer ${options.token}`
   if (options.installId) headers["X-ETS-Install-Id"] = options.installId
+  if (options.sessionSecret) headers["X-ETS-Session"] = options.sessionSecret
 
   const response = await fetch(`${API_URL}${path}`, {
     method: options.method ?? "GET",
     headers,
-    body: options.body === undefined ? undefined : JSON.stringify(options.body)
+    body: options.body === undefined ? undefined : JSON.stringify(options.body),
+    signal: AbortSignal.timeout(API_TIMEOUT_MS)
   })
 
   let data: T | null = null
