@@ -47,6 +47,22 @@ Imports use the `~` alias, which points to `src`. All types live in `types/`.
 - Clicking the toolbar icon sends `toggle-dialog` to the page, which opens the dialog. Where the
   extension doesn't run (a new tab, `chrome://` pages), the web app opens instead.
 
+## Login
+
+The extension logs in through the ETS API, not directly through Appwrite, because the background
+worker runs on its own origin and has no `localStorage`.
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /extension-auth/login` | Email and password in, session secret and short-lived token out |
+| `POST /extension-auth/token` | Session secret in the `X-ETS-Session` header, new token out |
+| `POST /extension-auth/logout` | Ends the session |
+
+The token is a normal Appwrite JWT and works as `Authorization: Bearer` on every endpoint. The
+session secret is kept in `chrome.storage.local`. The API needs the `sessions.write` and
+`users.write` scopes on its Appwrite key (see [appwrite-schema.md](appwrite-schema.md)).
+Passwords are never stored or logged.
+
 ## Languages
 
 The extension follows the language saved in the user's account and has no language switcher.

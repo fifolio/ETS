@@ -384,7 +384,8 @@ Create a key under **Overview → Integrations → API keys**, named `ets-api`, 
 | `rows.read` | Reading CVs, evaluation history, extension registrations, and job board suggestions |
 | `rows.write` | Saving CVs, evaluation results, extension registrations, and job board suggestions |
 | `users.read` | List and read user accounts |
-| `users.write` | Update user labels and delete expired accounts |
+| `users.write` | Update user labels, delete expired accounts, and issue session-bound extension JWTs |
+| `sessions.write` | Creating the browser extension's login session |
 
 Grant more scopes only if the API reports a missing scope. Treat this key as a secret: it belongs in the root `.env` file only, and must never be committed or used in client-side code.
 

@@ -32,6 +32,7 @@ from app.routers.extensions import list_extensions, register, revoke_extension
 from app.routers.feedback import eligibility, submit
 from app.routers.job_boards import mine
 from app.routers.job_boards import public as job_boards_public
+from app.routers.extension_auth import login, logout, token
 
 app = FastAPI(
     title=metadata.APP_TITLE,
@@ -85,3 +86,6 @@ app.include_router(credit_history.router)
 app.include_router(payments.router)
 app.include_router(subscription_status.router)
 app.include_router(notifications.router)
+app.include_router(login.router)
+app.include_router(token.router)
+app.include_router(logout.router)
