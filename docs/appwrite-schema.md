@@ -166,6 +166,12 @@ Indexes:
 
 The indexes support subscription lookups, the expiry job, and monthly Students credit renewals.
 
+For an existing project, make sure the `plan` enum allows the current values `students`,
+`careershift`, and `urgent`. Older projects may still allow `explore`, `nextmove`, and `urgent`;
+add the current values before deploying the API. Keep legacy values allowed until any existing
+rows using them have been migrated. Otherwise, initializing credits for a new user fails when the
+API creates their `students` subscription row.
+
 ### Table `credit_balances`
 
 Stores one credit balance row per user. Use the user's Appwrite account ID as the row ID.
