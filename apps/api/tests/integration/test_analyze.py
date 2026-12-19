@@ -176,7 +176,9 @@ def test_the_previous_evaluation_check_uses_the_user_and_the_url_of_the_request(
 
 def test_analyze_without_cv_returns_404(monkeypatch):
     monkeypatch.setattr("app.routers.analyze.get_cv", lambda user_id: None)
-    assert client.post("/analyze", json=VALID_PAYLOAD).status_code == 404
+    response = client.post("/analyze", json=VALID_PAYLOAD)
+    assert response.status_code == 404
+    assert response.json()["code"] == "cv_missing"
 
 
 def test_analyze_rejects_short_job_text():
@@ -242,6 +244,7 @@ def test_an_install_that_was_removed_is_refused(monkeypatch, stored_cv):
 
     assert response.status_code == 403
     assert "removed" in response.json()["detail"]
+    assert response.json()["code"] == "extension_removed"
 
 
 def test_a_registered_install_is_accepted(monkeypatch, stored_cv):
@@ -275,6 +278,7 @@ def test_a_page_outside_the_users_job_boards_is_refused(monkeypatch, stored_cv):
 
     assert response.status_code == 403
     assert "job board" in response.json()["detail"]
+    assert response.json()["code"] == "job_board_not_enabled"
     assert calls == []
 
 
@@ -309,6 +313,7 @@ def test_out_of_credits_returns_402_without_calling_the_model(monkeypatch, store
 
     assert response.status_code == 402
     assert "out of credits" in response.json()["detail"]
+    assert response.json()["code"] == "out_of_credits"
     assert calls == []
 
 

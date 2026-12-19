@@ -33,6 +33,7 @@ from app.routers.feedback import eligibility, submit
 from app.routers.job_boards import mine
 from app.routers.job_boards import public as job_boards_public
 from app.routers.extension_auth import login, logout, token
+from app.routers.evaluations import lookup_evaluation
 
 app = FastAPI(
     title=metadata.APP_TITLE,
@@ -89,3 +90,4 @@ app.include_router(notifications.router)
 app.include_router(login.router)
 app.include_router(token.router)
 app.include_router(logout.router)
+app.include_router(lookup_evaluation.router)

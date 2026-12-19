@@ -16,7 +16,8 @@ Never invent skills.
 - Score 0-100 for how well the CV fits the job's real requirements.
 - Separate must-have requirements from nice-to-haves.
 Missing a must-have hurts more.
-- Report red flags in the job post itself:
+- Report red flags in the job post itself, never about the candidate and never a
+mismatch between the CV and the job:
 impossible experience (more years than the technology has existed,
 like 10 years of generative AI),
 unrelated skills piled into one role,

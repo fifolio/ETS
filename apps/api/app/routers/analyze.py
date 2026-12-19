@@ -2,11 +2,13 @@ import logging
 from datetime import UTC, datetime
 from typing import Annotated
 
-from fastapi import APIRouter, Header, HTTPException
+from fastapi import APIRouter, Header
 
 from app.chains.analyze import analyze
+from app.exceptions.api_error import ApiError
 from app.schemas.analyze_request import AnalyzeRequest
 from app.schemas.analyze_response import AnalyzeResponse
+from app.schemas.error_code import ErrorCode
 from app.schemas.error_response import ErrorResponse
 from app.services.credits.ensure_credit_account import ensure_credit_account
 from app.services.credits.refund_credits import refund_credits
@@ -59,18 +61,20 @@ def analyze_job(
 
     cv = get_cv(user.id)
     if cv is None:
-        raise HTTPException(status_code=404, detail="Upload your CV before evaluating a job.")
+        raise ApiError(404, "Upload your CV before evaluating a job.", ErrorCode.CV_MISSING)
 
     if install_id and find_extension_id(user.id, install_id) is None:
-        raise HTTPException(
-            status_code=403,
-            detail="This extension was removed from your account. Log in again.",
+        raise ApiError(
+            403,
+            "This extension was removed from your account. Log in again.",
+            ErrorCode.EXTENSION_REMOVED,
         )
 
     if not is_job_url_allowed(user, payload.job_url):
-        raise HTTPException(
-            status_code=403,
-            detail="This job board isn't enabled for your account. Check Settings, Job boards.",
+        raise ApiError(
+            403,
+            "This job board isn't enabled for your account. Check Settings, Job boards.",
+            ErrorCode.JOB_BOARD_NOT_ENABLED,
         )
 
     previous = find_previous_evaluation(user.id, payload.job_url)
@@ -81,9 +85,10 @@ def analyze_job(
     ensure_credit_account(user.id, datetime.now(UTC))
     reserved = reserve_credits(user.id)
     if reserved is None:
-        raise HTTPException(
-            status_code=402,
-            detail="You are out of credits. Buy a top-up or upgrade your plan.",
+        raise ApiError(
+            402,
+            "You are out of credits. Buy a top-up or upgrade your plan.",
+            ErrorCode.OUT_OF_CREDITS,
         )
 
     try:
@@ -91,12 +96,12 @@ def analyze_job(
     except RuntimeError as exc:
         refund_credits(user.id, reserved)
         logger.error("AI service is not configured: %s", exc)
-        raise HTTPException(status_code=503, detail="The AI service is unavailable.") from exc
+        raise ApiError(503, "The AI service is unavailable.", ErrorCode.AI_UNAVAILABLE) from exc
     except Exception as exc:
         refund_credits(user.id, reserved)
         logger.exception("Analysis failed")
-        raise HTTPException(
-            status_code=502, detail="The AI model failed to respond. Please try again."
+        raise ApiError(
+            502, "The AI model failed to respond. Please try again.", ErrorCode.AI_FAILED
         ) from exc
 
     record_evaluation(

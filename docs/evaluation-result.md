@@ -22,3 +22,10 @@ The model only writes the score, so the score and the verdict can never contradi
 
 New fields are added with defaults, so results saved earlier keep loading. An evaluation saved
 before version 2 has empty `strengths` and `gaps` and `unknown` fit values.
+
+## Looking up a stored result
+
+`GET /evaluations/lookup?url=<job page address>` returns `{"found": false}` or
+`{"found": true, "result": {...}}`, where `result` is the stored evaluation with
+`already_evaluated: true`. It never calls the AI and never uses a credit. The address is matched
+like in `/analyze`: tracking parameters and a trailing slash are ignored.
