@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest"
+import { Window } from "happy-dom"
 
 import { findJobPage } from "~lib/jobs/find-job-page"
 
@@ -51,6 +52,64 @@ describe("Indeed", () => {
 })
 
 describe("Glassdoor", () => {
+  it("detects changed displayed job content when the search URL stays the same", () => {
+    const window = new Window()
+    const url = "https://www.glassdoor.com/Job/dallas-financial-analyst-jobs-SRCH_IL.0,6_IC1139977_KO7,24.htm"
+    const description =
+      "This role supports financial planning, forecasting, reporting, and analysis. ".repeat(5)
+    window.document.body.innerHTML = `
+      <div data-test="job-details-header"><h1>Financial Analyst</h1></div>
+      <div data-test="employer-name">First Company</div>
+      <div data-test="jobDescriptionContent">${description}</div>
+    `
+    const first = findJobPage(url, window.document)
+
+    window.document.querySelector("h1")!.textContent = "Senior Financial Analyst"
+    window.document.querySelector("[data-test='employer-name']")!.textContent = "Second Company"
+    window.document.querySelector("[data-test='jobDescriptionContent']")!.textContent =
+      `${description} Additional responsibilities for the new role.`
+    const second = findJobPage(url, window.document)
+
+    expect(first?.url).not.toBe(second?.url)
+    expect(first?.jobId).not.toBe(second?.jobId)
+  })
+
+  it("tracks the selected listing when the search URL keeps the jl parameter", () => {
+    const window = new Window()
+    const url = "https://www.glassdoor.com/Job/dalton-marketing-jobs-SRCH_IL.0,6.htm?jl=1010000000001"
+    window.document.body.innerHTML = `
+      <article data-job-id="1010000000002" class="selected">
+        <a href="/job-listing/second-role.htm?jl=1010000000002">Second role</a>
+      </article>
+    `
+
+    expect(findJobPage(url, window.document)).toEqual({
+      board: "glassdoor",
+      jobId: "1010000000002",
+      url: "https://www.glassdoor.com/job-listing/j?jl=1010000000002"
+    })
+  })
+
+  it("reads the selected listing from a search page", () => {
+    const window = new Window()
+    window.document.body.innerHTML = `
+      <a aria-selected="true" href="/partner/jobListing.htm?jl=1010304892513&jobListingId=1010304892513">
+        Marketing Specialist
+      </a>
+    `
+
+    expect(
+      findJobPage(
+        "https://www.glassdoor.com/Job/dalton-marketing-jobs-SRCH_IL.0,6_IC1155803_KO7,16.htm",
+        window.document
+      )
+    ).toEqual({
+      board: "glassdoor",
+      jobId: "1010304892513",
+      url: "https://www.glassdoor.com/job-listing/j?jl=1010304892513"
+    })
+  })
+
   it("keeps a listing page's own address and drops the other parameters", () => {
     const path = "/job-listing/software-engineering-manager-spang-company-JV_IC1145800_KO0,28_KE29,42.htm"
     expect(findJobPage(`https://www.glassdoor.com${path}?jl=1010205632661&utm_source=x`)).toEqual({

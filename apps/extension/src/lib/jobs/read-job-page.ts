@@ -7,7 +7,7 @@ import { composeJobText } from "./compose-job-text"
 import { firstMatch } from "./first-match"
 import { toSingleLine } from "./to-single-line"
 
-export function readJobPage(board: JobBoardId, root: Document = document): JobPageContent | null {
+export function readJobPage(board: JobBoardId, root: ParentNode = document): JobPageContent | null {
   const selectors = JOB_SELECTORS[board]
   const description = firstMatch(root, selectors.description, MIN_DESCRIPTION_LENGTH)
   if (!description) return null

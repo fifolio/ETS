@@ -1,13 +1,29 @@
+import type { EvaluationErrorCode, EvaluationResult } from "./evaluation"
+
+export type ProgressPhase = "collecting" | "analyzing" | "evaluating"
+
 export type EvaluationPhase =
-  | "init" | "ready" | "collecting" | "analyzing" | "evaluating" | "verdict" | "error"
+  | "init" // loading
+  | "idle" // not a job page
+  | "ready" // manual mode, waiting for a click
+  | "countdown" // automatic mode, about to evaluate
+  | "verdict"
+  | "error"
+  | ProgressPhase
 
 export interface WidgetState {
   phase: EvaluationPhase
-  /** True while the Init Circle's border light should run. */
-  busy: boolean
+  error: EvaluationErrorCode | null
+  result: EvaluationResult | null
+  seconds: number
 }
 
 export interface WidgetActions {
-  setPhase: (phase: EvaluationPhase) => void
-  setBusy: (busy: boolean) => void
+  showInit: () => void
+  showIdle: () => void
+  showReady: () => void
+  showCountdown: (seconds: number) => void
+  showProgress: (phase: ProgressPhase) => void
+  showVerdict: (result: EvaluationResult) => void
+  showError: (error: EvaluationErrorCode) => void
 }

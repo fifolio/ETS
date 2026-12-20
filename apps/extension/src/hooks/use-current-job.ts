@@ -6,12 +6,14 @@ import { sameJob } from "~lib/jobs/same-job"
 import type { JobPageRef } from "~types/job"
 
 export function useCurrentJob(): JobPageRef | null {
-  const [job, setJob] = useState<JobPageRef | null>(() => findJobPage(window.location.href))
+  const [job, setJob] = useState<JobPageRef | null>(() =>
+    findJobPage(window.location.href, document)
+  )
 
   useEffect(() => {
     const check = () =>
       setJob((previous) => {
-        const next = findJobPage(window.location.href)
+        const next = findJobPage(window.location.href, document)
         return sameJob(previous, next) ? previous : next
       })
     const timer = window.setInterval(check, URL_POLL_MS)

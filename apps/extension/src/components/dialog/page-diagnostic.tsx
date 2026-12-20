@@ -21,7 +21,7 @@ export function PageDiagnostic() {
     setReport("")
     const content = await waitForJobContent(job.board, {
       previousText: "",
-      isCurrent: () => findJobPage(window.location.href)?.url === job.url
+      isCurrent: () => findJobPage(window.location.href, document)?.url === job.url
     })
     setReport(
       content

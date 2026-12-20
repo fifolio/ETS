@@ -62,4 +62,5 @@ export const en = {
     "ext.lab.size": "Outline characters:",
     "ext.lab.truncated": "The outline was cut at the size limit.",
     "ext.lab.urlChanges": "Address changes:",
+    "ext.verdict.unreachable": "Can't reach ETS. Try again",
 } as const satisfies MessageDictionary

@@ -84,10 +84,10 @@ canonical address, so the same job always has the same address whatever search i
 |---|---|
 | LinkedIn | `https://www.linkedin.com/jobs/view/<id>/` (from the path, or `currentJobId` on search pages) |
 | Indeed | `https://<host>/viewjob?jk=<id>` (from `jk`, or `vjk` on search pages) |
-| Glassdoor | the `/job-listing/...?jl=<id>` page, or `https://<host>/job-listing/j?jl=<id>` from a search page |
+| Glassdoor | the `/job-listing/...?jl=<id>` page; search pages use the displayed job's ID when available, or a content fingerprint when the page keeps a static URL |
 
-Sites such as LinkedIn change the page without reloading it, so the address is checked every
-500 ms.
+Sites such as LinkedIn and Glassdoor change the page without reloading it, so the address or
+displayed Glassdoor job content is checked every 500 ms.
 
 **Reading.** `src/constants/job-selectors.ts` lists, per board, the CSS selectors for the title, the
 company and the description. The first match wins. If no description is found, nothing is read and
@@ -100,6 +100,36 @@ read. If the read fails, it lists how many elements each selector matched. Fix t
 `job-selectors.ts`.
 
 Tests: `npm test`.
+
+## Evaluating
+
+The widget's state machine is `src/stores/widget/widget-store.ts`; the flow that drives it is
+`src/lib/evaluation/`. It starts again for every job the user opens (and when they click an error).
+
+| Phase | Shown | Next |
+|---|---|---|
+| `init` | nothing | the first job check |
+| `idle` | Open a job post to evaluate | the user opens a job |
+| `collecting` | Collecting data... | stored verdict, `ready` or `countdown` |
+| `ready` | Click to evaluate | click: read and analyze (manual mode) |
+| `countdown` | Evaluating in 3... | read and analyze, or `ready` if the user clicks (automatic mode) |
+| `analyzing`, `evaluating` | Analyzing the job... / Evaluating your match... | `verdict` or `error` |
+| `verdict` | APPLY or PASS | the user opens another job |
+| `error` | a short message | a click restarts the flow |
+
+1. `GET /evaluations/lookup` first. A stored verdict is shown at once: free, no AI.
+2. Otherwise manual mode waits for a click and automatic mode counts down 3 seconds. The mode is
+   re-read on every job change, so a change in the web app applies at once.
+3. The page is read with the stale-text guard (see Reading job pages). If it can't be read,
+   nothing is sent and no credit is used.
+4. `POST /analyze` with the canonical address, the title and the text, plus the install ID.
+
+Each run has a number. Opening another job makes every answer of the old run ignored.
+
+All API calls are made by the worker, which turns the API's error `code` (docs/errors.md) into one
+of: `logged-out`, `out-of-credits`, `board-not-in-plan`, `setup-unfinished`, `cannot-read`,
+`reload-needed`, `unreachable`, `failed`. If `/analyze` answers `extension_removed`, the worker
+registers the install again and retries once.
 
 ### Selector lab (development builds)
 
