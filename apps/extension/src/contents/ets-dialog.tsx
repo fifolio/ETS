@@ -8,6 +8,9 @@ import { useTranslate } from "~hooks/use-translate"
 import { useAuthStore } from "~stores/auth/auth-store"
 import { useDialogStore } from "~stores/dialog/dialog-store"
 import { usePreferencesStore } from "~stores/preferences/preferences-store"
+import { PageDiagnostic } from "~components/dialog/page-diagnostic"
+import { SelectorLab } from "~components/dialog/selector-lab"
+
 
 export const config: PlasmoCSConfig = {
   matches: ["https://*.linkedin.com/*", "https://*.indeed.com/*", "https://*.glassdoor.com/*"]
@@ -52,6 +55,12 @@ export default function EtsDialog() {
           {t("ext.dialog.title")}
         </h1>
         <DialogContent />
+        {process.env.NODE_ENV !== "production" && (
+          <>
+            <PageDiagnostic />
+            <SelectorLab />
+          </>
+        )}
         <button type="button" onClick={close}>
           {t("ext.dialog.close")}
         </button>

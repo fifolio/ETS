@@ -73,6 +73,53 @@ setup and makes the install appear under Settings, Extensions. Registration is r
 the dialog opens until it succeeds, for example once the user has verified their email. Brave
 reports itself as Chrome to extensions, so it is registered as Chrome.
 
+## Reading job pages
+
+The extension only reads a page that is a single job. It never sends a page it can't identify.
+
+**Detection.** `src/lib/jobs` turns the page address into the job's board and ID, and a
+canonical address, so the same job always has the same address whatever search it was opened from:
+
+| Board | Canonical address |
+|---|---|
+| LinkedIn | `https://www.linkedin.com/jobs/view/<id>/` (from the path, or `currentJobId` on search pages) |
+| Indeed | `https://<host>/viewjob?jk=<id>` (from `jk`, or `vjk` on search pages) |
+| Glassdoor | the `/job-listing/...?jl=<id>` page, or `https://<host>/job-listing/j?jl=<id>` from a search page |
+
+Sites such as LinkedIn change the page without reloading it, so the address is checked every
+500 ms.
+
+**Reading.** `src/constants/job-selectors.ts` lists, per board, the CSS selectors for the title, the
+company and the description. The first match wins. If no description is found, nothing is read and
+no credit is used. A text is accepted only when it differs from the previous job's text and is
+the same on two reads in a row, so a job that is still loading is never mixed with the old one.
+
+**When a board changes its layout.** Run `npm run dev`, open a job page, click the toolbar icon
+and use the Developer tools panel (dev builds only). It shows the detected job and the text that was
+read. If the read fails, it lists how many elements each selector matched. Fix the selectors in
+`job-selectors.ts`.
+
+Tests: `npm test`.
+
+### Selector lab (development builds)
+
+Boards change their layout, and some (LinkedIn) generate their class names, so selectors need
+regular maintenance. The Selector lab, in the Developer tools of the dialog, finds the right ones.
+It works on any job board, listed or not.
+
+1. Open a job and click **Capture this job**.
+2. Open a different job on the same board (close the dialog with Esc, click another job, wait for
+   it to load) and click **Compare with the captured job**.
+
+The extension compares the two pages in the browser and prints a compact outline of only the
+elements whose text changed: the job's title, company and description with their wrapper tags.
+Menus, footers and ads are left out. It also lists which part of the address changed between the
+two jobs, which is the job ID. The first capture is kept in `chrome.storage.local`, so it survives
+a full page reload.
+
+To add a board, run the lab on it, then add its selectors to `src/constants/job-selectors.ts`
+and its address rule to `src/lib/jobs`.
+
 ## Preferences
 
 After login, and each time the dialog opens, the worker reads `GET /preferences` and keeps a copy

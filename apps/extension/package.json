@@ -5,17 +5,22 @@
   "description": "Know in seconds if a job post is worth your time.",
   "private": true,
   "manifest": {
-    "permissions": ["storage"],
+    "permissions": [
+      "storage"
+    ],
     "host_permissions": [
       "http://localhost:8000/*",
       "https://*.app.github.dev/*"
     ],
-    "action": { "default_title": "ETS" }
+    "action": {
+      "default_title": "ETS"
+    }
   },
   "scripts": {
     "dev": "plasmo dev",
     "build": "plasmo build",
     "package": "plasmo package",
+    "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "overrides": {
@@ -33,7 +38,9 @@
     "@types/node": "^26.6.12",
     "@types/react": "^18.3.33",
     "@types/react-dom": "^18.3.7",
+    "happy-dom": "^21.0.4",
     "prettier": "^3.10.3",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
   }
 }
