@@ -1,6 +1,8 @@
 import type { EvaluationErrorCode, EvaluationResult } from "./evaluation"
 
 export type ProgressPhase = "collecting" | "analyzing" | "evaluating"
+export type PillTone = "neutral" | "busy" | "apply" | "pass" | "attention" | "error"
+export type ScoreTone = "good" | "warn" | "bad"
 
 export type EvaluationPhase =
   | "init" // loading

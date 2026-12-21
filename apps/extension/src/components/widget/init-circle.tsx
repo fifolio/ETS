@@ -1,23 +1,25 @@
-import logo from "data-base64:../../../assets/ets-logo.svg"
+import darkIcon from "data-base64:../../../assets/ets-icon-dark.svg"
+import lightIcon from "data-base64:../../../assets/ets-icon-light.svg"
 
 import { DASHBOARD_URL } from "~constants/env"
 import { useTranslate } from "~hooks/use-translate"
+import { usePreferencesStore } from "~stores/preferences/preferences-store"
 
-/** The ETS logo. The running light while `busy` arrives with the design in 10g. */
+/** The ETS logo. A light runs around its border while `busy`. */
 export function InitCircle({ busy }: { busy: boolean }) {
   const t = useTranslate()
+  const theme = usePreferencesStore((state) => state.theme)
   return (
     <button
       type="button"
-      aria-label={t("ext.init.openDashboard")}
+      className="ets-init"
       data-busy={busy}
-      onClick={() => window.open(DASHBOARD_URL, "_blank", "noopener")}
-      style={{
-        width: 48, height: 48, padding: 0, borderRadius: "50%", background: "#fff",
-        cursor: "pointer", display: "grid", placeItems: "center",
-        border: busy ? "2px dashed #888" : "2px solid #ccc"
-      }}>
-      <img src={logo} width={32} height={32} alt="" />
+      aria-label={t("ext.init.openDashboard")}
+      onClick={() => window.open(DASHBOARD_URL, "_blank", "noopener")}>
+      <span className="ets-init__light" />
+      <span className="ets-init__face">
+        <img src={theme === "dark" ? darkIcon : lightIcon} alt="" />
+      </span>
     </button>
   )
 }

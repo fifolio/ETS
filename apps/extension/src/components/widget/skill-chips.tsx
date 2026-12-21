@@ -4,19 +4,18 @@ import type { MessageKey } from "~types/i18n"
 interface Props {
   titleKey: MessageKey
   skills: string[]
+  tone: "good" | "bad"
 }
 
-export function SkillChips({ titleKey, skills }: Props) {
+export function SkillChips({ titleKey, skills, tone }: Props) {
   const t = useTranslate()
   if (skills.length === 0) return null
   return (
-    <section>
+    <section className="ets-section">
       <h3>{t(titleKey)}</h3>
-      <ul style={{ display: "flex", flexWrap: "wrap", gap: 6, listStyle: "none", padding: 0, margin: 0 }}>
+      <ul className="ets-chips" data-tone={tone}>
         {skills.map((skill) => (
-          <li key={skill} style={{ border: "1px solid #ccc", borderRadius: 12, padding: "2px 10px" }}>
-            {skill}
-          </li>
+          <li key={skill}>{skill}</li>
         ))}
       </ul>
     </section>

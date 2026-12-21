@@ -1,5 +1,5 @@
 import { OPEN_DIALOG_EVENT } from "~constants/page-events"
-import { DASHBOARD_URL } from "~constants/env"
+import { DASHBOARD_URL, SETTINGS_URL } from "~constants/env"
 import { announce } from "~lib/events/announce"
 import type { ErrorAction } from "~types/evaluation"
 import type { JobPageRef } from "~types/job"
@@ -16,6 +16,9 @@ export function runErrorAction(action: ErrorAction, job: JobPageRef): void {
       break
     case "dashboard":
       window.open(DASHBOARD_URL, "_blank", "noopener")
+      break
+    case "settings":
+      window.open(SETTINGS_URL, "_blank", "noopener")
       break
     case "reload":
       window.location.reload()

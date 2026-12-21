@@ -1,0 +1,165 @@
+/* Init Circle: the logo, with a light that runs around its border while busy. */
+.ets-init {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  width: var(--ets-size);
+  height: var(--ets-size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ets-border);
+  box-shadow: var(--ets-shadow);
+  cursor: pointer;
+  animation: ets-init-in 0.35s var(--ets-ease) both;
+}
+
+.ets-init__light {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  opacity: 0;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 200deg,
+    var(--ets-light-a) 290deg,
+    var(--ets-light-b) 350deg,
+    transparent 360deg
+  );
+  transition: opacity 0.25s ease;
+}
+
+.ets-init[data-busy="true"] .ets-init__light {
+  opacity: 1;
+  animation: ets-run 1.2s linear infinite;
+}
+
+.ets-init__face {
+  position: absolute;
+  inset: 3px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ets-bg);
+}
+
+.ets-init__face img {
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+
+/* Verdict Circle and Reasoning Circle: pills that slide out from behind the circle before them. */
+.ets-pill {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--ets-pill-height);
+  padding: 0 18px;
+  border: 1px solid var(--ets-border);
+  border-radius: 999px;
+  background: var(--ets-bg);
+  box-shadow: var(--ets-shadow);
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  cursor: default;
+  animation: ets-slide-out 0.32s var(--ets-ease) 0.05s both;
+}
+
+.ets-pill,
+.ets-pill:disabled {
+  color: var(--pill-fg, var(--ets-fg));
+}
+
+.ets-pill__text {
+  position: relative;
+  display: inline-block;
+  font-weight: inherit;
+  animation: ets-text-in 0.22s ease both;
+}
+
+.ets-pill:not(:disabled) {
+  cursor: pointer;
+}
+
+.ets-pill__link {
+  color: var(--ets-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ets-root[data-theme="dark"] .ets-pill__board-not-in-plan {
+  color: #ffeaa7;
+}
+
+.ets-root[data-theme="dark"] .ets-pill__link {
+  color: #fff;
+}
+
+.ets-pill[data-tone="neutral"] {
+  --pill-fg: var(--ets-fg);
+}
+
+.ets-pill[data-tone="busy"] {
+  --pill-fg: var(--ets-fg);
+}
+
+.ets-pill[data-tone="busy"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, var(--ets-shimmer) 50%, transparent 70%);
+  background-size: 220% 100%;
+  animation: ets-shimmer 1.6s linear infinite;
+}
+
+.ets-pill[data-tone="apply"],
+.ets-pill[data-tone="pass"] {
+  --pill-fg: #ffffff;
+  border-color: transparent;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.ets-pill[data-tone="apply"] {
+  background: var(--ets-apply);
+}
+
+.ets-pill[data-tone="pass"] {
+  background: var(--ets-pass);
+}
+
+.ets-pill[data-tone="attention"] {
+  --pill-fg: var(--ets-warn);
+  border-color: var(--ets-warn);
+  background: var(--ets-warn-bg);
+}
+
+.ets-pill[data-tone="error"] {
+  --pill-fg: var(--ets-bad);
+  border-color: var(--ets-bad);
+  background: var(--ets-bad-bg);
+}
+
+.ets-pill--ghost {
+  z-index: 1;
+  font-size: 13px;
+  font-weight: 650;
+  animation-name: ets-slide-out-small;
+}
+
+.ets-pill--ghost[aria-expanded="true"] {
+  --pill-fg: var(--ets-accent);
+  border-color: var(--ets-accent);
+}

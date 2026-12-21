@@ -151,6 +151,21 @@ The widget and the dialog are separate content scripts that share the page's `wi
 talk with page events (`src/constants/page-events.ts`): the widget asks the dialog to open, and
 the dialog announces a login or logout so the widget evaluates again.
 
+### Styling
+
+The widget's CSS is in `src/styles/` (`tokens.css` for colours, sizes and the light and dark themes,
+`circles.css`, `box.css`, `motion.css`). `src/lib/widget/get-widget-style.ts` injects it into the
+widget's shadow root, and `.ets-root` resets inherited styles so a job site's CSS can't change it.
+
+- **Themes:** the account's theme is set as `data-theme` on `.ets-root`. To change a colour, edit its
+  variable in `tokens.css`, in both themes.
+- **Right to left:** the circles stay at the bottom left. The text and the Reasoning Box get `dir`
+  from the account's language, and the box uses logical properties (`border-inline-start`).
+- **Motion:** every animation is in `motion.css`. With the system's "reduce motion" setting on,
+  animations are cut to nothing and the busy light becomes a static coloured ring.
+- **Colour rules:** `toneForState` colours the Verdict Circle, `scoreTone` colours the gauge (green from
+  60, the API's apply threshold).
+
 ### Selector lab (development builds)
 
 Boards change their layout, and some (LinkedIn) generate their class names, so selectors need

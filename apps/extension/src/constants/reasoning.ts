@@ -14,3 +14,9 @@ export const FIT_LEVEL_KEYS: Record<FitLevel, MessageKey> = {
   poor: "ext.reasoning.level.poor",
   unknown: "ext.reasoning.level.unknown"
 }
+
+/** 2π × 42: the radius of the gauge circle in match-gauge.tsx (also in box.css). */
+export const GAUGE_CIRCUMFERENCE = 263.9
+/** The API's apply threshold (SMASH_MIN_SCORE). */
+export const GOOD_SCORE_MIN = 75
+export const WARN_SCORE_MIN = 40

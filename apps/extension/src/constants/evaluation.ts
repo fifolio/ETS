@@ -41,10 +41,15 @@ export const ERROR_BY_STATUS: Record<number, EvaluationErrorCode> = {
 export const ERROR_ACTION: Record<EvaluationErrorCode, ErrorAction> = {
   "logged-out": "login",
   "out-of-credits": "dashboard",
-  "board-not-in-plan": "dashboard",
+  "board-not-in-plan": "settings",
   "setup-unfinished": "dashboard",
   "cannot-read": "retry",
   "reload-needed": "reload",
   unreachable: "retry",
   failed: "retry"
 }
+
+/** Errors the user can fix with a click: shown in amber instead of red. */
+export const ATTENTION_ERRORS: ReadonlySet<EvaluationErrorCode> = new Set([
+  "logged-out", "out-of-credits", "board-not-in-plan", "setup-unfinished"
+])
