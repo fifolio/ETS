@@ -1,5 +1,5 @@
+// @vitest-environment happy-dom
 import { describe, expect, it } from "vitest"
-import { Window } from "happy-dom"
 
 import { findJobPage } from "~lib/jobs/find-job-page"
 
@@ -53,37 +53,35 @@ describe("Indeed", () => {
 
 describe("Glassdoor", () => {
   it("detects changed displayed job content when the search URL stays the same", () => {
-    const window = new Window()
     const url = "https://www.glassdoor.com/Job/dallas-financial-analyst-jobs-SRCH_IL.0,6_IC1139977_KO7,24.htm"
     const description =
       "This role supports financial planning, forecasting, reporting, and analysis. ".repeat(5)
-    window.document.body.innerHTML = `
+    document.body.innerHTML = `
       <div data-test="job-details-header"><h1>Financial Analyst</h1></div>
       <div data-test="employer-name">First Company</div>
       <div data-test="jobDescriptionContent">${description}</div>
     `
-    const first = findJobPage(url, window.document)
+    const first = findJobPage(url, document)
 
-    window.document.querySelector("h1")!.textContent = "Senior Financial Analyst"
-    window.document.querySelector("[data-test='employer-name']")!.textContent = "Second Company"
-    window.document.querySelector("[data-test='jobDescriptionContent']")!.textContent =
+    document.querySelector("h1")!.textContent = "Senior Financial Analyst"
+    document.querySelector("[data-test='employer-name']")!.textContent = "Second Company"
+    document.querySelector("[data-test='jobDescriptionContent']")!.textContent =
       `${description} Additional responsibilities for the new role.`
-    const second = findJobPage(url, window.document)
+    const second = findJobPage(url, document)
 
     expect(first?.url).not.toBe(second?.url)
     expect(first?.jobId).not.toBe(second?.jobId)
   })
 
   it("tracks the selected listing when the search URL keeps the jl parameter", () => {
-    const window = new Window()
     const url = "https://www.glassdoor.com/Job/dalton-marketing-jobs-SRCH_IL.0,6.htm?jl=1010000000001"
-    window.document.body.innerHTML = `
+    document.body.innerHTML = `
       <article data-job-id="1010000000002" class="selected">
         <a href="/job-listing/second-role.htm?jl=1010000000002">Second role</a>
       </article>
     `
 
-    expect(findJobPage(url, window.document)).toEqual({
+    expect(findJobPage(url, document)).toEqual({
       board: "glassdoor",
       jobId: "1010000000002",
       url: "https://www.glassdoor.com/job-listing/j?jl=1010000000002"
@@ -91,8 +89,7 @@ describe("Glassdoor", () => {
   })
 
   it("reads the selected listing from a search page", () => {
-    const window = new Window()
-    window.document.body.innerHTML = `
+    document.body.innerHTML = `
       <a aria-selected="true" href="/partner/jobListing.htm?jl=1010304892513&jobListingId=1010304892513">
         Marketing Specialist
       </a>
@@ -101,7 +98,7 @@ describe("Glassdoor", () => {
     expect(
       findJobPage(
         "https://www.glassdoor.com/Job/dalton-marketing-jobs-SRCH_IL.0,6_IC1155803_KO7,16.htm",
-        window.document
+        document
       )
     ).toEqual({
       board: "glassdoor",

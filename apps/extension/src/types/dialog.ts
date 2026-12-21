@@ -3,6 +3,7 @@ export interface DialogState {
 }
 
 export interface DialogActions {
+  show: () => void
   toggle: () => void
   close: () => void
 }

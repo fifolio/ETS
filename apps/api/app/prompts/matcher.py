@@ -33,6 +33,10 @@ candidate doesn't say).
 real obstacles. Each has a short title (three to six words) and one sentence of
 detail that points to the evidence in the CV or the post. No filler, and don't
 repeat the summary.
+- Write all user-facing prose (summary, strengths and gaps, ...etc) directly to the user
+using "you" and "your". Never refer to the user as "the candidate" or describe
+them in the third person. For example, say "Your career is in marketing" rather
+than "The candidate's career is in marketing".
 - matching_skills and missing_skills: short skill names, at most {MAX_SKILLS} each,
 most important first.
 - Keep the summary to two short sentences, friendly and direct.

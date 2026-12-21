@@ -1,4 +1,4 @@
-import type { EvaluationErrorCode } from "~types/evaluation"
+import type { ErrorAction, EvaluationErrorCode } from "~types/evaluation"
 import type { EvaluationPhase } from "~types/widget"
 
 export const COUNTDOWN_SECONDS = 3
@@ -35,4 +35,16 @@ export const ERROR_BY_STATUS: Record<number, EvaluationErrorCode> = {
   401: "logged-out",
   402: "out-of-credits",
   422: "cannot-read"
+}
+
+/** What a click on each error message does. */
+export const ERROR_ACTION: Record<EvaluationErrorCode, ErrorAction> = {
+  "logged-out": "login",
+  "out-of-credits": "dashboard",
+  "board-not-in-plan": "dashboard",
+  "setup-unfinished": "dashboard",
+  "cannot-read": "retry",
+  "reload-needed": "reload",
+  unreachable: "retry",
+  failed: "retry"
 }

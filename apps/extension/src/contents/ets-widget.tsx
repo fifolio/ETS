@@ -1,12 +1,14 @@
-import logo from "data-base64:../../assets/ets-logo.svg"
 import type { PlasmoCSConfig } from "plasmo"
 
-import { StatusLine } from "~components/widget/status-line"
-import { DASHBOARD_URL } from "~constants/env"
+import { InitCircle } from "~components/widget/init-circle"
+import { ReasoningBox } from "~components/widget/reasoning-box"
+import { ReasoningCircle } from "~components/widget/reasoning-circle"
+import { VerdictCircle } from "~components/widget/verdict-circle"
 import { BUSY_PHASES } from "~constants/evaluation"
 import { useCurrentJob } from "~hooks/use-current-job"
+import { useEscapeKey } from "~hooks/use-escape-key"
 import { useEvaluationFlow } from "~hooks/use-evaluation-flow"
-import { useTranslate } from "~hooks/use-translate"
+import { usePreferencesStore } from "~stores/preferences/preferences-store"
 import { useWidgetStore } from "~stores/widget/widget-store"
 
 export const config: PlasmoCSConfig = {
@@ -14,28 +16,27 @@ export const config: PlasmoCSConfig = {
 }
 
 export default function EtsWidget() {
-  const t = useTranslate()
   const job = useCurrentJob()
   const phase = useWidgetStore((state) => state.phase)
-  useEvaluationFlow(job)
+  const result = useWidgetStore((state) => state.result)
+  const reasoningOpen = useWidgetStore((state) => state.reasoningOpen)
+  const closeReasoning = useWidgetStore((state) => state.closeReasoning)
+  const direction = usePreferencesStore((state) => state.direction)
 
-  const busy = BUSY_PHASES.has(phase)
+  useEvaluationFlow(job)
+  useEscapeKey(reasoningOpen, closeReasoning)
 
   return (
-    <>
-      <button
-        type="button"
-        aria-label={t("ext.init.openDashboard")}
-        onClick={() => window.open(DASHBOARD_URL, "_blank", "noopener")}
-        style={{
-          position: "fixed", left: 16, bottom: 16, zIndex: 2147483647,
-          width: 48, height: 48, padding: 0, borderRadius: "50%",
-          background: "#fff", cursor: "pointer", display: "grid", placeItems: "center",
-          border: busy ? "2px dashed #888" : "2px solid #ccc"
-        }}>
-        <img src={logo} width={32} height={32} alt="" />
-      </button>
-      <StatusLine job={job} />
-    </>
+    <div
+      dir={direction}
+      style={{
+        position: "fixed", left: 16, bottom: 16, zIndex: 2147483647,
+        display: "flex", alignItems: "center", gap: 8
+      }}>
+      {reasoningOpen && result && <ReasoningBox result={result} />}
+      <InitCircle busy={BUSY_PHASES.has(phase)} />
+      <VerdictCircle job={job} />
+      <ReasoningCircle />
+    </div>
   )
 }

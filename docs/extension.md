@@ -131,6 +131,26 @@ of: `logged-out`, `out-of-credits`, `board-not-in-plan`, `setup-unfinished`, `ca
 `reload-needed`, `unreachable`, `failed`. If `/analyze` answers `extension_removed`, the worker
 registers the install again and retries once.
 
+## The widget
+
+`src/contents/ets-widget.tsx` shows up to three circles at the bottom left of a job page, built
+from `src/components/widget/`:
+
+- **Init Circle**: the ETS logo. Opens the web dashboard.
+- **Verdict Circle**: the message for the current phase (see Evaluating). APPLY or PASS when done.
+  It is also the button: click to evaluate, to cancel a countdown, or to act on an error.
+- **Reasoning Circle** ("Why?"): after a verdict, opens the **Reasoning Box** above the circles:
+  match percentage, summary, the four fit rows, matching and missing skills, strengths, gaps and
+  red flags. The box closes with the circle, Esc, or when another job opens.
+
+What a click on an error does (`ERROR_ACTION` in `src/constants/evaluation.ts`): log in opens
+the dialog, credit, plan and setup problems open the web dashboard, a stale page reloads, and
+anything else tries again.
+
+The widget and the dialog are separate content scripts that share the page's `window`, so they
+talk with page events (`src/constants/page-events.ts`): the widget asks the dialog to open, and
+the dialog announces a login or logout so the widget evaluates again.
+
 ### Selector lab (development builds)
 
 Boards change their layout, and some (LinkedIn) generate their class names, so selectors need

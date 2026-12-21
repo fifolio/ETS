@@ -1,5 +1,6 @@
 export type Verdict = "smash" | "pass"
 export type FitLevel = "good" | "partial" | "poor" | "unknown"
+export type ErrorAction = "retry" | "login" | "dashboard" | "reload"
 
 export interface FitAssessment {
   seniority: FitLevel

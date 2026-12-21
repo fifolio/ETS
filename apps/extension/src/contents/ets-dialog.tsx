@@ -10,7 +10,8 @@ import { useDialogStore } from "~stores/dialog/dialog-store"
 import { usePreferencesStore } from "~stores/preferences/preferences-store"
 import { PageDiagnostic } from "~components/dialog/page-diagnostic"
 import { SelectorLab } from "~components/dialog/selector-lab"
-
+import { OPEN_DIALOG_EVENT } from "~constants/page-events"
+import { usePageEvent } from "~hooks/use-page-event"
 
 export const config: PlasmoCSConfig = {
   matches: ["https://*.linkedin.com/*", "https://*.indeed.com/*", "https://*.glassdoor.com/*"]
@@ -20,10 +21,12 @@ export default function EtsDialog() {
   const t = useTranslate()
   const open = useDialogStore((state) => state.open)
   const close = useDialogStore((state) => state.close)
+  const show = useDialogStore((state) => state.show)
   const refresh = useAuthStore((state) => state.refresh)
   const loadPreferences = usePreferencesStore((state) => state.load)
   const direction = usePreferencesStore((state) => state.direction)
   useDialogCommands()
+  usePageEvent(OPEN_DIALOG_EVENT, show)
   useEscapeKey(open, close)
 
   useEffect(() => {
