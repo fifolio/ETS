@@ -30,7 +30,10 @@ router = APIRouter(
     ),
 )
 def lookup_evaluation(
-    url: Annotated[str, Query(min_length=1, max_length=2000, description="Address of the job page")],
+    url: Annotated[
+        str,
+        Query(min_length=1, max_length=2000, description="Address of the job page"),
+    ],
     user: VerifiedUser,
 ) -> EvaluationLookup:
     stored = find_evaluation_result(user.id, hash_job_url(url))

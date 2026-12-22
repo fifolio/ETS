@@ -17,6 +17,8 @@ def test_a_result_saved_before_version_2_still_loads():
 
 
 def test_a_full_result_survives_saving_and_loading():
-    result = MatchResult.model_validate_json(SAVED_BEFORE_V2).model_copy(update={"schema_version": 2})
+    result = MatchResult.model_validate_json(SAVED_BEFORE_V2).model_copy(
+        update={"schema_version": 2}
+    )
 
     assert MatchResult.model_validate_json(result.model_dump_json()) == result

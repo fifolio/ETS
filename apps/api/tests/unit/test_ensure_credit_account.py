@@ -63,7 +63,7 @@ def test_a_returning_email_before_its_next_period_gets_no_credits_and_the_renewa
     assert calls == [("row", ("user-1", "students", NOW, datetime(2026, 12, 21, tzinfo=UTC)))]
 
 
-def test_a_returning_email_whose_next_period_has_come_gets_the_students_credits_but_no_welcome_bonus(
+def test_a_returning_email_after_next_period_gets_students_credits_without_welcome_bonus(
     monkeypatch,
 ):
     returning = DeletedEmailRecord("h", datetime(2026, 11, 1, tzinfo=UTC), 1)

@@ -6,6 +6,7 @@ from app.core.config import settings
 from app.handlers.register_exception_handlers import register_exception_handlers
 from app.routers import (
     account,
+    account_summary,
     analyze,
     credit_history,
     credits,
@@ -28,12 +29,12 @@ from app.routers import (
 from app.routers import help as help_router
 from app.routers.catalog import industries, industry_jobs
 from app.routers.cv import delete_cv, read_cv, upload_cv
+from app.routers.evaluations import lookup_evaluation
+from app.routers.extension_auth import login, logout, token
 from app.routers.extensions import list_extensions, register, revoke_extension
 from app.routers.feedback import eligibility, submit
 from app.routers.job_boards import mine
 from app.routers.job_boards import public as job_boards_public
-from app.routers.extension_auth import login, logout, token
-from app.routers.evaluations import lookup_evaluation
 
 app = FastAPI(
     title=metadata.APP_TITLE,
@@ -91,3 +92,4 @@ app.include_router(login.router)
 app.include_router(token.router)
 app.include_router(logout.router)
 app.include_router(lookup_evaluation.router)
+app.include_router(account_summary.router)

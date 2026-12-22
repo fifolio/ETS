@@ -29,5 +29,5 @@ def cleanup_unactivated_accounts(dry_run: bool = False) -> CleanupResult:
     dependencies=[Depends(require_cleanup_token)],
 )
 def subscription_maintenance(dry_run: bool = True) -> MaintenanceResult:
-    """Students's monthly reset, the expiry safety net, and renewal reminders. Dry run by default."""
+    """Run monthly resets, expiry checks, and renewal reminders. Dry run by default."""
     return run_subscription_maintenance(datetime.now(UTC), dry_run)

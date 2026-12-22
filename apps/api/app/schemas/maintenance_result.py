@@ -2,7 +2,9 @@ from pydantic import BaseModel, Field
 
 
 class MaintenanceResult(BaseModel):
-    students_renewals_due: int = Field(description="Students accounts whose monthly credits are due")
+    students_renewals_due: int = Field(
+        description="Students accounts whose monthly credits are due"
+    )
     expired_due: int = Field(description="Paid plans past their period end plus the grace days")
     reminders_due: int = Field(
         description="Plans ending or renewing within a day, not yet reminded"

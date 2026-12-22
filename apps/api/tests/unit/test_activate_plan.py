@@ -110,7 +110,11 @@ def test_an_old_membership_cancellation_arrives_after_the_new_membership_is_curr
 def test_a_renewal_of_the_same_membership_cancels_nothing(monkeypatch):
     calls = install(monkeypatch, make_subscription(membership_id="mem_1"))
 
-    module.activate_plan(make_notice(sku="plan_careershift", membership_id="mem_1"), "careershift", NOW)
+    module.activate_plan(
+        make_notice(sku="plan_careershift", membership_id="mem_1"),
+        "careershift",
+        NOW,
+    )
 
     assert not any(call[0] == "cancel" for call in calls)
 
@@ -118,7 +122,9 @@ def test_a_renewal_of_the_same_membership_cancels_nothing(monkeypatch):
 def test_a_first_purchase_with_nothing_to_replace_cancels_nothing(monkeypatch):
     calls = install(monkeypatch, make_subscription(plan="students", membership_id=None))
 
-    module.activate_plan(make_notice(sku="plan_careershift", membership_id="mem_1"), "careershift", NOW)
+    module.activate_plan(
+        make_notice(sku="plan_careershift", membership_id="mem_1"), "careershift", NOW
+    )
 
     assert not any(call[0] == "cancel" for call in calls)
 
@@ -128,7 +134,9 @@ def test_a_new_plan_is_announced(monkeypatch):
     sent = []
     monkeypatch.setattr(module, "notify_user", lambda *args: sent.append(args))
 
-    module.activate_plan(make_notice(sku="plan_careershift", membership_id="mem_1"), "careershift", NOW)
+    module.activate_plan(
+        make_notice(sku="plan_careershift", membership_id="mem_1"), "careershift", NOW
+    )
 
     assert sent == [
         ("user-1", "plan_activated", {"plan": "Career Shift", "credits": 150}, "payment:pay_1")
@@ -170,6 +178,8 @@ def test_a_renewal_of_the_same_plan_is_announced_as_a_renewal(monkeypatch):
     sent = []
     monkeypatch.setattr(module, "notify_user", lambda *args: sent.append(args))
 
-    module.activate_plan(make_notice(sku="plan_careershift", membership_id="mem_1"), "careershift", NOW)
+    module.activate_plan(
+        make_notice(sku="plan_careershift", membership_id="mem_1"), "careershift", NOW
+    )
 
     assert sent[0][1] == "plan_renewed"

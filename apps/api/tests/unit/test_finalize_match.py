@@ -14,7 +14,10 @@ def test_the_verdict_comes_from_the_score():
 
 
 def test_the_result_carries_the_current_schema_version():
-    assert finalize_match(MatchDraft(score=70, summary="Good.")).schema_version == RESULT_SCHEMA_VERSION
+    assert (
+        finalize_match(MatchDraft(score=70, summary="Good.")).schema_version
+        == RESULT_SCHEMA_VERSION
+    )
 
 
 def test_long_lists_are_trimmed():

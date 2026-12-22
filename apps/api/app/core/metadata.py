@@ -72,4 +72,9 @@ TAGS_METADATA = [
     {"name": "payments", "description": "Your payment history."},
     {"name": "notifications", "description": "Your recent account notifications."},
     {"name": "help", "description": "Open and follow help requests."},
+    {"name": "extension-auth", "description": "Log in from the browser extension."},
+    {
+        "name": "evaluations",
+        "description": "Look up a stored evaluation without spending a credit.",
+    },
 ]

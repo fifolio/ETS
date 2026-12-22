@@ -26,5 +26,8 @@ def test_each_plan_shows_its_price_and_monthly_credits():
     plans = {plan.id: plan for plan in list_public_plans(BOARDS)}
 
     assert (plans["students"].price_usd_per_month, plans["students"].monthly_credits) == (0.0, 15)
-    assert (plans["careershift"].price_usd_per_month, plans["careershift"].monthly_credits) == (7.0, 150)
+    assert (plans["careershift"].price_usd_per_month, plans["careershift"].monthly_credits) == (
+        7.0,
+        150,
+    )
     assert (plans["urgent"].price_usd_per_month, plans["urgent"].monthly_credits) == (14.0, 300)

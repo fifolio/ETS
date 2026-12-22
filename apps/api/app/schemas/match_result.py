@@ -35,7 +35,9 @@ class MatchResult(BaseModel):
                     "gaps": [
                         {
                             "title": "No testing experience",
-                            "detail": "The post asks for Vitest and your CV doesn't mention testing.",
+                            "detail": (
+                                "The post asks for Vitest and your CV doesn't mention testing."
+                            ),
                         }
                     ],
                 }
@@ -44,7 +46,8 @@ class MatchResult(BaseModel):
     )
 
     schema_version: int = Field(
-        default=1, description="1 for results saved before the details existed, 2 for the full result"
+        default=1,
+        description="1 for results saved before the details existed, 2 for the full result",
     )
     verdict: Verdict = Field(description="smash if the job is worth applying to, otherwise pass")
     score: int = Field(ge=0, le=100, description="How well the CV fits the job's real requirements")

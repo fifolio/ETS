@@ -5,7 +5,7 @@ from app.types.subscription_record import SubscriptionRecord
 
 
 def get_credits_renewal(record: SubscriptionRecord | None) -> datetime | None:
-    """When the monthly credits next renew: Students every 30 days, a paid plan at its period end."""
+    """Return renewal time: Students every 30 days, paid plans at their period end."""
     if record is None:
         return None
     if record.plan == "students":

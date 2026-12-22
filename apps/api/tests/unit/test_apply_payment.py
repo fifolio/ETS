@@ -63,7 +63,9 @@ def test_a_top_up_creates_the_credit_account_then_grants_exactly_its_credits(mon
 def test_a_plan_payment_activates_the_plan_with_its_monthly_credits(monkeypatch):
     calls = install(monkeypatch)
 
-    assert module.apply_payment(make_notice(sku="plan_careershift", paid_cents=700), NOW) == "applied"
+    assert (
+        module.apply_payment(make_notice(sku="plan_careershift", paid_cents=700), NOW) == "applied"
+    )
 
     assert [call[0] for call in calls] == ["ensure", "plan", "save"]
     assert calls[1] == ("plan", "careershift")

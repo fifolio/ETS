@@ -18,7 +18,11 @@ def end_subscription(record: SubscriptionRecord, now: datetime) -> str:
     if record.plan == "students":
         return "ignored"
     key = f"end:{record.membership_id or record.user_id}"
-    apply_plan_credits(record.user_id, "students", key)  # the leftover expires, Students's 15 arrive
+    apply_plan_credits(
+        record.user_id,
+        "students",
+        key,
+    )  # The leftover expires, and Students receives 15 credits.
     set_user_plan(record.user_id, "students")
     update_subscription_row(
         record.user_id,
