@@ -202,6 +202,12 @@ reached. The extension uses:
 
 The mode is chosen in the web app under Settings, Extensions. The extension has no settings of its own.
 
+## Account section
+
+The dialog loads account status and usage with `GET /account/summary` and saves preference changes
+with `PATCH /preferences`, both through the background worker. After a successful save, the dialog
+announces the `ets:preferences-changed` page event so the widget can refresh its preferences.
+
 ## Languages
 
 The extension follows the language saved in the user's account and has no language switcher.

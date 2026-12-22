@@ -1,12 +1,16 @@
+import type { PreferencesPatch } from "~types/preferences"
+
 export type BackgroundRequest =
   | { type: "api-health" }
   | { type: "auth-state" }
   | { type: "login"; email: string; password: string }
   | { type: "logout" }
   | { type: "load-preferences" }
+  | { type: "update-preferences"; patch: PreferencesPatch }
+  | { type: "load-summary" }
   | { type: "lookup-evaluation"; url: string }
   | { type: "evaluate-job"; jobUrl: string; jobTitle: string; jobText: string }
-
+  
 export type BackgroundResponse<T> = { ok: true; data: T } | { ok: false; error: string }
 
 export interface ApiHealthData {

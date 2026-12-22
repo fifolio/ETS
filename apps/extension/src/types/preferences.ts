@@ -19,6 +19,20 @@ export interface ExtensionPreferences {
   autoEvaluate: boolean
 }
 
+/** A change the user makes in the dialog: only the fields that change. */
+export interface PreferencesPatch {
+  autoEvaluate?: boolean
+  language?: LanguageCode
+  theme?: "light" | "dark"
+}
+
+/** The body of PATCH /preferences. */
+export interface PreferencesPatchBody {
+  auto_evaluate?: boolean
+  language?: string
+  theme?: "light" | "dark"
+}
+
 export interface PreferencesStoreState {
   loaded: boolean
   autoEvaluate: boolean
@@ -28,4 +42,6 @@ export interface PreferencesStoreState {
 
 export interface PreferencesStoreActions {
   load: () => Promise<void>
+  /** Applies the change at once. Resolves false (and undoes it) when saving fails. */
+  update: (patch: PreferencesPatch) => Promise<boolean>
 }

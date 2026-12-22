@@ -20,8 +20,12 @@
   background: var(--ets-bg);
   color: var(--ets-fg);
   box-shadow: var(--ets-shadow);
-  scrollbar-width: thin;
+  scrollbar-width: none;
   animation: ets-dialog-in 0.26s var(--ets-ease) both;
+}
+
+.ets-dialog::-webkit-scrollbar {
+  display: none;
 }
 
 .ets-dialog__header {
@@ -116,6 +120,25 @@
   color: var(--ets-fg);
   font-size: 14px;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ets-field select.ets-input {
+  appearance: none;
+  padding-inline-end: 40px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ets-muted) 50%),
+    linear-gradient(135deg, var(--ets-muted) 50%, transparent 50%);
+  background-repeat: no-repeat;
+  background-position:
+    right 17px center,
+    right 12px center;
+  background-size: 5px 5px;
+}
+
+.ets-dialog[dir="rtl"] .ets-field select.ets-input {
+  background-position:
+    left 17px center,
+    left 12px center;
 }
 
 .ets-modal .ets-input:focus-visible {
@@ -224,12 +247,36 @@
 .ets-account__text {
   flex: 1;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ets-account__email {
   overflow: hidden;
   font-size: 14px;
   font-weight: 650;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+.ets-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ets-badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--ets-border);
+  color: var(--ets-fg);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.ets-badge[data-tone="good"] { background: var(--ets-good-bg); color: var(--ets-good); }
+.ets-badge[data-tone="warn"] { background: var(--ets-warn-bg); color: var(--ets-warn); }
 
 .ets-row {
   display: flex;
@@ -320,6 +367,128 @@
   white-space: pre-wrap;
   word-break: break-word;
 }
+
+.ets-alert .ets-link { color: inherit; }
+.ets-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+
+.ets-section__title {
+  margin: 0;
+  color: var(--ets-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.ets-hint {
+  margin: 0;
+  color: var(--ets-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* At a glance */
+.ets-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.ets-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--ets-bg-soft);
+}
+
+.ets-stat__label {
+  color: var(--ets-muted);
+  font-size: 11px;
+}
+
+.ets-stat__value {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ets-stat[data-tone="time"] .ets-stat__value,
+.ets-stat[data-tone="danger"] .ets-stat__value { color: var(--ets-bad); }
+.ets-stat[data-tone="money"] .ets-stat__value { color: var(--ets-good); }
+
+/* Preferences */
+.ets-row__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ets-switch {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ets-border);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ets-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s var(--ets-ease);
+}
+
+.ets-switch[aria-checked="true"] { background: var(--ets-accent); }
+.ets-switch[aria-checked="true"]::after { transform: translateX(18px); }
+.ets-dialog[dir="rtl"] .ets-switch[aria-checked="true"]::after { transform: translateX(-18px); }
+.ets-switch:disabled { opacity: 0.55; cursor: default; }
+
+.ets-segmented {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--ets-border);
+  border-radius: 999px;
+  background: var(--ets-bg-soft);
+}
+
+.ets-segmented__item {
+  flex: 1;
+  min-height: 32px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ets-muted);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.ets-segmented__item[aria-pressed="true"] {
+  background: var(--ets-bg);
+  color: var(--ets-fg);
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.18);
+}
+
+.ets-segmented__item:disabled { cursor: default; opacity: 0.7; }
 
 @keyframes ets-fade-in {
   from { opacity: 0; }

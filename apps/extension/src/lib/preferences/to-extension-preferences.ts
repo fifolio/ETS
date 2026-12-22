@@ -1,8 +1,10 @@
-import { LANGUAGE_CODES, RTL_LANGUAGES } from "~constants/languages"
+import { LANGUAGE_CODES } from "~constants/languages"
 import { DEFAULT_PREFERENCES } from "~constants/preferences"
 import { MESSAGES } from "~i18n/messages"
 import type { LanguageCode } from "~types/i18n"
 import type { ExtensionPreferences, PreferencesDto } from "~types/preferences"
+
+import { directionFor } from "./direction-for"
 
 /** The language only counts when this extension has a file for it. */
 function pickLanguage(code: string): LanguageCode {
@@ -14,7 +16,7 @@ export function toExtensionPreferences(dto: PreferencesDto): ExtensionPreference
   const language = pickLanguage(dto.language)
   return {
     language,
-    direction: (RTL_LANGUAGES as readonly string[]).includes(language) ? "rtl" : "ltr",
+    direction: directionFor(language),
     theme: dto.theme === "dark" ? "dark" : "light",
     autoEvaluate: dto.auto_evaluate === true // strict: automatic mode spends credits
   }
