@@ -163,3 +163,27 @@
   --pill-fg: var(--ets-accent);
   border-color: var(--ets-accent);
 }
+
+.ets-root[data-theme="dark"] .ets-pill--ghost {
+  --pill-fg: var(--ets-fg);
+}
+
+.ets-init {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0.02) 48%,
+    rgba(15, 23, 42, 0.06)
+  );
+}
+
+.ets-pill:not(:disabled),
+.ets-pill[data-tone="apply"],
+.ets-pill[data-tone="pass"] {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0.02) 48%,
+    rgba(15, 23, 42, 0.06)
+  );
+}

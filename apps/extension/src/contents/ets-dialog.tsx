@@ -48,9 +48,11 @@ export default function EtsDialog() {
         onClick={(event) => event.stopPropagation()}
         onKeyDown={(event) => event.stopPropagation()}
         onKeyUp={(event) => event.stopPropagation()}>
-        <DialogHeader />
-        <DialogContent />
-        {process.env.NODE_ENV !== "production" && <DevTools />}
+        <div className="ets-dialog__content">
+          <DialogHeader />
+          <DialogContent />
+          {process.env.NODE_ENV !== "production" && <DevTools />}
+        </div>
       </div>
     </div>
   )

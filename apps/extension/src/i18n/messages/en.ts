@@ -5,7 +5,7 @@ export const en = {
     "ext.init.openDashboard": "Open your ETS dashboard",
     "ext.init.openDialog": "Open the ETS dialog",
     "ext.verdict.notJob": "Open a job post to evaluate",
-    "ext.verdict.clickToEvaluate": "CLICK TO EVALUATE",
+    "ext.verdict.clickToEvaluate": "Click to evaluate",
     "ext.verdict.countdown": "Processing in {seconds}...",
     "ext.verdict.collecting": "Collecting data",
     "ext.verdict.analyzing": "Analyzing the job",

@@ -11,20 +11,29 @@
 }
 
 .ets-dialog {
+  display: flex;
+  flex-direction: column;
   width: min(420px, 100%);
   max-height: min(88vh, 720px);
-  overflow-y: auto;
-  padding: 22px;
+  overflow: hidden;
+  padding: 10px;
   border: 1px solid var(--ets-border);
   border-radius: var(--ets-radius);
   background: var(--ets-bg);
   color: var(--ets-fg);
   box-shadow: var(--ets-shadow);
-  scrollbar-width: none;
   animation: ets-dialog-in 0.26s var(--ets-ease) both;
 }
 
-.ets-dialog::-webkit-scrollbar {
+.ets-dialog__content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px 12px;
+  scrollbar-width: none;
+}
+
+.ets-dialog__content::-webkit-scrollbar {
   display: none;
 }
 
@@ -293,6 +302,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin-top: 12px;
 }
 
 .ets-actions .ets-btn {
