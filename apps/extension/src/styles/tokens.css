@@ -6,7 +6,7 @@
   --ets-pill-height: 40px;
   --ets-gap: 8px;
   --ets-radius: 24px;
-  --ets-font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --ets-font: "Noto Sans", Roboto, "Helvetica Neue", Arial, sans-serif;
   --ets-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   --ets-bg: #ffffff;
@@ -14,7 +14,8 @@
   --ets-fg: #14181f;
   --ets-muted: #596273;
   --ets-border: #dde2ea;
-  --ets-shadow: 0 8px 24px rgba(16, 24, 40, 0.16), 0 1px 3px rgba(16, 24, 40, 0.1);
+  --ets-shadow:
+    0 8px 24px rgba(16, 24, 40, 0.16), 0 1px 3px rgba(16, 24, 40, 0.1);
   --ets-accent: #4f46e5;
   --ets-on-accent: #ffffff;
   --ets-shimmer: rgba(79, 70, 229, 0.14);

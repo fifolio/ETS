@@ -11,6 +11,8 @@
 }
 
 .ets-dialog {
+  --ets-content-gap: 14px;
+
   display: flex;
   flex-direction: column;
   width: min(420px, 100%);
@@ -94,7 +96,7 @@
 .ets-panel {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--ets-content-gap);
   margin: 0;
 }
 
@@ -316,8 +318,14 @@
 }
 
 .ets-btn--danger:hover:not(:disabled) {
-  background: var(--ets-bad);
-  color: #ffffff;
+  background: color-mix(in srgb, var(--ets-bad-bg) 90%, #000 10%);
+}
+
+.ets-login-signup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
 }
 
 /* Developer tools (development builds only) */
@@ -382,7 +390,7 @@
 .ets-section {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--ets-content-gap);
   margin: 0;
 }
 

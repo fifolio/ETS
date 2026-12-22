@@ -19,8 +19,7 @@ export function LoginForm() {
 
   return (
     <form className="ets-panel" onSubmit={handleSubmit}>
-      <h2 className="ets-panel__title">{t("ext.login.title")}</h2>
-      <p className="ets-panel__text">{t("ext.login.subtitle")}</p>
+      <p className="ets-alert ets-alert--warn">{t("ext.login.subtitle")}</p>
       <label className="ets-field">
         {t("ext.login.email")}
         <input className="ets-input" name="email" type="email" required autoFocus autoComplete="email" />
@@ -37,12 +36,15 @@ export function LoginForm() {
       <button type="submit" className="ets-btn ets-btn--primary ets-btn--block" disabled={busy}>
         {busy ? t("ext.login.submitting") : t("ext.login.submit")}
       </button>
-      <p className="ets-panel__text">
-        {t("ext.login.noAccount")}{" "}
-        <button type="button" className="ets-link" onClick={() => window.open(WEB_URL, "_blank", "noopener")}>
+      <div className="ets-login-signup">
+        <p className="ets-panel__text">{t("ext.login.noAccount")}</p>
+        <button
+          type="button"
+          className="ets-btn ets-btn--block"
+          onClick={() => window.open(new URL("/signup", WEB_URL).toString(), "_blank", "noopener")}>
           {t("ext.login.openWebsite")}
         </button>
-      </p>
+      </div>
     </form>
   )
 }
