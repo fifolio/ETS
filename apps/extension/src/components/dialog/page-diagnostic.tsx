@@ -42,18 +42,15 @@ export function PageDiagnostic() {
     setBusy(false)
   }
 
-  return (
-    <section>
-      <h2>{t("ext.dev.title")}</h2>
-      <pre style={{ whiteSpace: "pre-wrap", wordBreak: "break-all" }}>{JSON.stringify(job, null, 2)}</pre>
-      <button type="button" disabled={busy} onClick={() => void handleRead()}>
-        {busy ? t("ext.dev.reading") : t("ext.dev.readPage")}
-      </button>
-      {report && (
-        <pre style={{ whiteSpace: "pre-wrap", wordBreak: "break-word", maxHeight: 240, overflow: "auto" }}>
-          {report}
-        </pre>
-      )}
+   return (
+    <section className="ets-dev__section">
+      <pre className="ets-code">{JSON.stringify(job, null, 2)}</pre>
+      <div className="ets-dev__buttons">
+        <button type="button" className="ets-btn ets-btn--small" disabled={busy} onClick={() => void handleRead()}>
+          {busy ? t("ext.dev.reading") : t("ext.dev.readPage")}
+        </button>
+      </div>
+      {report && <pre className="ets-code">{report}</pre>}
     </section>
   )
 }

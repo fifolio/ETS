@@ -6,29 +6,31 @@ export function SelectorLab() {
   const lab = useSelectorLab()
 
   return (
-    <section>
-      <h2>{t("ext.lab.title")}</h2>
+    <section className="ets-dev__section">
+      <h3>{t("ext.lab.title")}</h3>
       <p>{t("ext.lab.intro")}</p>
-      <button type="button" disabled={lab.busy} onClick={() => void lab.capture()}>
-        {t("ext.lab.capture")}
-      </button>
-      <button type="button" disabled={lab.busy} onClick={() => void lab.compare()}>
-        {t("ext.lab.compare")}
-      </button>
-      <button type="button" disabled={lab.busy} onClick={() => void lab.clear()}>
-        {t("ext.lab.clear")}
-      </button>
+      <div className="ets-dev__buttons">
+        <button type="button" className="ets-btn ets-btn--small" disabled={lab.busy} onClick={() => void lab.capture()}>
+          {t("ext.lab.capture")}
+        </button>
+        <button type="button" className="ets-btn ets-btn--small" disabled={lab.busy} onClick={() => void lab.compare()}>
+          {t("ext.lab.compare")}
+        </button>
+        <button type="button" className="ets-btn ets-btn--small" disabled={lab.busy} onClick={() => void lab.clear()}>
+          {t("ext.lab.clear")}
+        </button>
+      </div>
       {lab.report.map((line, index) => (
         <div key={index}>{line}</div>
       ))}
       {lab.outline && (
         <>
-          <button type="button" onClick={() => void lab.copyOutline()}>
-            {lab.copied ? t("ext.lab.copied") : t("ext.lab.copy")}
-          </button>
-          <pre style={{ whiteSpace: "pre-wrap", wordBreak: "break-word", maxHeight: 280, overflow: "auto" }}>
-            {lab.outline}
-          </pre>
+          <div className="ets-dev__buttons">
+            <button type="button" className="ets-btn ets-btn--small" onClick={() => void lab.copyOutline()}>
+              {lab.copied ? t("ext.lab.copied") : t("ext.lab.copy")}
+            </button>
+          </div>
+          <pre className="ets-code">{lab.outline}</pre>
         </>
       )}
     </section>

@@ -13,7 +13,7 @@ const PHASE_KEYS: Partial<Record<EvaluationPhase, MessageKey>> = {
 const ERROR_KEYS: Record<EvaluationErrorCode, MessageKey> = {
   "logged-out": "ext.verdict.loggedOut",
   "out-of-credits": "ext.verdict.outOfCredits",
-  "board-not-in-plan": "ext.verdict.boardNotInPlan",
+  "board-not-in-plan": "ext.verdict.boardNotInPlanPrefix",
   "setup-unfinished": "ext.verdict.setupUnfinished",
   "cannot-read": "ext.verdict.cannotRead",
   "reload-needed": "ext.verdict.reloadNeeded",

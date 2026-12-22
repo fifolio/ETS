@@ -1,4 +1,5 @@
-.ets-root {
+.ets-root,
+.ets-modal {
   all: initial;
 
   --ets-size: 48px;
@@ -15,6 +16,7 @@
   --ets-border: #dde2ea;
   --ets-shadow: 0 8px 24px rgba(16, 24, 40, 0.16), 0 1px 3px rgba(16, 24, 40, 0.1);
   --ets-accent: #4f46e5;
+  --ets-on-accent: #ffffff;
   --ets-shimmer: rgba(79, 70, 229, 0.14);
   --ets-light-a: #4f46e5;
   --ets-light-b: #06b6d4;
@@ -28,13 +30,6 @@
   --ets-bad: #b91c1c;
   --ets-bad-bg: #fce8e8;
 
-  position: fixed;
-  left: 16px;
-  bottom: 16px;
-  z-index: 2147483647;
-  display: flex;
-  align-items: center;
-  gap: var(--ets-gap);
   direction: ltr;
   font-family: var(--ets-font);
   font-size: 14px;
@@ -42,7 +37,19 @@
   color: var(--ets-fg);
 }
 
-.ets-root[data-theme="dark"] {
+/* The widget's own placement. */
+.ets-root {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: var(--ets-gap);
+}
+
+.ets-root[data-theme="dark"],
+.ets-modal[data-theme="dark"] {
   --ets-bg: #1a1e26;
   --ets-bg-soft: #252a35;
   --ets-fg: #eef1f6;
@@ -50,6 +57,7 @@
   --ets-border: #343b49;
   --ets-shadow: 0 8px 28px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.4);
   --ets-accent: #818cf8;
+  --ets-on-accent: #14181f;
   --ets-shimmer: rgba(129, 140, 248, 0.2);
   --ets-light-a: #818cf8;
   --ets-light-b: #22d3ee;
@@ -66,16 +74,22 @@
 
 .ets-root *,
 .ets-root *::before,
-.ets-root *::after {
+.ets-root *::after,
+.ets-modal *,
+.ets-modal *::before,
+.ets-modal *::after {
   box-sizing: border-box;
 }
 
-.ets-root button {
+.ets-root button,
+.ets-modal button,
+.ets-modal input {
   font-family: inherit;
   margin: 0;
 }
 
-.ets-root :focus-visible {
+.ets-root :focus-visible,
+.ets-modal :focus-visible {
   outline: 2px solid var(--ets-accent);
   outline-offset: 2px;
 }

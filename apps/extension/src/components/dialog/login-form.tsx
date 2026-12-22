@@ -18,25 +18,28 @@ export function LoginForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h2>{t("ext.login.title")}</h2>
-      <p>{t("ext.login.subtitle")}</p>
-      <label>
-        {t("ext.login.email")} <input name="email" type="email" required autoComplete="email" />
+    <form className="ets-panel" onSubmit={handleSubmit}>
+      <h2 className="ets-panel__title">{t("ext.login.title")}</h2>
+      <p className="ets-panel__text">{t("ext.login.subtitle")}</p>
+      <label className="ets-field">
+        {t("ext.login.email")}
+        <input className="ets-input" name="email" type="email" required autoFocus autoComplete="email" />
       </label>
-      <br />
-      <label>
-        {t("ext.login.password")}{" "}
-        <input name="password" type="password" required autoComplete="current-password" />
+      <label className="ets-field">
+        {t("ext.login.password")}
+        <input className="ets-input" name="password" type="password" required autoComplete="current-password" />
       </label>
-      <br />
-      <button type="submit" disabled={busy}>
+      {error && (
+        <p className="ets-alert" role="alert">
+          {t(AUTH_ERROR_KEYS[error])}
+        </p>
+      )}
+      <button type="submit" className="ets-btn ets-btn--primary ets-btn--block" disabled={busy}>
         {busy ? t("ext.login.submitting") : t("ext.login.submit")}
       </button>
-      {error && <p role="alert">{t(AUTH_ERROR_KEYS[error])}</p>}
-      <p>
+      <p className="ets-panel__text">
         {t("ext.login.noAccount")}{" "}
-        <button type="button" onClick={() => window.open(WEB_URL, "_blank", "noopener")}>
+        <button type="button" className="ets-link" onClick={() => window.open(WEB_URL, "_blank", "noopener")}>
           {t("ext.login.openWebsite")}
         </button>
       </p>

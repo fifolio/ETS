@@ -166,6 +166,8 @@ widget's shadow root, and `.ets-root` resets inherited styles so a job site's CS
 - **Colour rules:** `toneForState` colours the Verdict Circle, `scoreTone` colours the gauge (green from
   60, the API's apply threshold).
 
+The dialog has its own stylesheet (`styles/dialog.css`) that shares `tokens.css` with the widget. The Init Circle opens the dialog.
+
 ### Selector lab (development builds)
 
 Boards change their layout, and some (LinkedIn) generate their class names, so selectors need

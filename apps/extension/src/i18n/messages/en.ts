@@ -3,8 +3,9 @@ import type { MessageDictionary } from "~types/i18n"
 export const en = {
     "ext.dialog.title": "ETS: Employment Targeting System",
     "ext.init.openDashboard": "Open your ETS dashboard",
+    "ext.init.openDialog": "Open the ETS dialog",
     "ext.verdict.notJob": "Open a job post to evaluate",
-    "ext.verdict.clickToEvaluate": "Click to evaluate",
+    "ext.verdict.clickToEvaluate": "CLICK TO EVALUATE",
     "ext.verdict.countdown": "Processing in {seconds}...",
     "ext.verdict.collecting": "Collecting data",
     "ext.verdict.analyzing": "Analyzing the job",
@@ -12,7 +13,6 @@ export const en = {
     "ext.verdict.apply": "APPLY",
     "ext.verdict.pass": "PASS",
     "ext.verdict.outOfCredits": "Out of credits",
-    "ext.verdict.boardNotInPlan": "This job board isn't in your plan. Upgrade to Unlock",
     "ext.verdict.boardNotInPlanPrefix": "This job board isn't in your plan.",
     "ext.verdict.boardNotInPlanLink": "Upgrade to Unlock",
     "ext.verdict.setupUnfinished": "Finish your ETS setup first",
