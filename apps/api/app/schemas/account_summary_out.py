@@ -18,4 +18,9 @@ class AccountSummaryOut(BaseModel):
     renews_at: str | None = None
     evaluations_total: int | None = None
     minutes_saved: float | None = Field(default=None, description="Reading time saved, in minutes")
-    cash_saved_usd: float | None = Field(default=None, description="Money saved, in US dollars")
+    currency: str = Field(default="usd", description="The user's currency code")
+    currency_symbol: str = Field(default="$", description="The symbol of the user's currency")
+    cash_saved: float | None = Field(
+        default=None,
+        description="Money saved, in the user's currency",
+    )
