@@ -42,6 +42,8 @@ export interface PreferencesStoreState {
 
 export interface PreferencesStoreActions {
   load: () => Promise<void>
+  /** Applies a language choice locally before the user is authenticated. */
+  setLanguageLocally: (language: LanguageCode) => void
   /** Applies the change at once. Resolves false (and undoes it) when saving fails. */
   update: (patch: PreferencesPatch) => Promise<boolean>
 }

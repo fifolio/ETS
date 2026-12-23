@@ -46,9 +46,18 @@ export interface SummaryStoreActions {
 
 export type StatTone = "neutral" | "time" | "money" | "danger"
 
+export interface TimeSaved {
+  amount: string
+  unit: "hours" | "minutes" | null
+}
+
 export interface StatTileData {
   id: string
   labelKey: MessageKey
   value: string
   tone: StatTone
+  /** The abbreviation shown after the value (for time saved). */
+  unitKey?: MessageKey
+  /** The sentence that explains `unitKey`. */
+  legendKey?: MessageKey
 }

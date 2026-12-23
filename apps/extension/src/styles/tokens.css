@@ -38,6 +38,13 @@
   color: var(--ets-fg);
 }
 
+.ets-dialog[dir="rtl"],
+.ets-box[dir="rtl"],
+.ets-pill[dir="rtl"] {
+  --ets-rtl-font-size-adjust: 1px;
+  font-size: calc(14px + var(--ets-rtl-font-size-adjust));
+}
+
 /* The widget's own placement. */
 .ets-root {
   position: fixed;

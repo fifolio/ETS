@@ -2,10 +2,14 @@ import { LANGUAGE_NAMES } from "~constants/language-names"
 import { useTranslate } from "~hooks/use-translate"
 import { AVAILABLE_LANGUAGES } from "~lib/preferences/available-languages"
 import { useLocaleStore } from "~stores/locale/locale-store"
-import type { PreferenceControlProps } from "~types/dialog"
 import type { LanguageCode } from "~types/i18n"
 
-export function LanguageSelect({ disabled, onSave }: PreferenceControlProps) {
+interface LanguageSelectProps {
+  disabled: boolean
+  onChange: (language: LanguageCode) => void
+}
+
+export function LanguageSelect({ disabled, onChange }: LanguageSelectProps) {
   const t = useTranslate()
   const language = useLocaleStore((state) => state.language)
 
@@ -16,7 +20,7 @@ export function LanguageSelect({ disabled, onSave }: PreferenceControlProps) {
         className="ets-input"
         value={language}
         disabled={disabled}
-        onChange={(event) => onSave({ language: event.target.value as LanguageCode })}>
+        onChange={(event) => onChange(event.target.value as LanguageCode)}>
         {AVAILABLE_LANGUAGES.map((code) => (
           <option key={code} value={code}>
             {LANGUAGE_NAMES[code]}

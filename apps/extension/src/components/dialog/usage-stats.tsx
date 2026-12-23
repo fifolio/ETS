@@ -25,21 +25,26 @@ export function UsageStats() {
     )
   }
 
+  const tiles = buildTiles(summary)
+  const legendTile = tiles.find((tile) => tile.legendKey && tile.unitKey)
   const renews = summary?.renewsAt ? formatRenewalDate(summary.renewsAt, language) : ""
 
   return (
     <section className="ets-section">
+      {summary && (
+        <p className="ets-hint">
+          <span>{t("ext.stats.allowance", { count: summary.creditsAllowance })}</span>
+          {renews && <span className="ets-hint__renewal">{t("ext.stats.renews", { date: renews })}</span>}
+        </p>
+      )}
       <h3 className="ets-section__title">{t("ext.stats.title")}</h3>
       <div className="ets-stats">
-        {buildTiles(summary).map((tile) => (
+        {tiles.map((tile) => (
           <StatTile key={tile.id} {...tile} />
         ))}
       </div>
-      {summary && (
-        <p className="ets-hint">
-          {t("ext.stats.allowance", { count: summary.creditsAllowance })}
-          {renews && ` · ${t("ext.stats.renews", { date: renews })}`}
-        </p>
+      {legendTile?.legendKey && legendTile.unitKey && (
+        <p className="ets-legend">{t(legendTile.legendKey, { unit: t(legendTile.unitKey) })}</p>
       )}
     </section>
   )

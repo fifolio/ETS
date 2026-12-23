@@ -6,9 +6,11 @@ import { useAuthStore } from "~stores/auth/auth-store"
 import { useSummaryStore } from "~stores/summary/summary-store"
 
 import { AccountCard } from "./account-card"
+import { HelpLink } from "./help-link"
 import { PreferencesSection } from "./preferences-section"
 import { StatusNotices } from "./status-notices"
 import { UsageStats } from "./usage-stats"
+
 
 export function AccountPanel() {
   const t = useTranslate()
@@ -36,6 +38,7 @@ export function AccountPanel() {
           {t("ext.account.logout")}
         </button>
       </div>
+      <HelpLink />
     </div>
   )
 }

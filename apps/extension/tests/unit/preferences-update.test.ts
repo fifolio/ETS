@@ -40,4 +40,12 @@ describe("preferences update", () => {
     expect(useLocaleStore.getState().language).toBe("en")
     expect(announce).not.toHaveBeenCalled()
   })
+
+  it("applies a language choice locally before authentication", () => {
+    usePreferencesStore.getState().setLanguageLocally("ar")
+
+    expect(useLocaleStore.getState().language).toBe("ar")
+    expect(usePreferencesStore.getState().direction).toBe("rtl")
+    expect(send).not.toHaveBeenCalled()
+  })
 })
