@@ -14,11 +14,11 @@ export function ReasoningBox({ result }: { result: EvaluationResult }) {
   return (
     <section className="ets-box" dir={direction} aria-label={t("ext.reasoning.title")}>
       <div className="ets-box__content">
+        {result.already_evaluated && <p className="ets-note">{t("ext.reasoning.stored")}</p>}
         <div className="ets-box__top">
           <MatchGauge score={result.score} />
           <p className="ets-box__summary">{result.summary}</p>
         </div>
-        {result.already_evaluated && <p className="ets-note">{t("ext.reasoning.stored")}</p>}
         <FitIndicators fit={result.fit} />
         <SkillChips titleKey="ext.reasoning.skillsMatching" skills={result.matching_skills} tone="good" />
         <SkillChips titleKey="ext.reasoning.skillsMissing" skills={result.missing_skills} tone="bad" />

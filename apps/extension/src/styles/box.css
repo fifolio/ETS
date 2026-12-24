@@ -46,9 +46,14 @@
 }
 
 .ets-note {
-  margin: -8px 0 0;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--ets-border);
+  border-inline-start: 3px solid var(--ets-light-a);
+  border-radius: 12px;
+  background: var(--ets-bg-soft);
+  color: var(--ets-fg);
   font-size: calc(12px + var(--ets-rtl-font-size-adjust, 0px));
-  color: var(--ets-muted);
 }
 
 .ets-section {
