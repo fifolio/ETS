@@ -6,7 +6,7 @@ on:
       - "apps/extension/**"
       - ".github/workflows/extension.yml"
   push:
-    branches: [main]
+    branches: [main, v1/core]
     paths:
       - "apps/extension/**"
 
