@@ -13,7 +13,7 @@ export function PreferencesSection() {
     <section className="ets-section">
       <h3 className="ets-section__title">{t("ext.prefs.title")}</h3>
       <ModeSwitch disabled={saving} onSave={save} />
-      <LanguageSelect disabled={saving} onChange={(language) => save({ language })} />
+      {/* <LanguageSelect disabled={saving} onChange={(language) => save({ language })} /> */}
       <ThemeToggle disabled={saving} onSave={save} />
       {failed && (
         <p className="ets-alert" role="alert">
