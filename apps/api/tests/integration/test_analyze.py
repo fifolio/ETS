@@ -95,7 +95,8 @@ def test_the_candidates_preferences_are_sent_to_the_model_with_the_cv(
     )
     app.dependency_overrides[get_current_user] = lambda: user
     monkeypatch.setattr(
-        "app.routers.analyze.analyze", lambda cv, job: seen.append(cv) or FAKE_RESULT
+        "app.routers.analyze.analyze",
+        lambda cv, job, language="English": seen.append(cv) or FAKE_RESULT,
     )
     monkeypatch.setattr("app.routers.analyze.record_evaluation", lambda *args: None)
 
@@ -107,7 +108,8 @@ def test_the_candidates_preferences_are_sent_to_the_model_with_the_cv(
 def test_without_preferences_the_cv_is_sent_alone(monkeypatch, stored_cv, logged_in):
     seen = []
     monkeypatch.setattr(
-        "app.routers.analyze.analyze", lambda cv, job: seen.append(cv) or FAKE_RESULT
+        "app.routers.analyze.analyze",
+        lambda cv, job, language="English": seen.append(cv) or FAKE_RESULT,
     )
     monkeypatch.setattr("app.routers.analyze.record_evaluation", lambda *args: None)
 
@@ -118,7 +120,9 @@ def test_without_preferences_the_cv_is_sent_alone(monkeypatch, stored_cv, logged
 
 def test_analyze_returns_the_verdict_and_records_the_evaluation(monkeypatch, stored_cv):
     recorded = []
-    monkeypatch.setattr("app.routers.analyze.analyze", lambda cv, job: FAKE_RESULT)
+    monkeypatch.setattr(
+        "app.routers.analyze.analyze", lambda cv, job, language="English": FAKE_RESULT
+    )
     monkeypatch.setattr(
         "app.routers.analyze.record_evaluation", lambda *args: recorded.append(args)
     )
@@ -144,7 +148,10 @@ def test_a_page_evaluated_before_returns_the_stored_result_and_counts_nothing(
     monkeypatch.setattr(
         "app.routers.analyze.find_previous_evaluation", lambda user_id, url: FAKE_RESULT
     )
-    monkeypatch.setattr("app.routers.analyze.analyze", lambda cv, job: calls.append("analyze"))
+    monkeypatch.setattr(
+        "app.routers.analyze.analyze",
+        lambda cv, job, language="English": calls.append("analyze"),
+    )
     monkeypatch.setattr(
         "app.routers.analyze.record_evaluation", lambda *args: calls.append("record")
     )
@@ -186,7 +193,7 @@ def test_analyze_rejects_short_job_text():
 
 
 def test_analyze_model_failure_returns_502(monkeypatch, stored_cv):
-    def boom(cv, job):
+    def boom(cv, job, language="English"):
         raise ValueError("model exploded")
 
     monkeypatch.setattr("app.routers.analyze.analyze", boom)
@@ -194,7 +201,7 @@ def test_analyze_model_failure_returns_502(monkeypatch, stored_cv):
 
 
 def test_analyze_missing_key_returns_503(monkeypatch, stored_cv):
-    def no_key(cv, job):
+    def no_key(cv, job, language="English"):
         raise RuntimeError("GROQ_API_KEY is not set")
 
     monkeypatch.setattr("app.routers.analyze.analyze", no_key)
@@ -203,7 +210,9 @@ def test_analyze_missing_key_returns_503(monkeypatch, stored_cv):
 
 def test_the_install_id_header_reaches_the_bookkeeping(monkeypatch, stored_cv):
     recorded = []
-    monkeypatch.setattr("app.routers.analyze.analyze", lambda cv, job: FAKE_RESULT)
+    monkeypatch.setattr(
+        "app.routers.analyze.analyze", lambda cv, job, language="English": FAKE_RESULT
+    )
     monkeypatch.setattr(
         "app.routers.analyze.record_evaluation", lambda *args: recorded.append(args)
     )
@@ -248,7 +257,9 @@ def test_an_install_that_was_removed_is_refused(monkeypatch, stored_cv):
 
 
 def test_a_registered_install_is_accepted(monkeypatch, stored_cv):
-    monkeypatch.setattr("app.routers.analyze.analyze", lambda cv, job: FAKE_RESULT)
+    monkeypatch.setattr(
+        "app.routers.analyze.analyze", lambda cv, job, language="English": FAKE_RESULT
+    )
     monkeypatch.setattr("app.routers.analyze.record_evaluation", lambda *args: None)
 
     response = client.post(
@@ -263,7 +274,9 @@ def test_a_request_without_an_install_id_is_not_checked(monkeypatch, stored_cv):
         raise AssertionError("must not be looked up")
 
     monkeypatch.setattr("app.routers.analyze.find_extension_id", fail)
-    monkeypatch.setattr("app.routers.analyze.analyze", lambda cv, job: FAKE_RESULT)
+    monkeypatch.setattr(
+        "app.routers.analyze.analyze", lambda cv, job, language="English": FAKE_RESULT
+    )
     monkeypatch.setattr("app.routers.analyze.record_evaluation", lambda *args: None)
 
     assert client.post("/analyze", json=VALID_PAYLOAD).status_code == 200
@@ -272,7 +285,10 @@ def test_a_request_without_an_install_id_is_not_checked(monkeypatch, stored_cv):
 def test_a_page_outside_the_users_job_boards_is_refused(monkeypatch, stored_cv):
     calls = []
     monkeypatch.setattr("app.routers.analyze.is_job_url_allowed", lambda user, url: False)
-    monkeypatch.setattr("app.routers.analyze.analyze", lambda cv, job: calls.append("analyze"))
+    monkeypatch.setattr(
+        "app.routers.analyze.analyze",
+        lambda cv, job, language="English": calls.append("analyze"),
+    )
 
     response = client.post("/analyze", json=VALID_PAYLOAD)
 
@@ -290,7 +306,9 @@ def test_the_job_board_check_gets_the_user_and_the_page_address(monkeypatch, sto
         return True
 
     monkeypatch.setattr("app.routers.analyze.is_job_url_allowed", fake_check)
-    monkeypatch.setattr("app.routers.analyze.analyze", lambda cv, job: FAKE_RESULT)
+    monkeypatch.setattr(
+        "app.routers.analyze.analyze", lambda cv, job, language="English": FAKE_RESULT
+    )
     monkeypatch.setattr("app.routers.analyze.record_evaluation", lambda *args: None)
 
     client.post("/analyze", json=VALID_PAYLOAD)
@@ -307,7 +325,10 @@ def test_a_request_without_a_job_url_is_rejected(stored_cv):
 def test_out_of_credits_returns_402_without_calling_the_model(monkeypatch, stored_cv):
     calls = []
     monkeypatch.setattr("app.routers.analyze.reserve_credits", lambda user_id: None)
-    monkeypatch.setattr("app.routers.analyze.analyze", lambda cv, job: calls.append("analyze"))
+    monkeypatch.setattr(
+        "app.routers.analyze.analyze",
+        lambda cv, job, language="English": calls.append("analyze"),
+    )
 
     response = client.post("/analyze", json=VALID_PAYLOAD)
 
@@ -320,7 +341,7 @@ def test_out_of_credits_returns_402_without_calling_the_model(monkeypatch, store
 def test_the_credit_account_is_set_up_and_a_credit_is_reserved_before_the_model_runs(
     monkeypatch, stored_cv, credits
 ):
-    def fake_analyze(cv, job):
+    def fake_analyze(cv, job, language="English"):
         credits.append(("analyze",))
         return FAKE_RESULT
 
@@ -333,7 +354,9 @@ def test_the_credit_account_is_set_up_and_a_credit_is_reserved_before_the_model_
 
 
 def test_a_successful_evaluation_keeps_the_credit_spent(monkeypatch, stored_cv, credits):
-    monkeypatch.setattr("app.routers.analyze.analyze", lambda cv, job: FAKE_RESULT)
+    monkeypatch.setattr(
+        "app.routers.analyze.analyze", lambda cv, job, language="English": FAKE_RESULT
+    )
     monkeypatch.setattr("app.routers.analyze.record_evaluation", lambda *args: None)
 
     client.post("/analyze", json=VALID_PAYLOAD)
@@ -342,7 +365,7 @@ def test_a_successful_evaluation_keeps_the_credit_spent(monkeypatch, stored_cv, 
 
 
 def test_a_failed_model_call_refunds_the_credit(monkeypatch, stored_cv, credits):
-    def boom(cv, job):
+    def boom(cv, job, language="English"):
         raise ValueError("model exploded")
 
     monkeypatch.setattr("app.routers.analyze.analyze", boom)
@@ -352,7 +375,7 @@ def test_a_failed_model_call_refunds_the_credit(monkeypatch, stored_cv, credits)
 
 
 def test_a_missing_ai_key_refunds_the_credit(monkeypatch, stored_cv, credits):
-    def no_key(cv, job):
+    def no_key(cv, job, language="English"):
         raise RuntimeError("GROQ_API_KEY is not set")
 
     monkeypatch.setattr("app.routers.analyze.analyze", no_key)
@@ -373,7 +396,9 @@ def test_a_page_evaluated_before_costs_no_credit(monkeypatch, stored_cv, credits
 
 def test_a_evaluation_is_announced_in_the_notifications(monkeypatch, stored_cv):
     sent = []
-    monkeypatch.setattr("app.routers.analyze.analyze", lambda cv, job: FAKE_RESULT)
+    monkeypatch.setattr(
+        "app.routers.analyze.analyze", lambda cv, job, language="English": FAKE_RESULT
+    )
     monkeypatch.setattr("app.routers.analyze.record_evaluation", lambda *args: None)
     monkeypatch.setattr("app.routers.analyze.notify_user", lambda *args: sent.append(args))
 

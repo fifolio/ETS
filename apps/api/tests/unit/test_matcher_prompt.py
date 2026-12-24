@@ -12,15 +12,20 @@ def test_writes_in_english_when_no_language_is_given():
     assert "in English" in render()
 
 
-def test_writes_in_the_given_language():
-    text = render(language="Arabic")
-    assert "in Arabic" in text
-    assert "English" not in text
+def test_asks_for_the_given_language_in_the_rule_and_the_reminder():
+    text = render(language="Arabic (العربية)")
+    assert "Write every text a person reads in Arabic (العربية)" in text
+    assert "and every red flag in Arabic (العربية)." in text
 
 
-def test_language_name_comes_from_the_account_choice():
+def test_names_titles_explicitly():
+    assert "the title AND the detail" in render()
+
+
+def test_language_name_includes_the_native_name():
+    arabic = find_language("ar")
+    assert arabic is not None
+    name = ai_language_name({"language": "ar"})
+    assert arabic.name in name and arabic.native_name in name
     assert ai_language_name({}) == "English"
     assert ai_language_name({"language": "xx"}) == "English"
-    french = find_language("fr")
-    assert french is not None
-    assert ai_language_name({"language": "fr"}) == french.name

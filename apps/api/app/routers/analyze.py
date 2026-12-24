@@ -19,6 +19,7 @@ from app.services.extensions.find_extension_id import find_extension_id
 from app.services.extensions.record_extension_use import record_extension_use
 from app.services.job_boards.is_job_url_allowed import is_job_url_allowed
 from app.services.notifications.notify_user import notify_user
+from app.services.preferences.ai_language_name import ai_language_name
 from app.services.profile.with_candidate_profile import with_candidate_profile
 from app.services.usage.record_evaluation import record_evaluation
 from app.types.verified_user import VerifiedUser
@@ -92,7 +93,11 @@ def analyze_job(
         )
 
     try:
-        result = analyze(with_candidate_profile(cv.text, user.prefs), payload.job_text)
+        result = analyze(
+            with_candidate_profile(cv.text, user.prefs),
+            payload.job_text,
+            ai_language_name(user.prefs),
+        )
     except RuntimeError as exc:
         refund_credits(user.id, reserved)
         logger.error("AI service is not configured: %s", exc)

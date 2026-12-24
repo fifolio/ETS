@@ -6,8 +6,12 @@ from app.services.preferences.normalize_language import normalize_language
 
 
 def ai_language_name(prefs: dict[str, Any]) -> str:
-    """The English name of the language the AI should write in: the account's choice."""
+    """The language the AI should write in, named in English and in the language itself."""
     language = find_language(normalize_language(prefs.get("language"))) or find_language(
         DEFAULT_LANGUAGE
     )
-    return language.name if language else "English"
+    if language is None:
+        return "English"
+    if language.native_name == language.name:
+        return language.name
+    return f"{language.name} ({language.native_name})"
