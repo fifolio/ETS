@@ -1,0 +1,36 @@
+name: Extension
+
+on:
+  pull_request:
+    paths:
+      - "apps/extension/**"
+      - ".github/workflows/extension.yml"
+  push:
+    branches: [main]
+    paths:
+      - "apps/extension/**"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/extension
+    env:
+      PLASMO_PUBLIC_API_URL: http://localhost:8000
+      PLASMO_PUBLIC_WEB_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/extension/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build:check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ets-extension-chrome
+          path: apps/extension/build/chrome-mv3-prod
