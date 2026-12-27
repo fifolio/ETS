@@ -1,6 +1,6 @@
 import type { JobBoardId, JobSelectors } from "~types/job"
 
-export const JOB_SELECTORS: Record<JobBoardId, JobSelectors> = {
+export const JOB_SELECTORS: Partial<Record<JobBoardId, JobSelectors>> = {
   linkedin: {
     title: [
       "[data-sdui-screen*='JobDetails'] a[href*='/jobs/view/']",

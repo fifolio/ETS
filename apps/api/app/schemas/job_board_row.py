@@ -8,3 +8,4 @@ class JobBoardRow(BaseModel):
     url: str
     minPlan: str | None = None
     isActive: bool = True
+    hosts: list[str] | None = None

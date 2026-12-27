@@ -1,16 +1,22 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
 
+import { READ_COMPARISON_KEYS } from "~constants/read-comparison"
 import { useCurrentJob } from "~hooks/use-current-job"
 import { useTranslate } from "~hooks/use-translate"
+import { compareReads } from "~lib/jobs/compare-reads"
+import { findBoard } from "~lib/jobs/detect-board"
 import { findJobPage } from "~lib/jobs/find-job-page"
+import { fingerprintText } from "~lib/jobs/fingerprint-text"
 import { probeSelectors } from "~lib/jobs/probe-selectors"
 import { waitForJobContent } from "~lib/jobs/wait-for-job-content"
+import type { ReadSnapshot } from "~types/job"
 
 export function PageDiagnostic() {
   const t = useTranslate()
   const job = useCurrentJob()
   const [report, setReport] = useState("")
   const [busy, setBusy] = useState(false)
+  const previous = useRef<ReadSnapshot | null>(null)
 
   async function handleRead() {
     if (!job) {
@@ -23,22 +29,38 @@ export function PageDiagnostic() {
       previousText: "",
       isCurrent: () => findJobPage(window.location.href, document)?.url === job.url
     })
-    setReport(
-      content
-        ? JSON.stringify(
-            {
-              title: content.title,
-              company: content.company,
-              characters: content.text.length,
-              matched: content.matched,
-              start: content.text.slice(0, 300),
-              end: content.text.slice(-300)
+    if (content) {
+      const snapshot: ReadSnapshot = {
+        href: window.location.href,
+        fingerprint: fingerprintText(content.text)
+      }
+      const comparison = compareReads(previous.current, snapshot)
+      previous.current = snapshot
+      const board = findBoard(window.location.hostname, window.location.pathname)
+      setReport(
+        JSON.stringify(
+          {
+            board: board && {
+              id: board.id,
+              status: board.status,
+              identity: board.identity ?? "address"
             },
-            null,
-            2
-          )
-        : `${t("ext.dev.noContent")}\n${JSON.stringify(probeSelectors(job.board), null, 2)}`
-    )
+            idFrom: job.jobId.startsWith("content-") ? "content" : "address",
+            compared: t(READ_COMPARISON_KEYS[comparison]),
+            title: content.title,
+            company: content.company,
+            characters: content.text.length,
+            matched: content.matched,
+            start: content.text.slice(0, 300),
+            end: content.text.slice(-300)
+          },
+          null,
+          2
+        )
+      )
+    } else {
+      setReport(`${t("ext.dev.noContent")}\n${JSON.stringify(probeSelectors(job.board), null, 2)}`)
+    }
     setBusy(false)
   }
 

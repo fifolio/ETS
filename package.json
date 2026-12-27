@@ -1,0 +1,5 @@
+{
+  "devDependencies": {
+    "node-appwrite": "^33.1.0"
+  }
+}

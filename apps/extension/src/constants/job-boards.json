@@ -1,0 +1,421 @@
+[
+  {
+    "id": "linkedin",
+    "name": "LinkedIn",
+    "status": "verified",
+    "hosts": [
+      "linkedin.com"
+    ]
+  },
+  {
+    "id": "indeed",
+    "name": "Indeed",
+    "status": "verified",
+    "hosts": [
+      "indeed.com",
+      "indeed.co.uk",
+      "indeed.ca",
+      "indeed.com.au",
+      "indeed.co.in",
+      "indeed.de",
+      "indeed.fr",
+      "indeed.ie",
+      "indeed.nl",
+      "indeed.be",
+      "indeed.at",
+      "indeed.ch",
+      "indeed.es",
+      "indeed.it",
+      "indeed.com.br",
+      "indeed.com.mx",
+      "indeed.com.ar",
+      "indeed.sg",
+      "indeed.com.hk",
+      "indeed.co.nz"
+    ]
+  },
+  {
+    "id": "glassdoor",
+    "name": "Glassdoor",
+    "status": "verified",
+    "hosts": [
+      "glassdoor.com",
+      "glassdoor.ca",
+      "glassdoor.com.mx",
+      "glassdoor.co.uk",
+      "glassdoor.ie",
+      "glassdoor.de",
+      "glassdoor.fr",
+      "glassdoor.es",
+      "glassdoor.it",
+      "glassdoor.nl",
+      "glassdoor.be",
+      "glassdoor.at",
+      "glassdoor.ch",
+      "glassdoor.co.in",
+      "glassdoor.sg",
+      "glassdoor.com.hk",
+      "glassdoor.com.au",
+      "glassdoor.co.nz",
+      "glassdoor.com.br",
+      "glassdoor.com.ar"
+    ]
+  },
+  {
+    "id": "tanitjobs",
+    "name": "Tanitjobs",
+    "status": "unverified",
+    "hosts": [
+      "tanitjobs.com"
+    ],
+    "identity": "content"
+  },
+  {
+    "id": "keejob",
+    "name": "Keejob",
+    "status": "verified",
+    "hosts": [
+      "keejob.com"
+    ],
+    "address": "^/offres-emploi/(\\d+)/"
+  },
+  {
+    "id": "tunisietravail",
+    "name": "Tunisie Travail",
+    "status": "unverified",
+    "hosts": [
+      "tunisietravail.net"
+    ],
+    "address": "^/[^/?#]+-(\\d{5,})/?(?:[?#]|$)"
+  },
+  {
+    "id": "optioncarriere",
+    "name": "Optioncarriere Tunisia",
+    "status": "verified",
+    "hosts": [
+      "optioncarriere.tn"
+    ],
+    "address": "^/jobad/([0-9a-z]{16,})"
+  },
+  {
+    "id": "emploitunisie",
+    "name": "EmploiTunisie",
+    "status": "unverified",
+    "hosts": [
+      "emploitunisie.com"
+    ],
+    "address": "^/offre-emploi-tunisie/[^/?#]+-(\\d+)/?"
+  },
+  {
+    "id": "rekrute",
+    "name": "ReKrute",
+    "status": "unverified",
+    "hosts": [
+      "rekrute.com"
+    ],
+    "address": "^/offre-emploi-[^/?#]+-(\\d+)\\.html"
+  },
+  {
+    "id": "farojob",
+    "name": "Farojob",
+    "status": "verified",
+    "hosts": [
+      "farojob.net"
+    ],
+    "address": "^/jobs/([^/?#]+)/?(?:[?#]|$)"
+  },
+  {
+    "id": "jobiclub",
+    "name": "Jobiclub",
+    "status": "unverified",
+    "hosts": [
+      "jobiclub.com"
+    ],
+    "identity": "content"
+  },
+  {
+    "id": "offre-emploi",
+    "name": "Offre Emploi",
+    "status": "unverified",
+    "hosts": [
+      "offre-emploi.tn"
+    ],
+    "address": "^/offres-emploi/(?:[^/?#]+/)?[^/?#]+-(\\d+)/?(?:[?#]|$)"
+  },
+  {
+    "id": "monster",
+    "name": "Monster",
+    "status": "unverified",
+    "hosts": [
+      "monster.com",
+      "monster.ca",
+      "monster.de",
+      "monster.es",
+      "monster.fr",
+      "monster.ie",
+      "monster.it",
+      "monster.nl",
+      "monster.se",
+      "monster.co.uk"
+    ],
+    "address": "^/job-openings/[^/?#]+-({uuid})"
+  },
+  {
+    "id": "ziprecruiter",
+    "name": "ZipRecruiter",
+    "status": "verified",
+    "hosts": [
+      "ziprecruiter.com",
+      "ziprecruiter.com.au",
+      "ziprecruiter.nz",
+      "ziprecruiter.in",
+      "ziprecruiter.co.uk",
+      "ziprecruiter.de",
+      "ziprecruiter.ie",
+      "ziprecruiter.fr"
+    ],
+    "address": "[?&]jid=([0-9a-f]{8,})",
+    "keepParams": [
+      "jid"
+    ]
+  },
+  {
+    "id": "careerbuilder",
+    "name": "CareerBuilder",
+    "status": "unverified",
+    "hosts": [
+      "careerbuilder.com",
+      "careerbuilder.ca",
+      "careerbuilder.co.uk"
+    ],
+    "address": "^/job-details/[^/?#]+-({uuid})"
+  },
+  {
+    "id": "wellfound",
+    "name": "Wellfound",
+    "status": "verified",
+    "hosts": [
+      "wellfound.com"
+    ],
+    "address": "^(?:/company/[^/?#]+)?/jobs/(\\d+)-"
+  },
+  {
+    "id": "dice",
+    "name": "Dice",
+    "status": "unverified",
+    "hosts": [
+      "dice.com"
+    ],
+    "address": "^/job-detail/({uuid})"
+  },
+  {
+    "id": "eures",
+    "name": "EURES",
+    "status": "verified",
+    "hosts": [
+      "eures.europa.eu"
+    ],
+    "address": "jv-details/([^/?#&]+)",
+    "keepParams": [
+      "lang"
+    ],
+    "keepHash": true
+  },
+  {
+    "id": "reed",
+    "name": "Reed",
+    "status": "unverified",
+    "hosts": [
+      "reed.co.uk"
+    ],
+    "address": "^/jobs/[^/?#]+/(\\d+)",
+    "selectors": {
+      "title": [
+        "[data-qa='job-details-drawer-modal-main-wrapper'] h1",
+        "[data-qa='job-details-drawer-modal-main-wrapper'] h2"
+      ],
+      "company": [],
+      "description": [
+        "[data-qa='job-details-drawer-modal-main-wrapper']"
+      ]
+    }
+  },
+  {
+    "id": "seek",
+    "name": "SEEK",
+    "status": "unverified",
+    "hosts": [
+      "au.seek.com",
+      "nz.seek.com"
+    ],
+    "address": "^/job/(\\d+)|[?&]jobId=(\\d+)",
+    "canonical": "/job/{id}",
+    "selectors": {
+      "title": [
+        "[data-automation='job-detail-title']"
+      ],
+      "company": [
+        "[data-automation='advertiser-name']"
+      ],
+      "description": [
+        "[data-automation='jobAdDetails']",
+        "[data-automation='jobDetailsPage']",
+        "[role='dialog'][aria-label='Job details']"
+      ]
+    }
+  },
+  {
+    "id": "jobstreet",
+    "name": "JobStreet",
+    "status": "unverified",
+    "hosts": [
+      "jobstreet.com",
+      "my.jobstreet.com",
+      "sg.jobstreet.com",
+      "ph.jobstreet.com",
+      "id.jobstreet.com"
+    ],
+    "address": "^/job/(\\d+)|[?&]jobId=(\\d+)",
+    "canonical": "/job/{id}",
+    "selectors": {
+      "title": [
+        "[data-automation='job-detail-title']"
+      ],
+      "company": [
+        "[data-automation='advertiser-name']"
+      ],
+      "description": [
+        "[data-automation='jobAdDetails']",
+        "[data-automation='jobDetailsPage']",
+        "[role='dialog'][aria-label='Job details']"
+      ]
+    }
+  },
+  {
+    "id": "bayt",
+    "name": "Bayt",
+    "status": "unverified",
+    "hosts": [
+      "bayt.com"
+    ],
+    "address": "^/[a-z]{2}/[^/?#]+/jobs/[^/?#]+-(\\d+)/?(?:[?#]|$)|[?&]jobId=(\\d+)",
+    "keepParams": [
+      "jobId"
+    ],
+    "selectors": {
+      "title": [
+        "#jobViewJobTitle",
+        "h1[data-jb-field='title']"
+      ],
+      "company": [
+        "#jsMiniJobView a[href$='-jobs/']"
+      ],
+      "description": [
+        "div[data-jb-field='description']"
+      ]
+    }
+  },
+  {
+    "id": "gulftalent",
+    "name": "GulfTalent",
+    "status": "unverified",
+    "hosts": [
+      "gulftalent.com"
+    ],
+    "address": "^/[^/?#]+/jobs/[^/?#]+-(\\d+)/?(?:[?#]|$)",
+    "selectors": {
+      "title": [
+        "h1[data-cy='job-title']"
+      ],
+      "company": [],
+      "description": [
+        "div.panel-body.job-description"
+      ]
+    }
+  },
+  {
+    "id": "naukrigulf",
+    "name": "Naukrigulf",
+    "status": "unverified",
+    "hosts": [
+      "naukrigulf.com"
+    ],
+    "address": "^/job-listings-[^?#]*-(\\d{10,})|-jid-(\\d+)"
+  },
+  {
+    "id": "weworkremotely",
+    "name": "We Work Remotely",
+    "status": "verified",
+    "hosts": [
+      "weworkremotely.com"
+    ],
+    "address": "^/remote-jobs/(?!new(?:[/?#]|$)|search)([^/?#]+)"
+  },
+  {
+    "id": "remoteok",
+    "name": "Remote OK",
+    "status": "verified",
+    "hosts": [
+      "remoteok.com"
+    ],
+    "address": "^/remote-jobs/[^/?#]+-(\\d+)/?(?:[?#]|$)"
+  },
+  {
+    "id": "remotive",
+    "name": "Remotive",
+    "status": "verified",
+    "hosts": [
+      "remotive.com"
+    ],
+    "address": "^/remote[-/]jobs/[^/?#]+/[^/?#]*-(\\d+)/?(?:[?#]|$)"
+  },
+  {
+    "id": "flexjobs",
+    "name": "FlexJobs",
+    "status": "unverified",
+    "hosts": [
+      "flexjobs.com"
+    ],
+    "address": "^/publicjobs/([^/?#]+)|/publicjobs\\?(?:.*&)?id=({uuid})",
+    "keepParams": [
+      "id"
+    ]
+  },
+  {
+    "id": "workingnomads",
+    "name": "Working Nomads",
+    "status": "unverified",
+    "hosts": [
+      "workingnomads.com"
+    ],
+    "address": "^/jobs/([^/?#]+)/?(?:[?#]|$)|^/jobs/?\\?(?:.*&)?job=([^&#]+)",
+    "canonical": "/jobs/{id}"
+  },
+  {
+    "id": "himalayas",
+    "name": "Himalayas",
+    "status": "verified",
+    "hosts": [
+      "himalayas.app"
+    ],
+    "address": "^/companies/[^/?#]+/jobs/([^/?#]+)"
+  },
+  {
+    "id": "remoteco",
+    "name": "Remote.co",
+    "status": "verified",
+    "hosts": [
+      "remote.co"
+    ],
+    "address": "^/job-details/([^/?#]+)"
+  },
+  {
+    "id": "justremote",
+    "name": "JustRemote",
+    "status": "verified",
+    "hosts": [
+      "justremote.co"
+    ],
+    "address": "^/remote-[a-z-]+-jobs/([^/?#]+)"
+  }
+]

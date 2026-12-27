@@ -1,30 +1,47 @@
-import { MAX_TITLE_LENGTH, MIN_DESCRIPTION_LENGTH } from "~constants/job-reading"
 import { JOB_SELECTORS } from "~constants/job-selectors"
-import type { JobBoardId, JobPageContent } from "~types/job"
+import type { JobBoardId, JobPageContent, JobSelectors } from "~types/job"
 
-import { cleanJobText } from "./clean-job-text"
-import { composeJobText } from "./compose-job-text"
-import { firstMatch } from "./first-match"
-import { toSingleLine } from "./to-single-line"
+import { getBoard } from "./detect-board"
+import { hasJobAddress } from "./has-job-address"
+import { readJobPosting } from "./read-job-posting"
+import { readMainText } from "./read-main-text"
+import { composeParts, readSelectorParts, readWithSelectors } from "./read-with-selectors"
 
-export function readJobPage(board: JobBoardId, root: ParentNode = document): JobPageContent | null {
-  const selectors = JOB_SELECTORS[board]
-  const description = firstMatch(root, selectors.description, MIN_DESCRIPTION_LENGTH)
-  if (!description) return null
+/** Selectors first. A missing title or company is taken from the JobPosting data, if the page has it. */
+function readWithBoardSelectors(selectors: JobSelectors, root: ParentNode): JobPageContent | null {
+  const parts = readSelectorParts(selectors, root)
+  if (!parts) return readJobPosting(root)
+  if (parts.title && parts.company) return composeParts(parts)
 
-  const title = firstMatch(root, selectors.title)
-  const company = firstMatch(root, selectors.company)
-  const titleText = toSingleLine(title?.text ?? "").slice(0, MAX_TITLE_LENGTH)
-  const companyText = toSingleLine(company?.text ?? "")
-
-  return {
-    title: titleText,
-    company: companyText,
-    text: composeJobText(titleText, companyText, cleanJobText(description.text)),
+  const posting = readJobPosting(root)
+  if (!posting) return composeParts(parts)
+  return composeParts({
+    ...parts,
+    title: parts.title || posting.title,
+    company: parts.company || posting.company,
     matched: {
-      title: title?.selector ?? "",
-      company: company?.selector ?? "",
-      description: description.selector
+      title: parts.title ? parts.matched.title : posting.matched.title,
+      company: parts.company ? parts.matched.company : posting.company ? posting.matched.company : "",
+      description: parts.matched.description
     }
-  }
+  })
+}
+
+/**
+ * Boards tuned by hand (JOB_SELECTORS) are read with their selectors alone. A board with
+ * selectors in the registry tries them, then its JobPosting data. Any other board is read
+ * from its JobPosting data and, only when the address names a job, the main text of the page.
+ */
+export function readJobPage(
+  board: JobBoardId,
+  root: ParentNode = document,
+  href: string = window.location.href
+): JobPageContent | null {
+  const tuned = JOB_SELECTORS[board]
+  if (tuned) return readWithSelectors(tuned, root)
+
+  const selectors = getBoard(board)?.selectors
+  if (selectors) return readWithBoardSelectors(selectors, root)
+
+  return readJobPosting(root) ?? (hasJobAddress(board, href) ? readMainText(root) : null)
 }

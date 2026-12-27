@@ -7,3 +7,4 @@ class JobBoard:
     name: str
     url: str
     min_plan: str
+    hosts: tuple[str, ...] = ()

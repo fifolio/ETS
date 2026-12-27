@@ -1,4 +1,4 @@
-export type JobBoardId = "linkedin" | "indeed" | "glassdoor"
+export type JobBoardId = string
 
 export interface ParsedJob {
   jobId: string
@@ -35,3 +35,10 @@ export interface WaitOptions {
   /** Returns false when the user has moved to another page: the wait stops. */
   isCurrent: () => boolean
 }
+
+export interface ReadSnapshot {
+  href: string
+  fingerprint: string
+}
+
+export type ReadComparison = "first" | "address" | "content" | "reload" | "same"

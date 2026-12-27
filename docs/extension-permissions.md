@@ -13,7 +13,7 @@ ETS asks for the smallest set of permissions it needs. A test
 
 | Access | Why |
 | --- | --- |
-| Job boards (`linkedin.com`, `indeed.com`, `glassdoor.com`) | The content script reads the job post you are viewing and shows the ETS widget. It runs only on these sites. |
+| The job boards listed in `apps/extension/src/constants/job-boards.json` | The content script reads the job post you are viewing and shows the ETS widget. It runs only on these sites. |
 | The ETS API host | The background worker sends the job text to the ETS API to compare it with your CV. Pages never call the API directly. |
 
 ## What the extension does not do
@@ -25,5 +25,4 @@ ETS asks for the smallest set of permissions it needs. A test
 
 ## Adding a job board
 
-Add its address to the `matches` of both content scripts and to this table, in the same
-commit. The guard test checks that both content scripts list the same sites.
+Add an entry to `job-boards.json`, run `npm run sync:matches`, and commit both content scripts.

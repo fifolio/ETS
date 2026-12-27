@@ -14,6 +14,7 @@ def fetch_job_boards() -> list[JobBoard]:
             name=row.data.name,
             url=row.data.url,
             min_plan=normalize_min_plan(row.data.minPlan),
+            hosts=tuple(getattr(row.data, "hosts", None) or ()),
         )
         for row in rows
         if row.data.isActive

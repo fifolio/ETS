@@ -1,11 +1,15 @@
-import type { JobBoardId, JobPageRef, ParsedJob } from "~types/job"
+import type { JobPageRef, ParsedJob } from "~types/job"
 
-import { detectBoard } from "./detect-board"
+import { findBoard } from "./detect-board"
+import { parseBoardPage } from "./parse-board-page"
 import { parseGlassdoor } from "./parse-glassdoor"
 import { parseIndeed } from "./parse-indeed"
 import { parseLinkedin } from "./parse-linkedin"
 
-const PARSERS: Record<JobBoardId, (url: URL, root?: ParentNode) => ParsedJob | null> = {
+type Parser = (url: URL, root?: ParentNode) => ParsedJob | null
+
+/** Boards with their own rules. Every other board uses the generic reader. */
+const CUSTOM_PARSERS: Record<string, Parser> = {
   linkedin: parseLinkedin,
   indeed: parseIndeed,
   glassdoor: parseGlassdoor
@@ -19,8 +23,9 @@ export function findJobPage(href: string, root?: ParentNode): JobPageRef | null 
   } catch {
     return null
   }
-  const board = detectBoard(url.hostname)
+  const board = findBoard(url.hostname, url.pathname)
   if (!board) return null
-  const parsed = PARSERS[board](url, root)
-  return parsed ? { board, jobId: parsed.jobId, url: parsed.url } : null
+  const parser = CUSTOM_PARSERS[board.id]
+  const parsed = parser ? parser(url, root) : parseBoardPage(board, url, root)
+  return parsed ? { board: board.id, jobId: parsed.jobId, url: parsed.url } : null
 }

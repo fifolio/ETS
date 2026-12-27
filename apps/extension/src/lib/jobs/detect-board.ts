@@ -1,8 +1,18 @@
-import { BOARD_HOST_PATTERNS } from "~constants/job-boards"
+import { JOB_BOARDS } from "~constants/job-boards"
+import type { BoardDefinition } from "~types/board"
 import type { JobBoardId } from "~types/job"
 
-export function detectBoard(hostname: string): JobBoardId | null {
+import { hostMatches } from "./host-matches"
+
+export function findBoard(hostname: string, pathname = ""): BoardDefinition | null {
   const host = hostname.toLowerCase()
-  const boards = Object.keys(BOARD_HOST_PATTERNS) as JobBoardId[]
-  return boards.find((board) => BOARD_HOST_PATTERNS[board].test(host)) ?? null
+  return JOB_BOARDS.find((board) => board.hosts.some((entry) => hostMatches(entry, host, pathname))) ?? null
+}
+
+export function detectBoard(hostname: string, pathname = ""): JobBoardId | null {
+  return findBoard(hostname, pathname)?.id ?? null
+}
+
+export function getBoard(id: JobBoardId): BoardDefinition | null {
+  return JOB_BOARDS.find((board) => board.id === id) ?? null
 }

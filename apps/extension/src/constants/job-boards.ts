@@ -1,7 +1,5 @@
-import type { JobBoardId } from "~types/job"
+import type { BoardDefinition } from "~types/board"
 
-export const BOARD_HOST_PATTERNS: Record<JobBoardId, RegExp> = {
-  linkedin: /(^|\.)linkedin\.com$/,
-  indeed: /(^|\.)indeed\.com$/,
-  glassdoor: /(^|\.)glassdoor\.[a-z.]+$/
-}
+import boards from "./job-boards.json"
+
+export const JOB_BOARDS = boards as readonly BoardDefinition[]
