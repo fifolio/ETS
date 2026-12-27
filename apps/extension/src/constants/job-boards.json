@@ -213,7 +213,9 @@
     "name": "EURES",
     "status": "verified",
     "hosts": [
-      "eures.europa.eu"
+      "eures.europa.eu",
+      "europa.eu/eures",
+      "ec.europa.eu/eures"
     ],
     "address": "jv-details/([^/?#&]+)",
     "keepParams": [
@@ -245,6 +247,9 @@
     "name": "SEEK",
     "status": "unverified",
     "hosts": [
+      "seek.com.au",
+      "seek.co.nz",
+      "seek.com",
       "au.seek.com",
       "nz.seek.com"
     ],
@@ -334,10 +339,11 @@
     }
   },
   {
-    "id": "naukrigulf",
-    "name": "Naukrigulf",
+    "id": "naukri",
+    "name": "Naukri",
     "status": "unverified",
     "hosts": [
+      "naukri.com",
       "naukrigulf.com"
     ],
     "address": "^/job-listings-[^?#]*-(\\d{10,})|-jid-(\\d+)"
