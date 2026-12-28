@@ -12,26 +12,7 @@
     "name": "Indeed",
     "status": "verified",
     "hosts": [
-      "indeed.com",
-      "indeed.co.uk",
-      "indeed.ca",
-      "indeed.com.au",
-      "indeed.co.in",
-      "indeed.de",
-      "indeed.fr",
-      "indeed.ie",
-      "indeed.nl",
-      "indeed.be",
-      "indeed.at",
-      "indeed.ch",
-      "indeed.es",
-      "indeed.it",
-      "indeed.com.br",
-      "indeed.com.mx",
-      "indeed.com.ar",
-      "indeed.sg",
-      "indeed.com.hk",
-      "indeed.co.nz"
+      "indeed.com"
     ]
   },
   {
@@ -40,35 +21,49 @@
     "status": "verified",
     "hosts": [
       "glassdoor.com",
-      "glassdoor.ca",
-      "glassdoor.com.mx",
       "glassdoor.co.uk",
-      "glassdoor.ie",
+      "glassdoor.ca",
+      "glassdoor.com.au",
+      "glassdoor.co.in",
       "glassdoor.de",
       "glassdoor.fr",
-      "glassdoor.es",
-      "glassdoor.it",
+      "glassdoor.ie",
       "glassdoor.nl",
       "glassdoor.be",
       "glassdoor.at",
       "glassdoor.ch",
-      "glassdoor.co.in",
+      "glassdoor.es",
+      "glassdoor.it",
+      "glassdoor.com.br",
+      "glassdoor.com.mx",
       "glassdoor.sg",
       "glassdoor.com.hk",
-      "glassdoor.com.au",
       "glassdoor.co.nz",
-      "glassdoor.com.br",
       "glassdoor.com.ar"
     ]
   },
   {
     "id": "tanitjobs",
     "name": "Tanitjobs",
-    "status": "unverified",
+    "status": "verified",
     "hosts": [
       "tanitjobs.com"
     ],
-    "identity": "content"
+    "identity": "content",
+    "selectors": {
+      "title": [
+        "#sj-detail-pane h1.details-header__title",
+        "h1.details-header__title"
+      ],
+      "company": [
+        "#sj-detail-pane li.listing-item__info--item-company",
+        "li.listing-item__info--item-company"
+      ],
+      "description": [
+        "#sj-detail-pane div.detail-offre",
+        "div.detail-offre"
+      ]
+    }
   },
   {
     "id": "keejob",
@@ -82,7 +77,7 @@
   {
     "id": "tunisietravail",
     "name": "Tunisie Travail",
-    "status": "unverified",
+    "status": "verified",
     "hosts": [
       "tunisietravail.net"
     ],
@@ -100,7 +95,7 @@
   {
     "id": "emploitunisie",
     "name": "EmploiTunisie",
-    "status": "unverified",
+    "status": "verified",
     "hosts": [
       "emploitunisie.com"
     ],
@@ -109,7 +104,7 @@
   {
     "id": "rekrute",
     "name": "ReKrute",
-    "status": "unverified",
+    "status": "verified",
     "hosts": [
       "rekrute.com"
     ],
@@ -127,16 +122,30 @@
   {
     "id": "jobiclub",
     "name": "Jobiclub",
-    "status": "unverified",
+    "status": "verified",
     "hosts": [
       "jobiclub.com"
     ],
-    "identity": "content"
+    "address": "[?&]job=(\\d+)",
+    "keepParams": [
+      "job"
+    ],
+    "selectors": {
+      "title": [
+        "section[aria-label='Job details'] header h2"
+      ],
+      "company": [
+        "section[aria-label='Job details'] header h2 + div a"
+      ],
+      "description": [
+        "section[aria-label='Job details'] header + div"
+      ]
+    }
   },
   {
     "id": "offre-emploi",
     "name": "Offre Emploi",
-    "status": "unverified",
+    "status": "verified",
     "hosts": [
       "offre-emploi.tn"
     ],
@@ -145,20 +154,36 @@
   {
     "id": "monster",
     "name": "Monster",
-    "status": "unverified",
+    "status": "verified",
     "hosts": [
       "monster.com",
+      "monster.co.uk",
       "monster.ca",
-      "monster.de",
-      "monster.es",
-      "monster.fr",
       "monster.ie",
-      "monster.it",
+      "monster.fr",
+      "monster.de",
       "monster.nl",
+      "monster.be",
+      "monster.at",
+      "monster.ch",
+      "monster.it",
+      "monster.es",
       "monster.se",
-      "monster.co.uk"
+      "monster.lu"
     ],
-    "address": "^/job-openings/[^/?#]+-({uuid})"
+    "address": "^/job-openings/[^/?#]+-({uuid})",
+    "selectors": {
+      "title": [
+        "div[data-testid='svx-job-view-wrapper'] h2[data-testid='jobTitle']"
+      ],
+      "company": [
+        "div[data-testid='svx-job-view-wrapper'] span[data-testid='company']"
+      ],
+      "description": [
+        "div[data-testid='svx-job-view-wrapper'] div[data-testid='svx-description-container-inner']",
+        "div[data-testid='svx-job-view-wrapper']"
+      ]
+    }
   },
   {
     "id": "ziprecruiter",
@@ -166,13 +191,10 @@
     "status": "verified",
     "hosts": [
       "ziprecruiter.com",
-      "ziprecruiter.com.au",
-      "ziprecruiter.nz",
-      "ziprecruiter.in",
       "ziprecruiter.co.uk",
+      "ziprecruiter.ca",
       "ziprecruiter.de",
-      "ziprecruiter.ie",
-      "ziprecruiter.fr"
+      "ziprecruiter.ie"
     ],
     "address": "[?&]jid=([0-9a-f]{8,})",
     "keepParams": [
@@ -182,13 +204,25 @@
   {
     "id": "careerbuilder",
     "name": "CareerBuilder",
-    "status": "unverified",
+    "status": "verified",
     "hosts": [
       "careerbuilder.com",
       "careerbuilder.ca",
       "careerbuilder.co.uk"
     ],
-    "address": "^/job-details/[^/?#]+-({uuid})"
+    "address": "^/job-details/[^/?#]+-({uuid})",
+    "selectors": {
+      "title": [
+        "div[data-testid='svx-job-view-wrapper'] h2[data-testid='jobTitle']"
+      ],
+      "company": [
+        "div[data-testid='svx-job-view-wrapper'] span[data-testid='company']"
+      ],
+      "description": [
+        "div[data-testid='svx-job-view-wrapper'] > div:nth-child(2)",
+        "div[data-testid='svx-job-view-wrapper'] div[data-testid='svx-description-container-inner']"
+      ]
+    }
   },
   {
     "id": "wellfound",
@@ -202,18 +236,33 @@
   {
     "id": "dice",
     "name": "Dice",
-    "status": "unverified",
+    "status": "verified",
     "hosts": [
       "dice.com"
     ],
-    "address": "^/job-detail/({uuid})"
+    "address": "^/job-detail/({uuid})|[?&]selectedJobId=({uuid})",
+    "keepParams": [
+      "selectedJobId"
+    ],
+    "selectors": {
+      "title": [
+        "aside[data-testid='job-detail-pane'] h1"
+      ],
+      "company": [
+        "aside[data-testid='job-detail-pane'] [data-testid='job-detail-header-card'] .row-start-2 a",
+        "aside[data-testid='job-detail-pane'] [data-testid='job-detail-header-card'] a:not([data-testid='apply-button'])"
+      ],
+      "description": [
+        "aside[data-testid='job-detail-pane'] div:has(> h2 + div > h3)",
+        "aside[data-testid='job-detail-pane'] div[class*='jobDescription']"
+      ]
+    }
   },
   {
     "id": "eures",
     "name": "EURES",
     "status": "verified",
     "hosts": [
-      "eures.europa.eu",
       "europa.eu/eures",
       "ec.europa.eu/eures"
     ],
@@ -226,7 +275,7 @@
   {
     "id": "reed",
     "name": "Reed",
-    "status": "unverified",
+    "status": "verified",
     "hosts": [
       "reed.co.uk"
     ],
@@ -245,13 +294,11 @@
   {
     "id": "seek",
     "name": "SEEK",
-    "status": "unverified",
+    "status": "verified",
     "hosts": [
       "seek.com.au",
       "seek.co.nz",
-      "seek.com",
-      "au.seek.com",
-      "nz.seek.com"
+      "seek.com"
     ],
     "address": "^/job/(\\d+)|[?&]jobId=(\\d+)",
     "canonical": "/job/{id}",
@@ -272,13 +319,13 @@
   {
     "id": "jobstreet",
     "name": "JobStreet",
-    "status": "unverified",
+    "status": "verified",
     "hosts": [
       "jobstreet.com",
-      "my.jobstreet.com",
-      "sg.jobstreet.com",
-      "ph.jobstreet.com",
-      "id.jobstreet.com"
+      "jobstreet.com.my",
+      "jobstreet.com.sg",
+      "jobstreet.com.ph",
+      "jobstreet.co.id"
     ],
     "address": "^/job/(\\d+)|[?&]jobId=(\\d+)",
     "canonical": "/job/{id}",
@@ -299,7 +346,7 @@
   {
     "id": "bayt",
     "name": "Bayt",
-    "status": "unverified",
+    "status": "verified",
     "hosts": [
       "bayt.com"
     ],
@@ -313,9 +360,13 @@
         "h1[data-jb-field='title']"
       ],
       "company": [
+        "#jobViewJobTitle + a",
+        "h1[data-jb-field='title'] + a",
         "#jsMiniJobView a[href$='-jobs/']"
       ],
       "description": [
+        "div:has(> .card-content > [data-jb-field='description'])",
+        "div:has(> div[data-jb-field='description'])",
         "div[data-jb-field='description']"
       ]
     }
@@ -323,7 +374,7 @@
   {
     "id": "gulftalent",
     "name": "GulfTalent",
-    "status": "unverified",
+    "status": "verified",
     "hosts": [
       "gulftalent.com"
     ],
@@ -341,7 +392,7 @@
   {
     "id": "naukri",
     "name": "Naukri",
-    "status": "unverified",
+    "status": "verified",
     "hosts": [
       "naukri.com",
       "naukrigulf.com"
@@ -378,7 +429,7 @@
   {
     "id": "flexjobs",
     "name": "FlexJobs",
-    "status": "unverified",
+    "status": "verified",
     "hosts": [
       "flexjobs.com"
     ],
@@ -390,7 +441,7 @@
   {
     "id": "workingnomads",
     "name": "Working Nomads",
-    "status": "unverified",
+    "status": "verified",
     "hosts": [
       "workingnomads.com"
     ],

@@ -22,7 +22,7 @@ export function readSelectorParts(selectors: JobSelectors, root: ParentNode): Se
   const company = firstMatch(root, selectors.company)
   return {
     title: toSingleLine(title?.text ?? "").slice(0, MAX_TITLE_LENGTH),
-    company: toSingleLine(company?.text ?? ""),
+    company: toSingleLine(company?.text ?? "").replace(/\s*[-–—·|]+$/, ""),
     description: description.text,
     matched: {
       title: title?.selector ?? "",
