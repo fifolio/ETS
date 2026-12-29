@@ -91,6 +91,7 @@ export const config: PlasmoCSConfig = {
     "https://*.ziprecruiter.com/*",
     "https://*.ziprecruiter.de/*",
     "https://*.ziprecruiter.ie/*",
+    "https://arc.dev/remote-jobs/*",
     "https://ec.europa.eu/eures/*",
     "https://europa.eu/eures/*"
   ]

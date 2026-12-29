@@ -19,6 +19,8 @@ const SAMPLES: [string, string, string][] = [
   ["careerbuilder", "https://www.careerbuilder.com/job-details/software-engineer-fully-remote-new-york-ny--f38a5cdc-ae72-4084-b2f5-9f32a4f3cc3f", "f38a5cdc-ae72-4084-b2f5-9f32a4f3cc3f"],
   ["wellfound", "https://wellfound.com/jobs/5314677-software-engineer-full-stack", "5314677"],
   ["dice", "https://www.dice.com/job-detail/b0570f62-950f-44d0-8bd1-d75a6264b3d4", "b0570f62-950f-44d0-8bd1-d75a6264b3d4"],
+  ["arc", "https://arc.dev/remote-jobs/details/platform-engineer-sre-cloud-security-perm-canada-q964462vse", "q964462vse"],
+  ["arc", "https://arc.dev/remote-jobs/j/viso-trust-senior-software-engineer-ai-platform-and-infrastructure-q95b5v3ogk", "q95b5v3ogk"],
   ["eures", "https://europa.eu/eures/portal/jv-se/jv-details/MTIzNDU2?lang=en", "MTIzNDU2"],
   ["eures", "https://ec.europa.eu/eures/eures-searchengine/page/main?lang=en#/jv-details/abc-123", "abc-123"],
   ["reed", "https://www.reed.co.uk/jobs/senior-software-engineer-reference-data-platform-python-oracle-citi/57687096", "57687096"],

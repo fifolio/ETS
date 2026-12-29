@@ -44,6 +44,7 @@ const URLS = {
   himalayas: "https://himalayas.app",
   remoteco: "https://remote.co",
   justremote: "https://justremote.co",
+  arc: "https://arc.dev/remote-jobs",
   naukrigulf: "https://www.naukrigulf.com"
 }
 

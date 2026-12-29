@@ -474,5 +474,27 @@
       "justremote.co"
     ],
     "address": "^/remote-[a-z-]+-jobs/([^/?#]+)"
+  },
+  {
+    "id": "arc",
+    "name": "Arc",
+    "status": "verified",
+    "hosts": [
+      "arc.dev/remote-jobs"
+    ],
+    "address": "^/remote-jobs/(?:details|j)/[^?#/]+-([a-z0-9]{8,12})/?(?:[?#]|$)",
+    "selectors": {
+      "title": [
+        "#mobile-scroll-container h1.title",
+        "h1.title"
+      ],
+      "company": [
+        "#mobile-scroll-container .header-bar a.company-name"
+      ],
+      "description": [
+        "#mobile-scroll-container",
+        "#tab-job-details"
+      ]
+    }
   }
 ]
