@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 
 import { AccountDetails } from "@/components/dashboard/account-details";
+import { CreditsCard } from "@/components/dashboard/credits-card";
 import { CvSection } from "@/components/cv/cv-section";
 import { ProfileForm } from "@/components/profile/profile-form";
 import { useAuthStore } from "@/stores/auth/auth-store";
@@ -24,6 +25,7 @@ export function AuthAwareHome({ publicContent }: AuthAwareHomeProps) {
     return (
         <main>
             <h1>{t("dashboard.title")}</h1>
+            <CreditsCard />
             <AccountDetails />
             <ProfileForm />
             <CvSection />
