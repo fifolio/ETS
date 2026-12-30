@@ -20,6 +20,7 @@ from app.routers import (
     payments,
     plans,
     preferences,
+    search_guide,
     stats,
     subscription,
     subscription_status,
@@ -81,6 +82,7 @@ app.include_router(mine.router)
 app.include_router(job_board_suggestions.router)
 app.include_router(languages.router)
 app.include_router(preferences.router)
+app.include_router(search_guide.router)
 app.include_router(currencies.router)
 app.include_router(credits.router)
 app.include_router(webhooks.router)

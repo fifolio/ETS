@@ -23,6 +23,10 @@ unknown): they are codes.
 Keep as written in the CV or the job post: the names in matching_skills and
 missing_skills, and the names of technologies, tools, products, companies and
 certifications inside your sentences (for example Python, Azure, Terraform, AWS Developer).
+Translate ordinary words and phrases from the job post, including slogans such as
+"Rockstar ninja"; these are not product or technology names.
+In red_flags, a short source-language quote is acceptable when the wording itself is
+the red flag, but explain why in {{language}}.
 
 Example of the language rule, shown in French and in Arabic. Apply the same rule to
 {{language}}.

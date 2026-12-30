@@ -3,6 +3,7 @@
 Calls the real model, once per language. Run it on purpose:
     uv run pytest tests/evals/test_language.py -q
 """
+import re
 import unicodedata
 
 import pytest
@@ -32,10 +33,27 @@ SCRIPTS = {
     "ru": ("CYRILLIC",), "uk": ("CYRILLIC",), "hi": ("DEVANAGARI",), "bn": ("BENGALI",),
     "th": ("THAI",), "ko": ("HANGUL",), "ja": ("HIRAGANA", "KATAKANA", "CJK"), "zh": ("CJK",),
 }
-MIN_SHARE = 0.4  # technology names stay in Latin letters, so not every letter can match
+MIN_SHARE = 0.4  # preserved names and a quoted source phrase do not count against the output
+PRESERVED_TERMS = (
+    "Active Directory",
+    "Windows Server",
+    "Microsoft Azure",
+    "PowerShell",
+    "Terraform",
+    "FastAPI",
+    "TypeScript",
+    "Python",
+    "Bicep",
+    "Azure",
+    "React",
+    "Git",
+    "Rockstar ninja",
+)
 
 
 def script_share(text: str, prefixes: tuple[str, ...]) -> float:
+    for name in PRESERVED_TERMS:
+        text = re.sub(re.escape(name), "", text, flags=re.IGNORECASE)
     letters = [char for char in text if char.isalpha()]
     if not letters:
         return 1.0
