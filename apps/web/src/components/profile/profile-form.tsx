@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { CheckboxGroup } from "@/components/form/checkbox-group";
 import { EMPLOYMENT_TYPES } from "@/constants/employment-types";
+import { SEARCH_GUIDE_UPDATE_COST } from "@/constants/search-guide";
 import { SENIORITY_LEVELS } from "@/constants/seniority-levels";
 import { WORK_ARRANGEMENTS } from "@/constants/work-arrangements";
 import { useFormSubmit } from "@/hooks/use-form-submit";
@@ -123,6 +124,7 @@ export function ProfileForm() {
                 {t("profile.willingToRelocate")}
             </label>
             <br />
+            <p>{t("profile.searchGuideNote", { cost: SEARCH_GUIDE_UPDATE_COST })}</p>
             <button type="submit" disabled={busy}>
                 {t("profile.save")}
             </button>

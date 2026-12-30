@@ -11,7 +11,7 @@ import { useAuthStore } from "@/stores/auth/auth-store";
 interface LocalizedRoleLabel {
     industryId: string;
     jobId: string;
-    names: Record<string, string>;
+    names: Partial<Record<string, string>>;
 }
 
 export function AccountDetails() {
