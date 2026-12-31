@@ -131,6 +131,41 @@ of: `logged-out`, `out-of-credits`, `board-not-in-plan`, `setup-unfinished`, `ca
 `reload-needed`, `unreachable`, `failed`. If `/analyze` answers `extension_removed`, the worker
 registers the install again and retries once.
 
+### Reporting a page problem
+
+Logged-in users can send `POST /page-reports` for `cannot-read` or `failed` errors:
+
+```json
+{
+  "board_id": "bayt",
+  "page_url": "https://www.bayt.com/en/tn/jobs/dev-123/?token=x#apply",
+  "error": "cannot-read",
+  "extension_version": "0.1.0",
+  "reloaded": true,
+  "opened_another_job": false
+}
+```
+
+Only these fixed fields are accepted. A successful response is `201`:
+
+```json
+{
+  "reference": "HT-7K3M9Q",
+  "status": "open",
+  "email": "..."
+}
+```
+
+The response `reference` is the help-ticket code and is the code the dialog should show. The API
+opens a normal problem ticket in the `The browser extension` category, using the account email for
+replies. The subject is `Page report: <board_id> (<error>)`, and the message includes the board,
+clean page address, error, extension version, and whether reload or another-job actions were tried.
+
+Only the host and path of `page_url` are kept: the query string and hash are dropped. The API also
+sends no page text, CV, or free-form text. The normal help-ticket limits apply: 3 tickets per user
+per day and 5 open at once. Limits return `429`; unsupported errors or invalid fixed fields return
+`422`; authentication failures return `401`.
+
 ## The widget
 
 `src/contents/ets-widget.tsx` shows up to three circles at the bottom left of a job page, built

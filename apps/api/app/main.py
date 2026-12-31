@@ -17,6 +17,7 @@ from app.routers import (
     languages,
     notifications,
     onboarding,
+    page_reports,
     payments,
     plans,
     preferences,
@@ -95,3 +96,4 @@ app.include_router(token.router)
 app.include_router(logout.router)
 app.include_router(lookup_evaluation.router)
 app.include_router(account_summary.router)
+app.include_router(page_reports.router)

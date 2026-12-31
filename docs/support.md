@@ -36,6 +36,22 @@ attachments: one image, PNG, JPEG, or WebP, up to 3 MB, checked by content. Dele
 deletes its tickets and image attachments. Tickets contain personal data: mention them in the privacy
 policy.
 
+## Page reports from the browser extension
+
+Logged-in users can report a job page that the extension could not read or whose evaluation failed
+with `POST /page-reports`. This endpoint opens the same kind of ticket as the help form: type
+`problem`, category `The browser extension` (`extension`), urgency `normal`, and the account email
+as the reply address. The reference in the `201` response is the ticket code shown in the dialog;
+the ticket also creates the usual `ticket_opened` notice.
+
+Reports accept only `cannot-read` or `failed`. The fixed fields are `board_id`, `page_url`,
+`error`, `extension_version`, `reloaded`, and `opened_another_job`; extra fields are rejected.
+The API stores only the address host and path, with the query string and hash removed, and limits
+the path to 200 characters. It does not collect page text, CV content, or free-form text.
+
+The normal ticket limits apply: 3 tickets per user per day and 5 open at once. A refused report
+returns `429` with the usual help-ticket limit message.
+
 ## The help page (`/help`)
 
 Public, outside the logged-in area. It shows common questions (`apps/web/src/lib/help/faq-items.ts`:
