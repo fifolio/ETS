@@ -592,6 +592,7 @@ export const th = {
   "app.duration.joinTwo": "{first} และ {second}",
   "app.duration.joinThree": "{first} {second} และ {third}",
   "app.timeSaved.default": "ช่วยประหยัดเวลาในการประเมินได้ประมาณ {duration}",
+  "app.timeSaved.today": "ประหยัดเวลาในการประเมินไปได้ประมาณ {duration}",
   "app.timeSaved.perMonth": "ช่วยประหยัดเวลาในการประเมินได้ประมาณ {duration} ต่อเดือน",
   "app.help.ticket.website": "เว็บไซต์",
   "app.metadata.keyword.antiAts": "ต่อต้าน ATS",

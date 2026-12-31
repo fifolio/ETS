@@ -592,6 +592,7 @@ export const hi = {
   "app.duration.joinTwo": "{first} और {second}",
   "app.duration.joinThree": "{first}, {second} और {third}",
   "app.timeSaved.default": "मूल्यांकन के लगभग {duration} समय की बचत करता है।",
+  "app.timeSaved.today": "मूल्यांकन के लगभग {duration} बचाए गए।",
   "app.timeSaved.perMonth": "प्रति माह मूल्यांकन के लगभग {duration} समय की बचत करता है।",
   "app.help.ticket.website": "वेबसाइट",
   "app.metadata.keyword.antiAts": "एंटी-ATS",

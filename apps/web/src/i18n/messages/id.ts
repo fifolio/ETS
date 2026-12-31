@@ -592,6 +592,7 @@ export const id = {
   "app.duration.joinTwo": "{first} dan {second}",
   "app.duration.joinThree": "{first}, {second}, dan {third}",
   "app.timeSaved.default": "Menghemat sekitar {duration} waktu evaluasi.",
+  "app.timeSaved.today": "Menghemat sekitar {duration} waktu evaluasi.",
   "app.timeSaved.perMonth": "Menghemat sekitar {duration} waktu evaluasi per bulan.",
   "app.help.ticket.website": "Situs web",
   "app.metadata.keyword.antiAts": "anti-ATS",

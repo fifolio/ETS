@@ -592,6 +592,7 @@ export const zh = {
   "app.duration.joinTwo": "{first} {second}",
   "app.duration.joinThree": "{first} {second} {third}",
   "app.timeSaved.default": "可节省约 {duration} 的评估时间。",
+  "app.timeSaved.today": "已节省约 {duration} 的评估时间。",
   "app.timeSaved.perMonth": "每月可节省约 {duration} 的评估时间。",
   "app.help.ticket.website": "网站",
   "app.metadata.keyword.antiAts": "反 ATS",

@@ -602,6 +602,7 @@ export const he = {
   "app.duration.joinTwo": "{first} ו-{second}",
   "app.duration.joinThree": "{first}, {second} ו-{third}",
   "app.timeSaved.default": "חוסך כ-{duration} מזמן ההערכה.",
+  "app.timeSaved.today": "נחסכו כ-{duration} מזמן ההערכה.",
   "app.timeSaved.perMonth": "חוסך כ-{duration} מזמן ההערכה בחודש.",
   "app.help.ticket.website": "אתר אינטרנט",
   "app.metadata.keyword.antiAts": "אנטי-ATS",

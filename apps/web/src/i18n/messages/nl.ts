@@ -592,6 +592,7 @@ export const nl = {
   "app.duration.joinTwo": "{first} en {second}",
   "app.duration.joinThree": "{first}, {second} en {third}",
   "app.timeSaved.default": "Bespaart ongeveer {duration} aan beoordelingstijd.",
+  "app.timeSaved.today": "Ongeveer {duration} aan beoordelingstijd bespaard.",
   "app.timeSaved.perMonth": "Bespaart ongeveer {duration} aan beoordelingstijd per maand.",
   "app.help.ticket.website": "Website",
   "app.metadata.keyword.antiAts": "anti-ATS",

@@ -1,6 +1,7 @@
 import type { PlasmoCSConfig, PlasmoGetStyle } from "plasmo"
 
 import { InitCircle } from "~components/widget/init-circle"
+import { ReportCircle } from "~components/widget/report-circle"
 import { ReasoningBox } from "~components/widget/reasoning-box"
 import { ReasoningCircle } from "~components/widget/reasoning-circle"
 import { VerdictCircle } from "~components/widget/verdict-circle"
@@ -8,6 +9,7 @@ import { BUSY_PHASES } from "~constants/evaluation"
 import { useCurrentJob } from "~hooks/use-current-job"
 import { useEscapeKey } from "~hooks/use-escape-key"
 import { useEvaluationFlow } from "~hooks/use-evaluation-flow"
+import { useReportTracking } from "~hooks/use-report-tracking"
 import { getWidgetStyle } from "~lib/widget/get-widget-style"
 import { usePreferencesStore } from "~stores/preferences/preferences-store"
 import { useWidgetStore } from "~stores/widget/widget-store"
@@ -109,6 +111,7 @@ export default function EtsWidget() {
   const theme = usePreferencesStore((state) => state.theme)
 
   useEvaluationFlow(job)
+  useReportTracking(job)
   useEscapeKey(reasoningOpen, closeReasoning)
 
   return (
@@ -117,6 +120,7 @@ export default function EtsWidget() {
       <InitCircle busy={BUSY_PHASES.has(phase)} />
       <VerdictCircle job={job} />
       <ReasoningCircle />
+      <ReportCircle job={job} />
     </div>
   )
 }

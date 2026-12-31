@@ -592,6 +592,7 @@ export const ja = {
   "app.duration.joinTwo": "{first} {second}",
   "app.duration.joinThree": "{first} {second} {third}",
   "app.timeSaved.default": "評価時間を約 {duration} 節約できます。",
+  "app.timeSaved.today": "評価時間を約 {duration} 節約しました。",
   "app.timeSaved.perMonth": "毎月約 {duration} の評価時間を節約できます。",
   "app.help.ticket.website": "Webサイト",
   "app.metadata.keyword.antiAts": "アンチATS",

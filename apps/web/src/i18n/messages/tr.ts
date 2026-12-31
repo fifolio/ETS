@@ -592,6 +592,7 @@ export const tr = {
   "app.duration.joinTwo": "{first} ve {second}",
   "app.duration.joinThree": "{first}, {second} ve {third}",
   "app.timeSaved.default": "Yaklaşık {duration} değerlendirme süresinden tasarruf sağlar.",
+  "app.timeSaved.today": "Yaklaşık {duration} değerlendirme süresinden tasarruf edildi.",
   "app.timeSaved.perMonth": "Ayda yaklaşık {duration} değerlendirme süresinden tasarruf sağlar.",
   "app.help.ticket.website": "Web sitesi",
   "app.metadata.keyword.antiAts": "anti-ATS",

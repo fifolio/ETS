@@ -187,3 +187,13 @@
     rgba(15, 23, 42, 0.06)
   );
 }
+
+/* Report circle: an icon-only pill, next to where WHY? appears. */
+.ets-pill--icon {
+  width: var(--ets-pill-height);
+  padding: 0;
+}
+
+.ets-pill--icon svg {
+  display: block;
+}

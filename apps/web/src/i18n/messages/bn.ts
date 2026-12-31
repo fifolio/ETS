@@ -592,6 +592,7 @@ export const bn = {
   "app.duration.joinTwo": "{first} এবং {second}",
   "app.duration.joinThree": "{first}, {second} এবং {third}",
   "app.timeSaved.default": "মূল্যায়নের প্রায় {duration} সময় সাশ্রয় করে।",
+  "app.timeSaved.today": "মূল্যায়নের প্রায় {duration} সময় সাশ্রয় হয়েছে।",
   "app.timeSaved.perMonth": "প্রতি মাসে মূল্যায়নের প্রায় {duration} সময় সাশ্রয় করে।",
   "app.help.ticket.website": "ওয়েবসাইট",
   "app.metadata.keyword.antiAts": "anti-ATS",

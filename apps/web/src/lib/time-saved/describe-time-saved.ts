@@ -8,7 +8,9 @@ export function describeTimeSaved(
   config: TimeSavedConfig,
   perMonth: boolean,
   t: TranslateFunction,
+  pastTense = false,
 ): string {
   const duration = formatDuration(calculateMinutesSaved(credits, config), t);
-  return t(perMonth ? "app.timeSaved.perMonth" : "app.timeSaved.default", { duration });
+  const key = perMonth ? "app.timeSaved.perMonth" : pastTense ? "app.timeSaved.today" : "app.timeSaved.default";
+  return t(key, { duration });
 }

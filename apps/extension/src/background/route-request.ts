@@ -10,6 +10,7 @@ import { handleLoadSummary } from "./handlers/load-summary"
 import { handleUpdatePreferences } from "./handlers/update-preferences"
 import { handleEvaluateJob } from "./handlers/evaluate-job"
 import { handleLookupEvaluation } from "./handlers/lookup-evaluation"
+import { handleSendPageReport } from "./handlers/send-page-report"
 
 export function routeRequest(request: BackgroundRequest): Promise<BackgroundResponse<unknown>> {
   switch (request.type) {
@@ -29,6 +30,8 @@ export function routeRequest(request: BackgroundRequest): Promise<BackgroundResp
       return handleLookupEvaluation(request.url)
     case "evaluate-job":
       return handleEvaluateJob(request)
+    case "send-page-report":
+      return handleSendPageReport(request)
     case "logout":
       return handleLogout()
     default:

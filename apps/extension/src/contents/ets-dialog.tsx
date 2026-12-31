@@ -3,6 +3,7 @@ import { useEffect } from "react"
 
 import { DevTools } from "~components/dialog/dev-tools"
 import { DialogContent } from "~components/dialog/dialog-content"
+import { ReportDialog } from "~components/report/report-dialog"
 import { DialogHeader } from "~components/dialog/dialog-header"
 import { OPEN_DIALOG_EVENT } from "~constants/page-events"
 import { useDialogCommands } from "~hooks/use-dialog-commands"
@@ -117,25 +118,28 @@ export default function EtsDialog() {
     if (open) void refresh().then(loadPreferences)
   }, [open, refresh, loadPreferences])
 
-  if (!open) return null
+  if (!open) return <ReportDialog />
 
   return (
-    <div className="ets-modal" data-theme={theme} onClick={close}>
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="ets-dialog-title"
-        className="ets-dialog"
-        dir={direction}
-        onClick={(event) => event.stopPropagation()}
-        onKeyDown={(event) => event.stopPropagation()}
-        onKeyUp={(event) => event.stopPropagation()}>
-        <div className="ets-dialog__content">
-          <DialogHeader />
-          <DialogContent />
-          {process.env.NODE_ENV !== "production" && <DevTools />}
+    <>
+      <div className="ets-modal" data-theme={theme} onClick={close}>
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="ets-dialog-title"
+          className="ets-dialog"
+          dir={direction}
+          onClick={(event) => event.stopPropagation()}
+          onKeyDown={(event) => event.stopPropagation()}
+          onKeyUp={(event) => event.stopPropagation()}>
+          <div className="ets-dialog__content">
+            <DialogHeader />
+            <DialogContent />
+            {process.env.NODE_ENV !== "production" && <DevTools />}
+          </div>
         </div>
       </div>
-    </div>
+      <ReportDialog />
+    </>
   )
 }

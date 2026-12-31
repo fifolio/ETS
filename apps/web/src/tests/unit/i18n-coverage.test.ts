@@ -16,6 +16,7 @@ const englishFallbackKeys = [
   "app.help.category.feature",
   "app.help.category.data",
   "app.help.category.feedback",
+  "app.timeSaved.today",
 ];
 
 describe.each(translated)("the %s dictionary", (code) => {

@@ -10,4 +10,5 @@ export interface TimeSavedResponse {
 export interface TimeSavedLineProps {
   credits: number;
   perMonth?: boolean;
+  pastTense?: boolean;
 }

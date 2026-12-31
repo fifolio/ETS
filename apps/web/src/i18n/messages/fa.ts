@@ -592,6 +592,7 @@ export const fa = {
   "app.duration.joinTwo": "{first} و {second}",
   "app.duration.joinThree": "{first}، {second} و {third}",
   "app.timeSaved.default": "حدود {duration} در زمان ارزیابی صرفه‌جویی می‌کند.",
+  "app.timeSaved.today": "حدود {duration} در زمان ارزیابی صرفه‌جویی شد.",
   "app.timeSaved.perMonth": "ماهانه حدود {duration} در زمان ارزیابی صرفه‌جویی می‌کند.",
   "app.help.ticket.website": "وب‌سایت",
   "app.metadata.keyword.antiAts": "ضد ATS",

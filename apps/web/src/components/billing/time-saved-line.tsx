@@ -6,12 +6,12 @@ import { useTranslation } from "@/hooks/use-translation";
 import type { TimeSavedLineProps } from "@/types/time-saved";
 import { LocalizedText } from "@/components/i18n/localized-text";
 
-export function TimeSavedLine({ credits, perMonth = false }: TimeSavedLineProps) {
+export function TimeSavedLine({ credits, perMonth = false, pastTense = false }: TimeSavedLineProps) {
   const { t } = useTranslation();
   const config = useTimeSavedConfig();
 
   if (!config) {
     return null;
   }
-  return <span><LocalizedText message={describeTimeSaved(credits, config, perMonth, t)} /></span>;
+  return <span><LocalizedText message={describeTimeSaved(credits, config, perMonth, t, pastTense)} /></span>;
 }

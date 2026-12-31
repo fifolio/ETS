@@ -615,6 +615,7 @@ export const ar = {
   "app.duration.joinTwo": "{first} و{second}",
   "app.duration.joinThree": "{first} و{second} و{third}",
   "app.timeSaved.default": "يوفّر نحو {duration} من وقت التقييم.",
+  "app.timeSaved.today": "تم توفير نحو {duration} من وقت التقييم.",
   "app.timeSaved.perMonth": "يوفّر نحو {duration} من وقت التقييم شهريًا.",
   "app.help.ticket.website": "الموقع الإلكتروني",
   "app.metadata.keyword.antiAts": "مناهض لأنظمة تتبّع المتقدّمين (anti-ATS)",

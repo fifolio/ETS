@@ -612,6 +612,7 @@ export const pl = {
   "app.duration.joinTwo": "{first} i {second}",
   "app.duration.joinThree": "{first}, {second} i {third}",
   "app.timeSaved.default": "Oszczędza około {duration} czasu oceny.",
+  "app.timeSaved.today": "Zaoszczędzono około {duration} czasu oceny.",
   "app.timeSaved.perMonth": "Oszczędza około {duration} czasu oceny miesięcznie.",
   "app.help.ticket.website": "Strona internetowa",
   "app.metadata.keyword.antiAts": "anty-ATS",

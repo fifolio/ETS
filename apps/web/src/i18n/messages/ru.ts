@@ -612,6 +612,7 @@ export const ru = {
   "app.duration.joinTwo": "{first} и {second}",
   "app.duration.joinThree": "{first}, {second} и {third}",
   "app.timeSaved.default": "Экономит около {duration} времени на оценку.",
+  "app.timeSaved.today": "Сэкономлено около {duration} времени оценки.",
   "app.timeSaved.perMonth": "Экономит около {duration} времени на оценку в месяц.",
   "app.help.ticket.website": "Веб-сайт",
   "app.metadata.keyword.antiAts": "анти-ATS",

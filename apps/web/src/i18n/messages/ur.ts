@@ -592,6 +592,7 @@ export const ur = {
   "app.duration.joinTwo": "{first} اور {second}",
   "app.duration.joinThree": "{first}، {second} اور {third}",
   "app.timeSaved.default": "جائزے کے تقریباً {duration} وقت کی بچت کرتا ہے۔",
+  "app.timeSaved.today": "تشخیص کے تقریباً {duration} کی بچت ہوئی۔",
   "app.timeSaved.perMonth": "فی ماہ جائزے کے تقریباً {duration} وقت کی بچت کرتا ہے۔",
   "app.help.ticket.website": "ویب سائٹ",
   "app.metadata.keyword.antiAts": "اینٹی ATS",

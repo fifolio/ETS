@@ -592,6 +592,7 @@ export const vi = {
   "app.duration.joinTwo": "{first} và {second}",
   "app.duration.joinThree": "{first}, {second} và {third}",
   "app.timeSaved.default": "Tiết kiệm khoảng {duration} thời gian đánh giá.",
+  "app.timeSaved.today": "Đã tiết kiệm khoảng {duration} thời gian đánh giá.",
   "app.timeSaved.perMonth": "Tiết kiệm khoảng {duration} thời gian đánh giá mỗi tháng.",
   "app.help.ticket.website": "Trang web",
   "app.metadata.keyword.antiAts": "chống ATS",

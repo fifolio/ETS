@@ -3,6 +3,7 @@
 import Link from "next/link";
 
 import { LocalizedText } from "@/components/i18n/localized-text";
+import { TimeSavedLine } from "@/components/billing/time-saved-line";
 import { TopUpButton } from "@/components/settings/top-up-button";
 import { useAccountSummary } from "@/hooks/use-account-summary";
 import { useCredits } from "@/hooks/use-credits";
@@ -56,6 +57,7 @@ function Verified({ total, usedToday, cost, renewsAt, canUpgrade }: VerifiedProp
             <p>{t("app.dashboard.credits.left")} <strong>{total}</strong></p>
             <p>{t("app.dashboard.credits.evaluationsLeft", { evaluations: countEvaluationsLeft(total, cost) })}</p>
             <p>{t("app.dashboard.credits.usedToday")} <strong>{usedToday}</strong></p>
+            <p><TimeSavedLine credits={usedToday} pastTense /></p>
             {state === "empty" && <p role="alert">{t("app.dashboard.credits.empty")}</p>}
             {state === "low" && <p>{t("app.dashboard.credits.low")}</p>}
             {renewal && <p><LocalizedText message={renewal} /></p>}

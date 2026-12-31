@@ -18,6 +18,12 @@ describe("describeTimeSaved", () => {
     );
   });
 
+  it("describes time saved in the past tense", () => {
+    expect(describeTimeSaved(40, config, false, englishTranslate, true)).toBe(
+      "Saved about 3 hours and 20 minutes of evaluation time.",
+    );
+  });
+
   it("follows the credits of the slider", () => {
     expect(describeTimeSaved(58, config, false, englishTranslate)).toBe(
       "Saves about 4 hours and 50 minutes of evaluation time.",

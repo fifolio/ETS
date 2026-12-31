@@ -592,6 +592,7 @@ export const ko = {
   "app.duration.joinTwo": "{first} {second}",
   "app.duration.joinThree": "{first} {second} {third}",
   "app.timeSaved.default": "평가 시간을 약 {duration} 절약합니다.",
+  "app.timeSaved.today": "평가 시간을 약 {duration} 절약했습니다.",
   "app.timeSaved.perMonth": "매월 평가 시간을 약 {duration} 절약합니다.",
   "app.help.ticket.website": "웹사이트",
   "app.metadata.keyword.antiAts": "안티 ATS",
