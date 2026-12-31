@@ -152,7 +152,7 @@ export const ar = {
   "app.home.helpTitle": "الحصول على المساعدة",
   "app.dashboard.credits.title": "رصيدك",
   "app.dashboard.credits.left": "الرصيد المتبقي:",
-  "app.dashboard.credits.evaluationsLeft": "يتبقى قرابة {evaluations} تقييم.",
+  "app.dashboard.credits.evaluationsLeft": "متبقي قرابة {evaluations} تقييم.",
   "app.dashboard.credits.usedToday": "المستخدم اليوم:",
   "app.dashboard.credits.unverified": "تحقّق من بريدك الإلكتروني لعرض رصيدك.",
   "app.dashboard.credits.empty": "لقد نفد رصيدك. اشترِ باقة إضافية أو قم بترقية خطتك.",

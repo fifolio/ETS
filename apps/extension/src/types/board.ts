@@ -12,6 +12,8 @@ export interface BoardDefinition {
   address?: string
   /** "content": the address does not identify the job (the page changes without it). */
   identity?: "address" | "content"
+  /** An address without an id is not a job page. Skips the JobPosting and content fallbacks. */
+  strictAddress?: boolean
   keepParams?: string[]
   keepHash?: boolean
   /** The address stored for a job, with {id}: "/job/{id}". Keeps one address per job on every route. */

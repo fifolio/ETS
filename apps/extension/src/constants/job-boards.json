@@ -496,5 +496,37 @@
         "#tab-job-details"
       ]
     }
+  },
+  {
+    "id": "hi-talents",
+    "name": "Hi Talents",
+    "status": "verified",
+    "hosts": [
+      "hi-talents.com"
+    ],
+    "address": "^/(?:[a-z]{2}/)?internships/(?!categories(?:/|$))([^/?#]+)/?(?:[?#]|$)",
+    "strictAddress": true,
+    "selectors": {
+      "title": [
+        "article header h1",
+        "article h1"
+      ],
+      "company": [
+        "article header p.font-semibold"
+      ],
+      "description": [
+        "article div.payload-richtext",
+        "article section"
+      ]
+    }
+  },
+  {
+    "id": "jobright",
+    "name": "Jobright",
+    "status": "verified",
+    "hosts": [
+      "jobright.ai"
+    ],
+    "address": "^/jobs/info/([a-f0-9]{24})/?(?:[?#]|$)"
   }
 ]

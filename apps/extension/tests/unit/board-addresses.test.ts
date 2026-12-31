@@ -21,6 +21,7 @@ const SAMPLES: [string, string, string][] = [
   ["dice", "https://www.dice.com/job-detail/b0570f62-950f-44d0-8bd1-d75a6264b3d4", "b0570f62-950f-44d0-8bd1-d75a6264b3d4"],
   ["arc", "https://arc.dev/remote-jobs/details/platform-engineer-sre-cloud-security-perm-canada-q964462vse", "q964462vse"],
   ["arc", "https://arc.dev/remote-jobs/j/viso-trust-senior-software-engineer-ai-platform-and-infrastructure-q95b5v3ogk", "q95b5v3ogk"],
+  ["jobright", "https://jobright.ai/jobs/info/6a4fe2de9469c0662034f404", "6a4fe2de9469c0662034f404"],
   ["eures", "https://europa.eu/eures/portal/jv-se/jv-details/MTIzNDU2?lang=en", "MTIzNDU2"],
   ["eures", "https://ec.europa.eu/eures/eures-searchengine/page/main?lang=en#/jv-details/abc-123", "abc-123"],
   ["reed", "https://www.reed.co.uk/jobs/senior-software-engineer-reference-data-platform-python-oracle-citi/57687096", "57687096"],
@@ -45,7 +46,9 @@ const SAMPLES: [string, string, string][] = [
   ["workingnomads", "https://www.workingnomads.com/jobs/senior-backend-developer-python-proxify-2086725", "senior-backend-developer-python-proxify-2086725"],
   ["himalayas", "https://himalayas.app/companies/vbuzz-marketing/jobs/chat-support-specialist-digital-media-brands", "chat-support-specialist-digital-media-brands"],
   ["remoteco", "https://remote.co/job-details/incredible-social-designer-fb165f31-134e-451a-bc04-b77660e70d58", "incredible-social-designer-fb165f31-134e-451a-bc04-b77660e70d58"],
-  ["justremote", "https://justremote.co/remote-developer-jobs/demo-engineer-launchdarkly", "demo-engineer-launchdarkly"]
+  ["justremote", "https://justremote.co/remote-developer-jobs/demo-engineer-launchdarkly", "demo-engineer-launchdarkly"],
+  ["hi-talents", "https://hi-talents.com/internships/software-engineer", "software-engineer"],
+  ["hi-talents", "https://hi-talents.com/en/internships/product-designer/", "product-designer"]
 ]
 
 // Pages of a board that are not a job.
@@ -57,7 +60,9 @@ const NOT_JOBS = [
   "https://www.workingnomads.com/jobs?category=development",
   "https://justremote.co/remote-developer-jobs",
   "https://www.seek.com.au/software-developer-jobs",
-  "https://europa.eu/eures/portal/jv-se/search"
+  "https://europa.eu/eures/portal/jv-se/search",
+  "https://hi-talents.com/internships/categories",
+  "https://hi-talents.com/en/internships/categories/design"
 ]
 
 describe("job board addresses", () => {

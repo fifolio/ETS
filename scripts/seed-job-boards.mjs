@@ -45,7 +45,9 @@ const URLS = {
   remoteco: "https://remote.co",
   justremote: "https://justremote.co",
   arc: "https://arc.dev/remote-jobs",
-  naukrigulf: "https://www.naukrigulf.com"
+  naukrigulf: "https://www.naukrigulf.com",
+  "hi-talents": "https://hi-talents.com",
+  jobright: "https://jobright.ai"
 }
 
 // Boards removed after the audit. "--prune" deletes their rows.

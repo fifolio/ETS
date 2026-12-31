@@ -9,10 +9,12 @@ import { readJobPage } from "./read-job-page"
 /**
  * The job a page shows. The address names it when it carries an id. Otherwise, or when the
  * board is marked "content", the job is identified by its text, like Glassdoor's search page.
+ * A "strictAddress" board has no such fallback: no id in the address means no job.
  */
 export function parseBoardPage(board: BoardDefinition, url: URL, root?: ParentNode): ParsedJob | null {
   const id = findAddressId(board, url)
   if (id) return { jobId: id, url: canonicalAddress(board, url, id) }
+  if (board.strictAddress) return null
   if (!root) return null
 
   const content = readJobPage(board.id, root, url.href)
