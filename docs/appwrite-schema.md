@@ -55,6 +55,9 @@ Stores the history of smash-or-pass results. The full job post text is intention
 | `wordCount` | Integer, min 0 | Yes | Number of words in the analyzed job post |
 | `minutesSaved` | Float | No | Minutes saved by the evaluation (default 0) |
 | `cashEquivalent` | Float | No | Cash equivalent of the time saved (default 0) |
+| `host` | Varchar, size 100 | No | Lowercase job-board host, such as `bayt.com` |
+| `matchRatio` | Float, min 0, max 1 | No | Share of the job's listed skills matched by the CV |
+| `action` | Enum: `applied`, `skipped` | No | The user's action on this evaluated job |
 
 Indexes:
 
@@ -62,6 +65,10 @@ Indexes:
 |---|---|---|
 | `userId_key` | Key | `userId` |
 | `userId_urlHash` | Unique | `userId`, `urlHash` |
+| `userId_verdict` | Key | `userId`, `verdict` |
+| `userId_action` | Key | `userId`, `action` |
+| `userId_host` | Key | `userId`, `host` |
+| `jobTitle_fulltext` | Fulltext | `jobTitle` |
 
 A page evaluated twice by the same user returns the stored result and counts once.
 

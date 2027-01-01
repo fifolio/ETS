@@ -49,12 +49,12 @@ class MatchResult(BaseModel):
         default=1,
         description="1 for results saved before the details existed, 2 for the full result",
     )
-    verdict: Verdict = Field(description="smash if the job is worth applying to, otherwise pass")
-    score: int = Field(ge=0, le=100, description="How well the CV fits the job's real requirements")
-    summary: str = Field(description="Two short sentences explaining the verdict")
-    matching_skills: list[str] = Field(description="Skills the CV has that the job needs")
-    missing_skills: list[str] = Field(description="Important requirements the CV lacks")
-    red_flags: list[str] = Field(description="Unrealistic or suspicious things in the job post")
+    verdict: Verdict = Field(default=Verdict.PASS, description="smash if the job is worth applying to, otherwise pass")
+    score: int = Field(default=0, ge=0, le=100, description="How well the CV fits the job's real requirements")
+    summary: str = Field(default="", description="Two short sentences explaining the verdict")
+    matching_skills: list[str] = Field(default_factory=list, description="Skills the CV has that the job needs")
+    missing_skills: list[str] = Field(default_factory=list, description="Important requirements the CV lacks")
+    red_flags: list[str] = Field(default_factory=list, description="Unrealistic or suspicious things in the job post")
     fit: FitAssessment = Field(
         default_factory=FitAssessment, description="How the job fits the candidate's preferences"
     )

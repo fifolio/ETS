@@ -3,6 +3,8 @@ from appwrite.id import ID
 from app.core.config import settings
 from app.schemas.match_result import MatchResult
 from app.services.appwrite.get_tables_db import get_tables_db
+from app.services.evaluations.compute_match_ratio import compute_match_ratio
+from app.services.evaluations.host_of_url import host_of_url
 from app.types.evaluation_savings import EvaluationSavings
 
 
@@ -30,5 +32,7 @@ def save_evaluation(
             "minutesSaved": savings.minutes,
             "cashEquivalent": savings.cash,
             "urlHash": url_hash,
+            "host": host_of_url(job_url),
+            "matchRatio": compute_match_ratio(result),
         },
     )
