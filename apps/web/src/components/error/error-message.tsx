@@ -19,7 +19,7 @@ export function ErrorMessage({ titleKey, messageKey, reference, onRetry }: Error
             {t("common.tryAgain")}
           </button>
         )}{" "}
-        <Link href="/">{t("error.goHome")}</Link> <Link href="/dashboard">{t("error.goDashboard")}</Link>
+        <Link href="/">{t("error.goHome")}</Link> <Link href="/dash">{t("error.goDashboard")}</Link>
       </p>
     </main>
   );

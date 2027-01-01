@@ -5,6 +5,7 @@ import { useOnboardingStore } from "@/stores/onboarding/onboarding-store";
 
 import { LoggedInLinks } from "./logged-in-links";
 import { LoggedOutLinks } from "./logged-out-links";
+import { NavBrand } from "./nav-brand";
 import { SettingUpLinks } from "./setting-up-links";
 import { NotificationBell } from "@/components/notifications/notification-bell";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
@@ -15,18 +16,22 @@ export function Nav() {
     const setupComplete = useOnboardingStore((state) => state.status?.complete ?? false);
 
     if (loading) {
-        return <nav>ETS</nav>;
+        return (
+            <nav>
+                <NavBrand />
+            </nav>
+        );
     }
     if (!user) {
         return (
             <nav>
-                <LoggedOutLinks /> <LanguageSwitcher />
+                <NavBrand /> | <LoggedOutLinks /> <LanguageSwitcher />
             </nav>
         );
     }
     return (
         <nav>
-            {setupComplete ? <LoggedInLinks name={user.name} /> : <SettingUpLinks name={user.name} />}{" "}
+            <NavBrand /> | {setupComplete ? <LoggedInLinks name={user.name} /> : <SettingUpLinks name={user.name} />}{" "}
             <NotificationBell />
         </nav>
     );

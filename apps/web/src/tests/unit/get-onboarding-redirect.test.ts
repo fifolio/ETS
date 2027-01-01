@@ -9,7 +9,7 @@ describe("getOnboardingRedirect", () => {
         ["sends a user still setting up away from the home page", "/", true, false, "/setup"],
         ["lets a user still setting up stay on /setup", "/setup", true, false, null],
         ["lets a user still setting up open /verify", "/verify", true, false, null],
-        ["sends a finished user away from /setup", "/setup", true, true, "/"],
+        ["sends a finished user away from /setup", "/setup", true, true, "/dash"],
         ["lets a finished user stay on a normal page", "/history", true, true, null],
     ])("%s", (_name, pathname, loggedIn, complete, expected) => {
         expect(getOnboardingRedirect(pathname, loggedIn, complete)).toBe(expected);

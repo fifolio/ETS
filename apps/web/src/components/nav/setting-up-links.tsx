@@ -11,7 +11,7 @@ export function SettingUpLinks({ name }: LoggedInLinksProps) {
     const { t } = useTranslation();
     return (
         <>
-            ETS | <Link href="/help">{t("app.navigation.help")}</Link> | {name} <LogOutButton />
+            <Link href="/help">{t("app.navigation.help")}</Link> | {name} <LogOutButton />
         </>
     );
 }

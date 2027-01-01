@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getSiteMetadata } from "@/lib/metadata";
 import { AuthInitializer } from "@/components/auth/auth-initializer";
+import { SiteFooter } from "@/components/footer/site-footer";
 import { Nav } from "@/components/nav/nav";
 import { OnboardingInitializer } from "@/components/onboarding/onboarding-initializer";
 import { FeedbackInitializer } from "@/components/feedback/feedback-initializer";
@@ -31,6 +32,8 @@ function AppShell({ children }: { children: React.ReactNode }) {
       <Nav />
       <hr />
       {children}
+      <hr />
+      <SiteFooter />
     </>
   );
 }
