@@ -8,5 +8,16 @@ export const ONBOARDING_STEP_LABELS: Record<OnboardingStepName, MessageKey> = {
     extension: "onboarding.steps.extension",
 };
 
-// Pages a logged-in user can open before the setup is finished.
-export const PAGES_OPEN_DURING_SETUP = ["/setup", "/verify"];
+// Pages a logged-in user can open before the setup is finished:
+// the setup itself, and the public pages that help them finish it.
+export const PAGES_OPEN_DURING_SETUP = [
+    "/setup",
+    "/verify",
+    "/help",
+    "/download",
+    "/about",
+    "/dev",
+    "/competitors",
+    "/privacy",
+    "/terms",
+];

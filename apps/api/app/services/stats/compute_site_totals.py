@@ -1,17 +1,9 @@
-from app.core.config import settings
 from app.schemas.site_totals import SiteTotals
-from app.schemas.usage_row import UsageRow
-from app.services.appwrite.iter_table_rows import iter_table_rows
 from app.services.stats.build_site_totals import build_site_totals
+from app.services.stats.read_site_counters import read_site_counters
 
 
 def compute_site_totals() -> SiteTotals:
-    """Add up the whole usage_stats table, one page at a time."""
-    users = evaluations = 0
-    minutes = cash = 0.0
-    for row in iter_table_rows(settings.appwrite_usage_table_id, UsageRow):
-        users += 1
-        evaluations += row.data.evaluationCount
-        minutes += row.data.minutesTotal
-        cash += row.data.cashTotal
-    return build_site_totals(users, evaluations, minutes, cash)
+    """The public totals. They come from the counters row, so the cost doesn't grow with users."""
+    counters = read_site_counters()
+    return build_site_totals(counters.users, counters.evaluations, counters.minutes, counters.cash)

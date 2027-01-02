@@ -1,27 +1,25 @@
-from types import SimpleNamespace
-
 import app.services.stats.compute_site_totals as module
+from app.schemas.site_counters_row import SiteCountersRow
 
 
-def usage_row(user_id, evaluations, minutes, cash):
-    data = SimpleNamespace(
-        evaluationCount=evaluations, wordsTotal=0, minutesTotal=minutes, cashTotal=cash
+def test_maps_site_counters_to_public_totals(monkeypatch):
+    monkeypatch.setattr(
+        module, "read_site_counters", lambda: SiteCountersRow(users=2, evaluations=15, minutes=67.5, cash=56.25)
     )
-    return SimpleNamespace(id=user_id, data=data)
-
-
-def test_adds_up_every_row_of_the_usage_table(monkeypatch):
-    rows = [usage_row("u1", 10, 45.0, 37.5), usage_row("u2", 5, 22.5, 18.75)]
-    monkeypatch.setattr(module, "iter_table_rows", lambda table_id, model, queries=None: iter(rows))
 
     totals = module.compute_site_totals()
 
-    assert (totals.total_users, totals.total_evaluations) == (2, 15)
-    assert (totals.total_minutes_saved, totals.total_cash_saved_usd) == (67.5, 56.25)
+    assert (
+        totals.total_users,
+        totals.total_evaluations,
+        totals.total_minutes_saved,
+        totals.total_hours_saved,
+        totals.total_cash_saved_usd,
+    ) == (2, 15, 67.5, 1.1, 56.25)
 
 
-def test_an_empty_table_gives_zeros(monkeypatch):
-    monkeypatch.setattr(module, "iter_table_rows", lambda table_id, model, queries=None: iter([]))
+def test_empty_site_counters_give_zeros(monkeypatch):
+    monkeypatch.setattr(module, "read_site_counters", SiteCountersRow)
 
     totals = module.compute_site_totals()
 
